@@ -1,0 +1,22 @@
+/* Scoped to the temporary transcript. All other pages retain their print layout. */
+@page { size:auto; margin:16mm 17mm }
+body:has(> #archie-print) > :not(#archie-print) {display:none!important}
+body > #archie-print {
+  display:block!important;
+  color:#162b4a;
+  font:11pt/1.5 system-ui,sans-serif;
+  overflow-wrap:anywhere;
+  orphans:3;
+  widows:3;
+}
+#archie-print > div:first-child {color:#1654a4;font-weight:750;white-space:pre-wrap;letter-spacing:.08em;font-size:9.5pt}
+#archie-print h1 {font-size:21pt;letter-spacing:-.03em;margin:6pt 0 3pt}
+#archie-print time {font-size:10pt;color:#4e6176}
+#archie-print h2 {break-after:avoid;font-size:12pt;color:#1052b0;margin:16pt 0 6pt;padding-top:9pt;border-top:1px solid #bbcce1}
+#archie-print .chat-message-text {color:#162b4a;white-space:normal}
+#archie-print p {margin:0 0 5pt}
+#archie-print a {color:#134f9f;text-decoration:underline}
+#archie-print a[href]::after {content:" (" attr(href) ")";font-weight:400;font-size:9pt;color:#3b546f}
+#archie-print aside {break-inside:avoid;border-top:1px solid #bbcce1;margin-top:16pt;padding-top:8pt;font-size:9pt;color:#43576e}
+#archie-print .chat-message-text > br {display:none}
+#archie-print pre {overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}

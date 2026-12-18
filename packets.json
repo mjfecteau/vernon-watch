@@ -1,0 +1,1404 @@
+{
+  "rows": [
+    {
+      "id": "001",
+      "ref": "CC-2026-001",
+      "what": [
+        "The person said police knocked a phone from their hand while they filmed an arrest, threw them to the ground and failed to return the phone when they were released.",
+        "La persona dijo que, mientras grababa un arresto, los agentes le quitaron el teléfono de un golpe, la tiraron al suelo y no le devolvieron el teléfono al dejarla en libertad."
+      ],
+      "result": [
+        "Reviewers substantiated the property complaint. The phone was returned after it was found among someone else's belongings. One reviewer proposed a verbal reprimand and another a written one.",
+        "Los revisores consideraron fundada la queja por el manejo del teléfono. Se devolvió tras encontrarlo entre las pertenencias de otra persona. Un revisor propuso una amonestación verbal y otro una escrita."
+      ],
+      "page": 9,
+      "pages": "1, 7, 9, 13, 15",
+      "quote": "FINDING(S): Substantiated",
+      "group": "S",
+      "url": "/library/2026/001.pdf",
+      "scan": {
+        "form": 4,
+        "review": 6,
+        "count": 9,
+        "total": 36,
+        "included": "1, 3, 5, 7–9, 11, 13, 15",
+        "withheld": "2, 4, 6, 10, 12, 14, 16–36"
+      }
+    },
+    {
+      "id": "002",
+      "ref": "CC-2026-002",
+      "what": [
+        "The complainant said Sgt. Didier Florez and Officer Cody Housen refused to take a bank theft report without bank statements and a fraud affidavit.",
+        "El denunciante dijo que el sargento Didier Florez y el agente Cody Housen se negaron a registrar una denuncia de robo bancario sin estados de cuenta y una declaración jurada de fraude."
+      ],
+      "result": [
+        "Exonerated. The review found that both officers explained the required documents and acted professionally.",
+        "Exoneración. La revisión concluyó que ambos agentes explicaron qué documentos se necesitaban y actuaron con profesionalismo."
+      ],
+      "page": 37,
+      "pages": "37–38, 40, 43",
+      "quote": "the Officers should be exonerated",
+      "group": "O",
+      "url": "/library/2026/002.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 9,
+        "total": 11,
+        "included": "37–44, 46",
+        "withheld": "45, 47"
+      }
+    },
+    {
+      "id": "003",
+      "ref": "CC-2026-003",
+      "what": [
+        "The person said police blocked the door, escalated a dispute and made an unjustified arrest. They also reported two missing rings and harassing calls after release from people claiming to be officers.",
+        "La persona dijo que los agentes bloquearon la puerta, agravaron una disputa y la arrestaron sin justificación. También denunció la pérdida de dos anillos y llamadas de acoso tras su liberación de personas que decían ser policías."
+      ],
+      "result": [
+        "The initial report recommended exoneration. A later review substantiated the doorway allegation, found the calls and missing rings allegations unfounded and recommended a written reprimand.",
+        "El informe inicial recomendó la exoneración. Una revisión posterior consideró fundada la alegación de bloquear la puerta e infundadas las de las llamadas y los anillos. Recomendó una amonestación escrita."
+      ],
+      "page": 49,
+      "pages": "48–50, 76, 79",
+      "quote": "1. Substantiated 2. Unfounded 3. Unfounded",
+      "group": "S",
+      "url": "/library/2026/003.pdf",
+      "scan": {
+        "form": 9,
+        "review": 3,
+        "count": 14,
+        "total": 32,
+        "included": "48–53, 72–79",
+        "withheld": "54–71"
+      }
+    },
+    {
+      "id": "004",
+      "ref": "CC-2026-004",
+      "what": [
+        "The person alleged a wrongful arrest and said officers shocked them twice in the head with a Taser after they were already subdued on the ground.",
+        "La persona denunció un arresto injustificado y dijo que los agentes le aplicaron dos descargas eléctricas en la cabeza cuando ya estaba inmovilizada en el suelo."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 80,
+      "pages": "80–81",
+      "quote": "You are to investigate complaint",
+      "group": "U",
+      "url": "/library/2026/004.pdf",
+      "scan": {
+        "form": 2,
+        "review": null,
+        "count": 2,
+        "total": 2,
+        "included": "80–81",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "005",
+      "ref": "CC-2026-005",
+      "what": [
+        "The person said officers promised to take a report about missing mail, kept them waiting more than two hours and then refused. They also alleged rude treatment and racial bias.",
+        "La persona dijo que los agentes prometieron tomar su denuncia sobre correspondencia desaparecida, la hicieron esperar más de dos horas y luego se negaron. También denunció trato descortés y discriminación racial."
+      ],
+      "result": [
+        "The review substantiated the failure to document the incident and cleared officers of rudeness. A written reprimand was proposed.",
+        "La revisión consideró fundada la falta de documentación y exoneró a los agentes por el trato. Se propuso una amonestación escrita."
+      ],
+      "page": 82,
+      "pages": "82–84, 86–87, 94–95",
+      "quote": "SUBSTANTIATED - Code of Conduct 2.04",
+      "group": "S",
+      "url": "/library/2026/005.pdf",
+      "scan": {
+        "form": 13,
+        "review": 3,
+        "count": 15,
+        "total": 24,
+        "included": "82–96",
+        "withheld": "97–105"
+      }
+    },
+    {
+      "id": "006",
+      "ref": "CC-2026-006",
+      "what": [
+        "A driver said that after a collision, only one of the two drivers received a parking ticket and questioned why the officers singled them out.",
+        "Una persona cuestionó por qué, tras un choque, los agentes le dieron una multa de estacionamiento solo a ella y no a quien conducía el otro vehículo."
+      ],
+      "result": [
+        "The review found the complaint unfounded. A Public Works employee issued the ticket. A reviewer separately recommended discipline for two officers who did not activate their body cameras.",
+        "La revisión consideró infundada la queja. Un empleado de Obras Públicas emitió la multa. Por separado, un revisor recomendó sancionar a dos agentes por no activar sus cámaras corporales."
+      ],
+      "page": 107,
+      "pages": "106–109",
+      "quote": "FINDING: UNFOUNDED",
+      "group": "O",
+      "url": "/library/2026/006.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 8,
+        "total": 15,
+        "included": "106–113",
+        "withheld": "114–120"
+      }
+    },
+    {
+      "id": "007",
+      "ref": "CC-2026-007",
+      "what": [
+        "A caller said dispatchers required an in-person report and officers kept them waiting another hour, delaying the search for a vulnerable person missing in freezing weather.",
+        "Según la queja, los operadores exigieron que la denuncia se hiciera en persona y los agentes hicieron esperar otra hora a quien llamó. Esto habría retrasado la búsqueda de una persona vulnerable desaparecida en pleno frío extremo."
+      ],
+      "result": [
+        "Substantiated. The review said dispatch should have sent a patrol car. The file also discusses staff counseling.",
+        "Fundada. La revisión indicó que se debió enviar una patrulla. El expediente también menciona asesoramiento correctivo al personal."
+      ],
+      "page": 121,
+      "pages": "121, 123, 127, 131, 180",
+      "quote": "should have dispatched a sector car",
+      "group": "S",
+      "url": "/library/2026/007.pdf",
+      "scan": {
+        "form": 23,
+        "review": 5,
+        "count": 24,
+        "total": 76,
+        "included": "121, 123, 125, 127, 131, 133, 135, 137, 139, 143, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179–181",
+        "withheld": "122, 124, 126, 128–130, 132, 134, 136, 138, 140–142, 144–156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 182–196"
+      }
+    },
+    {
+      "id": "008",
+      "ref": "CC-2026-008",
+      "what": [
+        "The person said officers were rude and questioned them in custody before giving Miranda warnings.",
+        "La persona dijo que los agentes la trataron con descortesía y la interrogaron bajo custodia antes de informarle de sus derechos Miranda."
+      ],
+      "result": [
+        "Reviewers disagreed. A later review substantiated the delayed warnings, found rudeness unfounded and cited body camera violations. One camera charge was dismissed after new evidence emerged.",
+        "Los revisores discreparon. Una revisión posterior consideró fundada la queja por la demora en informar de los derechos e infundada la de descortesía. También señaló infracciones por el uso de cámaras corporales. Se desestimó uno de esos cargos al surgir nuevas pruebas."
+      ],
+      "page": 199,
+      "pages": "197–200, 203",
+      "quote": "the allegation that officers were rude is unfounded",
+      "group": "S",
+      "url": "/library/2026/008.pdf",
+      "scan": {
+        "form": null,
+        "review": 1,
+        "count": 6,
+        "total": 16,
+        "included": "197–200, 203–204",
+        "withheld": "201–202, 205–212"
+      }
+    },
+    {
+      "id": "009",
+      "ref": "CC-2026-009",
+      "what": [
+        "A pedestrian said that after a car struck them during a snowstorm, they asked for an ambulance and officers drove away without arranging one.",
+        "Una persona dijo que un auto la atropelló durante una tormenta de nieve, que pidió una ambulancia y que los agentes se fueron sin solicitarla."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 213,
+      "pages": "213, 215",
+      "quote": "have assigned it for investigation",
+      "group": "U",
+      "url": "/library/2026/009.pdf",
+      "scan": {
+        "form": 3,
+        "review": null,
+        "count": 4,
+        "total": 4,
+        "included": "213–216",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "010",
+      "ref": "CC-2026-010",
+      "what": [
+        "The person said officers responding to a report of a fire treated them disrespectfully, put hands on them and ordered them to leave the building.",
+        "La persona dijo que los agentes que acudieron tras un aviso de incendio le faltaron al respeto, le pusieron las manos encima y le ordenaron salir del edificio."
+      ],
+      "result": [
+        "The investigation found the allegations unfounded and recommended exoneration.",
+        "La investigación consideró infundadas las alegaciones y recomendó la exoneración."
+      ],
+      "page": 217,
+      "pages": "217–219",
+      "quote": "the allegations are unfounded",
+      "group": "O",
+      "url": "/library/2026/010.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 8,
+        "total": 10,
+        "included": "217–224",
+        "withheld": "225–226"
+      }
+    },
+    {
+      "id": "011",
+      "ref": "CC-2026-011",
+      "what": [
+        "A caller reporting damage to a towed car said dispatchers were rude and repeatedly promised to send police. After a long wait, no officer came.",
+        "Una persona que llamó para denunciar daños a su auto tras un remolque dijo que los operadores la trataron con descortesía y le prometieron varias veces enviar una patrulla. Tras una larga espera, no llegó ningún agente."
+      ],
+      "result": [
+        "A reviewer said the service complaint appeared substantiated and rudeness appeared unfounded. The earlier report differed.",
+        "Un revisor consideró que había indicios de una falla de servicio y ninguno de descortesía. El informe anterior difería."
+      ],
+      "page": 227,
+      "pages": "227–229, 233",
+      "quote": "appears to be substantiated",
+      "group": "S",
+      "url": "/library/2026/011.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 10,
+        "total": 20,
+        "included": "227–235, 243",
+        "withheld": "236–242, 244–246"
+      }
+    },
+    {
+      "id": "012",
+      "ref": "CC-2026-012",
+      "what": [
+        "A driver alleged that a parking officer repeatedly singled them out and issued a ticket without checking whether the meter worked.",
+        "Una persona denunció que una agente de estacionamiento la multaba de forma selectiva y que le dio una multa sin comprobar si funcionaba el parquímetro."
+      ],
+      "result": [
+        "The initial report called the complaint substantiated. The ticket was voided after video confirmed a faulty meter. The driver withdrew the targeting allegation, which a later reviewer recommended classifying as unfounded.",
+        "El informe inicial consideró fundada la queja. Se anuló la multa tras comprobar en un video que el parquímetro fallaba. La persona retiró la alegación de trato selectivo y un revisor recomendó clasificarla como infundada."
+      ],
+      "page": 247,
+      "pages": "247–249, 251, 253",
+      "quote": "The parking summons was voided",
+      "group": "S",
+      "url": "/library/2026/012.pdf",
+      "scan": {
+        "form": 7,
+        "review": 3,
+        "count": 7,
+        "total": 10,
+        "included": "247–253",
+        "withheld": "254–256"
+      }
+    },
+    {
+      "id": "013",
+      "ref": "CC-2026-013",
+      "what": [
+        "The person alleged that an officer threatened their partner with a Taser and held them against a car. They also alleged harassment and the wrongful arrest of their partner.",
+        "La persona dijo que una agente amenazó a su pareja con una pistola eléctrica y la sujetó a ella contra un auto. También denunció acoso y el arresto injustificado de su pareja."
+      ],
+      "result": [
+        "The review cleared the officers. The report also describes the allegation as unsubstantiated.",
+        "La revisión exoneró a los agentes. El informe también indica que no hubo pruebas suficientes para respaldar la alegación."
+      ],
+      "page": 258,
+      "pages": "257–259, 268–269",
+      "quote": "should be Exonerated",
+      "group": "O",
+      "url": "/library/2026/013.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 8,
+        "total": 38,
+        "included": "257–260, 266–269",
+        "withheld": "261–265, 270–294"
+      }
+    },
+    {
+      "id": "014",
+      "ref": "CC-2026-014",
+      "what": [
+        "The person alleged that an officer yelled, threatened to tow their car and later questioned them about their finances. They said the car was towed despite following the officer's parking instructions.",
+        "La persona dijo que una agente le gritó, amenazó con llevarse su auto con una grúa y luego le preguntó por su situación económica. Dijo que la grúa se llevó el auto pese a que siguió las indicaciones de la agente para estacionar."
+      ],
+      "result": [
+        "The report found the claim of aggressive behavior unsubstantiated and exonerated the officer over the parking instructions and follow-up call.",
+        "El informe indica que faltaron pruebas para respaldar la alegación de trato agresivo. Exoneró a la agente por las indicaciones para estacionar y la llamada de seguimiento."
+      ],
+      "page": 295,
+      "pages": "295, 297–299, 301",
+      "quote": "used discretion during her interaction",
+      "group": "O",
+      "url": "/library/2026/014.pdf",
+      "scan": {
+        "form": 3,
+        "review": 5,
+        "count": 7,
+        "total": 14,
+        "included": "295–301",
+        "withheld": "302–308"
+      }
+    },
+    {
+      "id": "015",
+      "ref": "CC-2026-015",
+      "what": [
+        "The person said officers took notes at a collision, but repeated public records requests turned up no camera footage or dispatch records documenting the police response.",
+        "La persona dijo que los agentes tomaron notas en el lugar de un choque, pero que, pese a varias solicitudes de información pública, no obtuvo videos ni registros de despacho que documentaran la respuesta policial."
+      ],
+      "result": [
+        "Unsubstantiated in the report. A reviewer recommended exoneration.",
+        "Según el informe, faltaron pruebas para respaldar la alegación. Se recomendó la exoneración."
+      ],
+      "page": 310,
+      "pages": "309–311, 315–316",
+      "quote": "FINDING: UNSUBSTANTIATED",
+      "group": "O",
+      "url": "/library/2026/015.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 9,
+        "total": 18,
+        "included": "309–317",
+        "withheld": "318–326"
+      }
+    },
+    {
+      "id": "016",
+      "ref": "CC-2026-016",
+      "what": [
+        "The person said an officer yelled, swore at them and threatened to arrest them. The complaint also placed a second officer at the scene.",
+        "La persona dijo que un agente le gritó, la insultó y amenazó con arrestarla. La queja también situó a otro agente en el lugar."
+      ],
+      "result": [
+        "The review exonerated the first officer. It found the allegation involving the second officer unfounded because he was not there.",
+        "La revisión exoneró al primer agente. Consideró infundada la alegación relacionada con el segundo porque no estuvo allí."
+      ],
+      "page": 328,
+      "pages": "327–328, 330, 334–335",
+      "quote": "(1) Exonerated (2) Unfounded",
+      "group": "O",
+      "url": "/library/2026/016.pdf",
+      "scan": {
+        "form": 8,
+        "review": 2,
+        "count": 9,
+        "total": 16,
+        "included": "327–335",
+        "withheld": "336–342"
+      }
+    },
+    {
+      "id": "017",
+      "ref": "CC-2026-017",
+      "what": [
+        "The complaint alleges that a detective committed sexual abuse, obstructed the investigation and may have deleted case files.",
+        "La queja alega que un detective cometió abusos sexuales, obstaculizó la investigación y pudo haber borrado archivos del caso."
+      ],
+      "result": [
+        "The department referred to a 2013 investigation and assigned the new complaint for investigation. No new finding was verified.",
+        "El departamento hizo referencia a una investigación de 2013 y asignó la nueva queja para su investigación. No se pudo verificar una nueva decisión."
+      ],
+      "page": 343,
+      "pages": "343–346",
+      "quote": "have assigned it for investigation",
+      "group": "U",
+      "url": "/library/2026/017.pdf",
+      "scan": {
+        "form": 3,
+        "review": null,
+        "count": 4,
+        "total": 5,
+        "included": "343–346",
+        "withheld": "347"
+      }
+    },
+    {
+      "id": "018",
+      "ref": "CC-2026-018",
+      "what": [
+        "The person said two officers stopped them without cause, ordered them to the ground and demanded identification.",
+        "La persona dijo que dos agentes la detuvieron sin motivo, le ordenaron ponerse en el suelo y le exigieron identificación."
+      ],
+      "result": [
+        "Reviewers found the initial stop lawful. They substantiated the complaint against both officers for extending the stop to check for warrants after ID ruled the person out. Both received guidance. No further action was recommended.",
+        "Los revisores consideraron que los dos agentes actuaron legalmente al detener a la persona. Consideraron fundada la queja porque prolongaron la detención para consultar órdenes de arresto aun después de descartar por su identificación que fuera la persona buscada. Ambos agentes recibieron indicaciones sobre cómo proceder. No se recomendaron más medidas."
+      ],
+      "page": 348,
+      "pages": "348–350",
+      "quote": "I recommend no further action",
+      "group": "S",
+      "url": "/library/2026/018.pdf",
+      "scan": {
+        "form": 6,
+        "review": 2,
+        "count": 9,
+        "total": 28,
+        "included": "348–356",
+        "withheld": "357–375"
+      }
+    },
+    {
+      "id": "020",
+      "ref": "CC-2026-020",
+      "what": [
+        "A driver said an officer was rude during a traffic stop and filed a ticket late, wasting the driver's time in court when the ticket was dismissed.",
+        "Una persona dijo que un agente la trató con descortesía durante un control de tránsito y presentó tarde la multa, lo que le hizo perder tiempo al acudir al tribunal para una multa que se desestimó."
+      ],
+      "result": [
+        "The review cleared the officer on demeanor and substantiated the late submission.",
+        "La revisión exoneró al agente por el trato y consideró fundada la entrega tardía."
+      ],
+      "page": 377,
+      "pages": "376–377, 379, 382",
+      "quote": "Complaint #1: Exonerated. Complaint #2: Substantiated",
+      "group": "S",
+      "url": "/library/2026/020.pdf",
+      "scan": {
+        "form": 6,
+        "review": 2,
+        "count": 7,
+        "total": 9,
+        "included": "376–382",
+        "withheld": "383–384"
+      }
+    },
+    {
+      "id": "021",
+      "ref": "CC-2026-021",
+      "what": [
+        "The person alleged harassment, an unjustified parking ticket and excessive force, saying an officer grabbed their arm without cause.",
+        "La persona denunció acoso, una multa de estacionamiento injustificada y uso excesivo de la fuerza. Dijo que un agente le agarró el brazo sin motivo."
+      ],
+      "result": [
+        "Unfounded.",
+        "Infundada."
+      ],
+      "page": 386,
+      "pages": "385–386, 392–393",
+      "quote": "FINDING(S): UNFOUNDED",
+      "group": "O",
+      "url": "/library/2026/021.pdf",
+      "scan": {
+        "form": 8,
+        "review": 2,
+        "count": 9,
+        "total": 20,
+        "included": "385–393",
+        "withheld": "394–404"
+      }
+    },
+    {
+      "id": "022",
+      "ref": "CC-2026-022",
+      "what": [
+        "The driver said a parking officer stepped in front of the moving car, threatened to knock the driver out and refused to give her name. The handwritten case number is uncertain.",
+        "La persona dijo que una agente de estacionamiento se cruzó delante del auto en marcha, amenazó con dejarla inconsciente de un golpe y se negó a dar su nombre. El número de caso manuscrito no está claro."
+      ],
+      "result": [
+        "Intake form only. No finding verified.",
+        "Solo se identificó el formulario. No se pudo verificar una decisión."
+      ],
+      "page": 409,
+      "pages": "405–410",
+      "quote": "I asked her for her name",
+      "group": "U",
+      "url": "/library/2026/022.pdf",
+      "scan": {
+        "form": 5,
+        "review": null,
+        "count": 6,
+        "total": 6,
+        "included": "405–410",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "023A",
+      "ref": "CC-2026-023A",
+      "what": [
+        "The person alleged months of repeated vehicle stops and harassment. They said an officer intimidated them and put hands on them to provoke a reaction on camera.",
+        "La persona denunció meses de acoso y controles de tránsito repetidos. Dijo que un agente la intimidó y le puso las manos encima para provocar una reacción ante la cámara."
+      ],
+      "result": [
+        "The shared memo assigns the complaint for investigation. No finding verified.",
+        "El memorando común asigna la queja a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 412,
+      "pages": "411–413",
+      "quote": "He stops me just to see who's in my car",
+      "group": "U",
+      "url": "/library/2026/023A.pdf",
+      "scan": {
+        "form": 2,
+        "review": null,
+        "count": 3,
+        "total": 3,
+        "included": "411–413",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "023B",
+      "ref": "CC-2026-023B",
+      "what": [
+        "The person said that after an officer assaulted them at the station, other officers laughed, ignored requests for help and told medics not to assist. They also alleged that medics dropped and dragged them.",
+        "La persona dijo que, tras una agresión de un agente en la comisaría, otros agentes se rieron, ignoraron sus pedidos de ayuda y dijeron al personal de emergencias que no la atendiera. También denunció que ese personal la dejó caer y la arrastró."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 414,
+      "pages": "411, 414–415",
+      "quote": "I been fighting my case",
+      "group": "U",
+      "url": "/library/2026/023B.pdf",
+      "scan": {
+        "form": 2,
+        "review": null,
+        "count": 3,
+        "total": 3,
+        "included": "411, 414–415",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "023C",
+      "ref": "CC-2026-023C",
+      "what": [
+        "The person alleged that police covered up an assault at the station by an officer who spat and put a hand in their face. A second page alleges pushing, harassment and an unjustified ticket.",
+        "La persona denunció que la policía encubrió una agresión en la comisaría por parte de un agente que escupió y le puso una mano en la cara. En la segunda página denunció empujones, acoso y una multa injustificada."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 416,
+      "pages": "411, 416–417",
+      "quote": "covering up",
+      "group": "U",
+      "url": "/library/2026/023C.pdf",
+      "scan": {
+        "form": 2,
+        "review": null,
+        "count": 3,
+        "total": 3,
+        "included": "411, 416–417",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "023D",
+      "ref": "CC-2026-023D",
+      "what": [
+        "The person said an officer put hands on them and spat during a discussion about temporary license plates at the station. They also said they were later dragged down the station steps.",
+        "La persona dijo que un agente le puso las manos encima y escupió durante una conversación sobre placas provisionales en la comisaría. También dijo que después la arrastraron escaleras abajo en la comisaría."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 422,
+      "pages": "411, 418–423",
+      "quote": "I ask for more details",
+      "group": "U",
+      "url": "/library/2026/023D.pdf",
+      "scan": {
+        "form": 6,
+        "review": null,
+        "count": 7,
+        "total": 7,
+        "included": "411, 418–423",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "024",
+      "ref": "CC-2026-024",
+      "what": [
+        "The person said that when they asked about access to a storage unit, an officer repeatedly interrupted, replied sarcastically and rolled up the window while they were still speaking.",
+        "La persona dijo que, al preguntar por el acceso a un espacio de almacenamiento, una agente la interrumpió varias veces, le respondió con sarcasmo y subió la ventanilla mientras aún hablaba."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 429,
+      "pages": "424, 429–430",
+      "quote": "the officer rolled up her window while I was still talking",
+      "group": "U",
+      "url": "/library/2026/024.pdf",
+      "scan": {
+        "form": 6,
+        "review": null,
+        "count": 7,
+        "total": 7,
+        "included": "424–430",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "025",
+      "ref": "CC-2026-025",
+      "what": [
+        "A driver said an officer repeatedly followed them and became aggressive when they declined to answer questions. The driver alleged intimidation and said officers issued multiple tickets, including some for window tint without any visible test.",
+        "Una persona dijo que un agente la seguía repetidamente y se mostró agresivo cuando se negó a responder preguntas. Denunció intimidación y dijo que los agentes le dieron varias multas, algunas por vidrios polarizados sin que viera ninguna medición."
+      ],
+      "result": [
+        "Exonerated.",
+        "Exoneración."
+      ],
+      "page": 431,
+      "pages": "431–432, 435–436",
+      "quote": "FINDING(S): Exonerated",
+      "group": "O",
+      "url": "/library/2026/025.pdf",
+      "scan": {
+        "form": 5,
+        "review": 1,
+        "count": 7,
+        "total": 35,
+        "included": "431–436, 465",
+        "withheld": "437–464"
+      }
+    },
+    {
+      "id": "026",
+      "ref": "CC-2026-026",
+      "what": [
+        "The complaint alleges a kidnapping from a jail to another state. The narrative does not identify a Mount Vernon police officer.",
+        "La queja denuncia un presunto secuestro y traslado desde una cárcel a otro estado. El relato no identifica a ningún agente de la policía de Mount Vernon."
+      ],
+      "result": [
+        "Referred to the district attorney for investigation. No finding verified.",
+        "Se remitió a la fiscalía para su investigación. No se pudo verificar una decisión."
+      ],
+      "page": 466,
+      "pages": "466–467",
+      "quote": "forwarded to Westchester County DA's Office for investigation",
+      "group": "U",
+      "url": "/library/2026/026.pdf",
+      "scan": {
+        "form": 2,
+        "review": null,
+        "count": 3,
+        "total": 3,
+        "included": "466–468",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "027",
+      "ref": "CC-2026-027",
+      "what": [
+        "A driver challenged the officer’s conduct and a cellphone ticket. The driver said the officer cited a stop sign as the reason for the stop and that they used the phone only after stopping.",
+        "Una persona cuestionó la conducta del agente y una multa por usar el celular. Dijo que el agente la detuvo por una señal de alto y que solo usó el teléfono después de detener el vehículo."
+      ],
+      "result": [
+        "The review recommended exoneration. The report also uses the term unsubstantiated.",
+        "La revisión recomendó la exoneración. El informe también indica que no hubo pruebas suficientes para respaldar la alegación."
+      ],
+      "page": 469,
+      "pages": "469, 472–474",
+      "quote": "should be exonerated in this matter",
+      "group": "O",
+      "url": "/library/2026/027.pdf",
+      "scan": {
+        "form": 4,
+        "review": 5,
+        "count": 7,
+        "total": 13,
+        "included": "469–475",
+        "withheld": "476–481"
+      }
+    },
+    {
+      "id": "028",
+      "ref": "CC-2026-028",
+      "what": [
+        "A resident said police had failed to resolve repeated reports of illegally parked and abandoned vehicles on her block.",
+        "Una vecina dijo que la policía no había resuelto el problema pese a sus repetidos avisos sobre vehículos mal estacionados y abandonados en su cuadra."
+      ],
+      "result": [
+        "Unfounded. The review found that staff referred both calls to the vehicle recovery unit and that an officer towed the vehicle.",
+        "Infundada. La revisión concluyó que el personal remitió ambas llamadas a la unidad de recuperación de vehículos y que un agente remolcó el vehículo."
+      ],
+      "page": 482,
+      "pages": "482–484",
+      "quote": "Findings: Unfounded",
+      "group": "O",
+      "url": "/library/2026/028.pdf",
+      "scan": {
+        "form": 6,
+        "review": 2,
+        "count": 13,
+        "total": 20,
+        "included": "482–494",
+        "withheld": "495–501"
+      }
+    },
+    {
+      "id": "029",
+      "ref": "CC-2026-029",
+      "what": [
+        "A driver said officers in an unmarked car with a faulty headlight followed and harassed them before pulling them over. The driver disputed the tickets issued during the stop.",
+        "Una persona dijo que unos agentes en un auto sin distintivos y con un faro defectuoso la siguieron y acosaron antes de detener su vehículo. Cuestionó las multas que le impusieron."
+      ],
+      "result": [
+        "Unfounded. The reviewer agreed with the report.",
+        "Infundada. El revisor coincidió con el informe."
+      ],
+      "page": 504,
+      "pages": "502–504, 506",
+      "quote": "Findings: Unfounded",
+      "group": "O",
+      "url": "/library/2026/029.pdf",
+      "scan": {
+        "form": 5,
+        "review": 2,
+        "count": 6,
+        "total": 8,
+        "included": "502–507",
+        "withheld": "508–509"
+      }
+    },
+    {
+      "id": "030",
+      "ref": "CC-2026-030",
+      "what": [
+        "The complainant reported that cash and eyeglasses went missing from a car while it was in police custody after being impounded.",
+        "La persona denunció que desaparecieron dinero en efectivo y anteojos de un vehículo mientras estaba bajo custodia policial tras su incautación."
+      ],
+      "result": [
+        "The review found the missing-property claim unsubstantiated. It found the inventory incomplete and recommended written reprimands for three officers.",
+        "La revisión no pudo comprobar la pérdida de los bienes. Determinó que el inventario estaba incompleto y recomendó amonestaciones por escrito para tres agentes."
+      ],
+      "page": 510,
+      "pages": "510–511, 513, 517",
+      "quote": "Findings: Unsubstantiated",
+      "group": "O",
+      "url": "/library/2026/030.pdf",
+      "scan": {
+        "form": 8,
+        "review": 2,
+        "count": 9,
+        "total": 28,
+        "included": "510–518",
+        "withheld": "519–537"
+      }
+    },
+    {
+      "id": "031",
+      "ref": "CC-2026-031",
+      "what": [
+        "A resident said a parking officer ticketed only their vehicle, passed over other cars in violation and responded unprofessionally when questioned.",
+        "Una persona dijo que un agente de estacionamiento multó solo su vehículo, pasó por alto otros autos en infracción y respondió de forma poco profesional cuando le pidió una explicación."
+      ],
+      "result": [
+        "Unsubstantiated. The record separately recommends staff counseling.",
+        "Faltaron pruebas para respaldar la alegación. Por separado, se recomendó asesoramiento correctivo al personal."
+      ],
+      "page": 539,
+      "pages": "538–540, 544–545",
+      "quote": "Findings: Unsubstantiated",
+      "group": "O",
+      "url": "/library/2026/031.pdf",
+      "scan": {
+        "form": 6,
+        "review": 2,
+        "count": 7,
+        "total": 8,
+        "included": "538–541, 543–545",
+        "withheld": "542"
+      }
+    },
+    {
+      "id": "032",
+      "ref": "CC-2026-032",
+      "what": [
+        "Two people alleged that officers failed to respond to a burglary report after a wait of more than two hours and refused to document facial injuries.",
+        "Dos personas denunciaron que, tras más de dos horas de espera, la policía no había acudido a atender su aviso de robo y se había negado a documentar lesiones en el rostro."
+      ],
+      "result": [
+        "Exonerated. The review found that officers responded and that the injuries were recorded and photographed.",
+        "Exoneración. La revisión determinó que los agentes acudieron y que las lesiones se documentaron y fotografiaron."
+      ],
+      "page": 546,
+      "pages": "546–549",
+      "quote": "Findings: Exonerated",
+      "group": "O",
+      "url": "/library/2026/032.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 9,
+        "total": 47,
+        "included": "546–554",
+        "withheld": "555–592"
+      }
+    },
+    {
+      "id": "033",
+      "ref": "CC-2026-033",
+      "what": [
+        "The complainant said an officer inaccurately described an assault in a police report and failed to obtain surveillance video of the incident.",
+        "La persona dijo que un agente describió de forma inexacta una agresión en el informe policial y no obtuvo la grabación de vigilancia del incidente."
+      ],
+      "result": [
+        "The review found the report error allegation unfounded and cleared the officer on the video issue.",
+        "La revisión consideró infundado el supuesto error en el informe y exoneró al agente sobre el video."
+      ],
+      "page": 593,
+      "pages": "593–594, 599",
+      "quote": "This claim is Exonerated",
+      "group": "O",
+      "url": "/library/2026/033.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 7,
+        "total": 20,
+        "included": "593–599",
+        "withheld": "600–612"
+      }
+    },
+    {
+      "id": "034",
+      "ref": "CC-2026-034",
+      "what": [
+        "The complainant said a desk officer responded dismissively and used profanity when asked to document an incident in a police report.",
+        "La persona dijo que un agente de la recepción respondió con desdén y usó palabras obscenas cuando le pidió que documentara un incidente en un informe policial."
+      ],
+      "result": [
+        "Substantiated for unprofessional conduct. Discipline was proposed. The record does not confirm the penalty imposed.",
+        "Fundada por conducta poco profesional. Se propuso una sanción. El expediente no confirma la sanción impuesta."
+      ],
+      "page": 614,
+      "pages": "613–616",
+      "quote": "Complaint substantiated",
+      "group": "S",
+      "url": "/library/2026/034.pdf",
+      "scan": {
+        "form": 7,
+        "review": 2,
+        "count": 10,
+        "total": 18,
+        "included": "613–620, 629–630",
+        "withheld": "621–628"
+      }
+    },
+    {
+      "id": "035",
+      "ref": "CC-2026-035",
+      "what": [
+        "The complainant said officers failed to enforce a stay-away order, hear their account or let them speak with a supervisor. They said officers recorded a refusal without offering a written statement or a risk assessment.",
+        "La persona dijo que los agentes no hicieron cumplir una orden de alejamiento, no escucharon su versión ni le permitieron hablar con un supervisor. Dijo que registraron una negativa sin ofrecerle declarar por escrito ni hacerle una evaluación de riesgo."
+      ],
+      "result": [
+        "The review substantiated the claim that the person had no chance to give a written statement and cleared officers on enforcement. It also flagged body camera use and proposed discipline.",
+        "La revisión respaldó la falta de oportunidad para declarar por escrito y exoneró a los agentes por la aplicación de la orden. También señaló fallas en el uso de cámaras y propuso sanciones."
+      ],
+      "page": 633,
+      "pages": "631–633, 636, 644–645",
+      "quote": "opportunity to make a written statement",
+      "group": "S",
+      "url": "/library/2026/035.pdf",
+      "scan": {
+        "form": 11,
+        "review": 3,
+        "count": 12,
+        "total": 24,
+        "included": "631–638, 642–645",
+        "withheld": "639–641, 646–654"
+      }
+    },
+    {
+      "id": "036",
+      "ref": "CC-2026-036",
+      "what": [
+        "A family said a detective repeatedly failed to return calls or provide updates on an investigation. They questioned whether the detective followed up on evidence they submitted.",
+        "Una familia dijo que un detective dejó varias llamadas sin responder y no le informó sobre el avance de la investigación. Cuestionó si el detective dio seguimiento a las pruebas que la familia entregó."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 658,
+      "pages": "655, 658, 660",
+      "quote": "Still no returned phone calls",
+      "group": "U",
+      "url": "/library/2026/036.pdf",
+      "scan": {
+        "form": 2,
+        "review": null,
+        "count": 6,
+        "total": 6,
+        "included": "655–660",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "037",
+      "ref": "CC-2026-037",
+      "what": [
+        "The complainant said an online report went unanswered and a lieutenant then refused to take a criminal complaint about an alleged assault and robbery.",
+        "La persona dijo que no recibió respuesta a un reporte en línea y que después un teniente se negó a tomar una denuncia penal por una presunta agresión y un robo."
+      ],
+      "result": [
+        "The department acknowledged receipt. No finding verified.",
+        "El departamento acusó recibo. No se pudo verificar una decisión."
+      ],
+      "page": 663,
+      "pages": "661, 663–664",
+      "quote": "refusing to take my criminal complaint",
+      "group": "U",
+      "url": "/library/2026/037.pdf",
+      "scan": {
+        "form": 3,
+        "review": null,
+        "count": 7,
+        "total": 9,
+        "included": "661–667",
+        "withheld": "668–669"
+      }
+    },
+    {
+      "id": "038",
+      "ref": "CC-2026-038",
+      "what": [
+        "The complainant alleged that an officer deliberately or recklessly falsified a report by changing the account of events. They also alleged that City staff conspired with a business.",
+        "La persona alegó que un agente falsificó un informe de manera deliberada o temeraria al cambiar el relato de los hechos. También alegó que personal municipal conspiró con una empresa."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 672,
+      "pages": "670–672",
+      "quote": "intentionally or recklessly falsified",
+      "group": "U",
+      "url": "/library/2026/038.pdf",
+      "scan": {
+        "form": 3,
+        "review": null,
+        "count": 4,
+        "total": 4,
+        "included": "670–673",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "039",
+      "ref": "CC-2026-039",
+      "what": [
+        "A resident said an officer initially refused to ticket a vehicle blocking a driveway and issued the ticket only after a supervisor intervened. The resident described a similar earlier incident.",
+        "Una persona dijo que una agente inicialmente se negó a multar a un vehículo que bloqueaba una entrada y solo lo hizo cuando intervino un supervisor. Describió un incidente anterior similar."
+      ],
+      "result": [
+        "Report 039 says substantiated. The cover memo is labeled 034 and recommends discipline for failing to activate a body camera. Counted once pending clarification.",
+        "El informe 039 consideró fundada la alegación. El memorando de portada lleva el número 034 y recomienda una sanción por no activar la cámara corporal. Se cuenta una sola vez hasta aclarar la discrepancia."
+      ],
+      "page": 675,
+      "pages": "674–675, 677, 682–683",
+      "quote": "FINDING(S): Substantiated",
+      "group": "S",
+      "url": "/library/2026/039.pdf",
+      "scan": {
+        "form": 9,
+        "review": 2,
+        "count": 11,
+        "total": 26,
+        "included": "674–683, 698",
+        "withheld": "684–697, 699"
+      }
+    },
+    {
+      "id": "040",
+      "ref": "CC-2026-040",
+      "what": [
+        "A driver said officers directed them to pull over in an unsafe place, frightened them and issued four tickets when a warning would have sufficed.",
+        "Una persona dijo que los agentes le indicaron que se detuviera en un lugar inseguro, la asustaron y le impusieron cuatro multas cuando habría bastado una advertencia."
+      ],
+      "result": [
+        "The report found the allegations unsubstantiated. The review describes exoneration.",
+        "Según el informe, faltaron pruebas para respaldar las alegaciones. La revisión indica exoneración."
+      ],
+      "page": 700,
+      "pages": "700, 703–707",
+      "quote": "allegations are unsubstantiated",
+      "group": "O",
+      "url": "/library/2026/040.pdf",
+      "scan": {
+        "form": 7,
+        "review": 4,
+        "count": 12,
+        "total": 15,
+        "included": "700–711",
+        "withheld": "712–714"
+      }
+    },
+    {
+      "id": "041",
+      "ref": "CC-2026-041",
+      "what": [
+        "The complainant accused police of taking a moped unlawfully without issuing a ticket and asked for its return.",
+        "La persona acusó a la policía de llevarse su ciclomotor de forma ilegal sin ponerle una multa y pidió que se lo devolvieran."
+      ],
+      "result": [
+        "The reviewer recommended exoneration. The review said police towed an unregistered moped from the sidewalk and gave the owner the tickets at headquarters.",
+        "La revisión recomendó exonerar a los agentes. Indicó que la policía retiró de la acera un ciclomotor sin matrícula y entregó las multas al propietario en la comisaría."
+      ],
+      "page": 715,
+      "pages": "715, 718, 721–722",
+      "quote": "the allegations are Exonerated",
+      "group": "O",
+      "url": "/library/2026/041.pdf",
+      "scan": {
+        "form": 4,
+        "review": 7,
+        "count": 9,
+        "total": 16,
+        "included": "715–723",
+        "withheld": "724–730"
+      }
+    },
+    {
+      "id": "042",
+      "ref": "CC-2026-042",
+      "what": [
+        "The complainant acknowledged the traffic violation and said the officer snatched their phone and tried to open their car door.",
+        "La persona reconoció la infracción de tránsito y dijo que el agente le arrebató el teléfono e intentó abrir la puerta de su vehículo."
+      ],
+      "result": [
+        "Unfounded.",
+        "Infundada."
+      ],
+      "page": 731,
+      "pages": "731–732, 738",
+      "quote": "the allegations are Unfounded",
+      "group": "O",
+      "url": "/library/2026/042.pdf",
+      "scan": {
+        "form": 8,
+        "review": 2,
+        "count": 9,
+        "total": 16,
+        "included": "731–739",
+        "withheld": "740–746"
+      }
+    },
+    {
+      "id": "043",
+      "ref": "CC-2026-043",
+      "what": [
+        "The complainant alleged abusive language, personal bias and abuse of authority by an officer who ordered two tows. They also alleged unauthorized entry into the vehicle, damage during a tow and refusal to provide a report.",
+        "La persona denunció lenguaje ofensivo, prejuicio personal y abuso de autoridad por parte de un agente que ordenó dos remolques. También denunció que se entró al vehículo sin autorización, que hubo daños durante un remolque y que se le negó un informe."
+      ],
+      "result": [
+        "The reviewer recommended exoneration, saying the plates were improperly displayed both times. The report also records verbal counseling about the officer’s language.",
+        "La revisión recomendó exonerar al agente e indicó que las placas no se exhibían correctamente en ambas ocasiones. El informe también señala que el agente recibió indicaciones verbales para corregir su manera de expresarse."
+      ],
+      "page": 747,
+      "pages": "747, 750–751, 753, 755",
+      "quote": "the allegations are Exonerated",
+      "group": "O",
+      "url": "/library/2026/043.pdf",
+      "scan": {
+        "form": 4,
+        "review": 7,
+        "count": 10,
+        "total": 31,
+        "included": "747–756",
+        "withheld": "757–777"
+      }
+    },
+    {
+      "id": "044",
+      "ref": "CC-2026-044",
+      "what": [
+        "The complainant disputed how police documented a harassment report and a witness account. They said police promised to refer the case to prosecutors and gave conflicting answers about whether they had done so.",
+        "La persona cuestionó cómo la policía documentó una denuncia de acoso y el relato de un testigo. Dijo que la policía prometió remitir el caso a la fiscalía y dio respuestas contradictorias sobre si lo había hecho."
+      ],
+      "result": [
+        "Assigned for investigation. No finding on officer conduct verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión sobre la conducta del agente."
+      ],
+      "page": 781,
+      "pages": "778–782, 784",
+      "quote": "Nothing was filed with the DA's office",
+      "group": "U",
+      "url": "/library/2026/044.pdf",
+      "scan": {
+        "form": 3,
+        "review": null,
+        "count": 4,
+        "total": 15,
+        "included": "778–781",
+        "withheld": "782–792"
+      }
+    },
+    {
+      "id": "045",
+      "ref": "CC-2026-045",
+      "what": [
+        "The complainant said officers detained and handcuffed them without cause, ignored complaints that the cuffs were painfully tight and released them without charge or an apology.",
+        "La persona dijo que los agentes la detuvieron y esposaron sin motivo, ignoraron sus quejas de que las esposas estaban tan apretadas que le causaban dolor y la dejaron en libertad sin cargos ni disculpas."
+      ],
+      "result": [
+        "The report found the officers’ actions justified and recommended exoneration. The review also records counseling on offering an apology.",
+        "El informe consideró justificadas las acciones de los agentes y recomendó exonerarlos. La revisión también señala que recibieron asesoramiento sobre cómo ofrecer disculpas."
+      ],
+      "page": 793,
+      "pages": "793–794, 800",
+      "quote": "the allegations are Exonerated",
+      "group": "O",
+      "url": "/library/2026/045.pdf",
+      "scan": {
+        "form": 8,
+        "review": 2,
+        "count": 10,
+        "total": 20,
+        "included": "793–801, 810",
+        "withheld": "802–809, 811–812"
+      }
+    },
+    {
+      "id": "046",
+      "ref": "CC-2026-046",
+      "what": [
+        "The complaint asked whether an officer’s online comments violated policy, whether the officer disclosed internal information or showed gender bias, and whether the officer refused an order to help translate Spanish.",
+        "La denuncia pidió investigar si los comentarios de un agente en internet infringieron las normas, si el agente divulgó información interna o mostró prejuicios de género y si se negó a cumplir una orden de ayudar con una traducción al español."
+      ],
+      "result": [
+        "Assigned for investigation. The request for possible discipline gives no verified outcome.",
+        "Se asignó a investigación. La petición de posibles sanciones no establece una decisión."
+      ],
+      "page": 818,
+      "pages": "813–818",
+      "quote": "Determine whether his public comments impaired departmental discipline",
+      "group": "U",
+      "url": "/library/2026/046.pdf",
+      "scan": {
+        "form": 2,
+        "review": null,
+        "count": 8,
+        "total": 8,
+        "included": "813–820",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "047",
+      "ref": "CC-2026-047",
+      "what": [
+        "The complainant said a lieutenant refused to document threats and harassment, saying police could take no action. The complainant asked for an explanation and a review of earlier reports.",
+        "La persona dijo que un teniente se negó a documentar amenazas y acoso porque, según él, la policía no podía actuar. Pidió una explicación y que se revisaran sus reportes anteriores."
+      ],
+      "result": [
+        "The report recommended exoneration.",
+        "El informe recomendó la exoneración."
+      ],
+      "page": 821,
+      "pages": "821–822, 825–826",
+      "quote": "FINDING: Exonerated",
+      "group": "O",
+      "url": "/library/2026/047.pdf",
+      "scan": {
+        "form": 5,
+        "review": 1,
+        "count": 6,
+        "total": 6,
+        "included": "821–826",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "048",
+      "ref": "CC-2026-048",
+      "what": [
+        "The caller said police and emergency medical personnel dismissed the risk of a medication overdose, ignored reported threats and declined to arrange transport to a hospital.",
+        "La persona que llamó dijo que la policía y el personal médico de emergencia restaron importancia al riesgo de una sobredosis de medicamentos, ignoraron las amenazas denunciadas y se negaron a gestionar el traslado al hospital."
+      ],
+      "result": [
+        "The reviewer recommended exonerating the three officers, saying they had no grounds to compel hospital transport.",
+        "La revisión recomendó exonerar a los tres agentes e indicó que no tenían motivos para obligar a la persona a ir al hospital."
+      ],
+      "page": 827,
+      "pages": "827, 829, 831, 833",
+      "quote": "the allegations are Exonerated",
+      "group": "O",
+      "url": "/library/2026/048.pdf",
+      "scan": {
+        "form": 3,
+        "review": 5,
+        "count": 9,
+        "total": 17,
+        "included": "827–835",
+        "withheld": "836–843"
+      }
+    },
+    {
+      "id": "049",
+      "ref": "CC-2026-049",
+      "what": [
+        "The complainant disputed a parking ticket and said the officer was rude and disregarded a passenger’s need for help getting into the car.",
+        "La persona cuestionó una multa de estacionamiento y dijo que el agente fue grosero e ignoró que un pasajero necesitaba ayuda para subir al auto."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 849,
+      "pages": "844, 849, 851",
+      "quote": "gave me a parking ticket",
+      "group": "U",
+      "url": "/library/2026/049.pdf",
+      "scan": {
+        "form": 6,
+        "review": null,
+        "count": 8,
+        "total": 8,
+        "included": "844–851",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "050",
+      "ref": "CC-2026-050",
+      "what": [
+        "A resident said two officers and the landlord entered the apartment despite explicit objections. The resident disputed the reported emergency and said they found no active leak.",
+        "Una persona dijo que dos agentes y el propietario entraron a su apartamento a pesar de su oposición expresa. Cuestionó que hubiera una emergencia y dijo que no se encontró ninguna fuga de agua activa."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 855,
+      "pages": "852–855",
+      "quote": "I was not comfortable with anyone entering my apartment",
+      "group": "U",
+      "url": "/library/2026/050.pdf",
+      "scan": {
+        "form": 2,
+        "review": null,
+        "count": 4,
+        "total": 4,
+        "included": "852–855",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "051",
+      "ref": "CC-2026-051",
+      "what": [
+        "The complainant said that despite repeated calls and visits over several months, police never told them the robbery case had closed or explained why.",
+        "La persona dijo que, pese a sus repetidas llamadas y visitas durante varios meses, la policía nunca le avisó que había cerrado el caso de robo ni le explicó por qué."
+      ],
+      "result": [
+        "The attached case report appears incomplete. No finding on officer conduct verified.",
+        "El informe adjunto parece incompleto. No se pudo verificar una decisión sobre la conducta policial."
+      ],
+      "page": 862,
+      "pages": "856, 861–863",
+      "quote": "I was not informed",
+      "group": "U",
+      "url": "/library/2026/051.pdf",
+      "scan": {
+        "form": 6,
+        "review": null,
+        "count": 7,
+        "total": 9,
+        "included": "856–862",
+        "withheld": "863–864"
+      }
+    },
+    {
+      "id": "052",
+      "ref": "CC-2026-052",
+      "what": [
+        "The complainant alleged theft and a cover-up, saying officers counted their cash out of sight and issued a receipt for less than they had at detention. They pointed to camera footage as possible evidence.",
+        "La persona denunció un robo y un encubrimiento. Dijo que los agentes contaron su dinero fuera de su vista y le dieron un recibo por menos de lo que llevaba al ser detenida. Señaló las grabaciones de las cámaras como posible prueba."
+      ],
+      "result": [
+        "Assigned for investigation. No finding verified.",
+        "Se asignó a investigación. No se pudo verificar una decisión."
+      ],
+      "page": 871,
+      "pages": "865, 870–871",
+      "quote": "they brought the receipt to me and it was short",
+      "group": "U",
+      "url": "/library/2026/052.pdf",
+      "scan": {
+        "form": 6,
+        "review": null,
+        "count": 7,
+        "total": 7,
+        "included": "865–871",
+        "withheld": ""
+      }
+    },
+    {
+      "id": "053",
+      "ref": "CC-2026-053",
+      "what": [
+        "A driver said officers told them to move their vehicle, then threatened arrest if they got in. The driver disputed the resulting ticket and alleged disrespectful treatment.",
+        "Una persona dijo que los agentes le ordenaron mover su vehículo y luego amenazaron con arrestarla si subía. Cuestionó la multa que recibió y denunció un trato irrespetuoso."
+      ],
+      "result": [
+        "The department acknowledged the complaint on October 22. No finding verified.",
+        "El departamento acusó recibo el 22 de octubre. No se pudo verificar una decisión."
+      ],
+      "page": 878,
+      "pages": "872, 878–880",
+      "quote": "HE GAVE ME A TICKET",
+      "group": "U",
+      "url": "/library/2026/053.pdf",
+      "scan": {
+        "form": 7,
+        "review": null,
+        "count": 8,
+        "total": 11,
+        "included": "872–879",
+        "withheld": "880–882"
+      }
+    }
+  ],
+  "memo": {
+    "id": "memo",
+    "ref": "023A–023D",
+    "what": [
+      "The assignment memo lists 023A, 023B, 023C and 023D, although the text says three complaints.",
+      "El memorando de asignación enumera 023A, 023B, 023C y 023D, aunque el texto dice tres quejas."
+    ],
+    "result": [
+      "It requests an investigation. The four forms are listed separately. This memo adds no complaint or finding.",
+      "Solicita una investigación. Los cuatro formularios figuran por separado. Este memorando no agrega otra queja ni decisión."
+    ],
+    "page": 411,
+    "pages": "411",
+    "quote": "I am attaching copy of three (3) complaints",
+    "group": "M",
+    "url": "/library/2026/memo.pdf",
+    "scan": {
+      "form": null,
+      "review": null,
+      "count": 1,
+      "total": 1,
+      "included": "411",
+      "withheld": ""
+    }
+  }
+}

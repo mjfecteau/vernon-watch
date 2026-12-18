@@ -1,0 +1,98 @@
+/* Shared by the search tab and the section dialog. */
+:is(.mast,#archie-dialog) #assistant{padding:0;max-width:790px;border:1px solid #d1dce9;border-radius:24px;box-shadow:0 20px 62px #000e2866;scroll-margin-top:3px;overflow:hidden;position:relative}
+#assistant chat-page-snippet{border:none;border-radius:23px 23px 0 0;--search-snippet-font-family:Inter,system-ui,sans-serif}
+#assistant .urgent{margin:0;width:100%;font-size:.8rem;padding:9px 20px;line-height:1.45;background:#eff4fb;color:#1e3659;font-weight:600}
+#assistant #chat-lifetime{font-size:.83rem;padding:11px 22px 0;margin:0!important;color:#44546e!important;line-height:1.5;border-top:1px solid #dce5f1}
+#assistant .chat-note{--bs-gutter-x:0;--bs-gutter-y:0;margin:0!important;padding:6px 22px 50px;gap:5px 12px;font-size:.7875rem;color:#4b5c76!important;line-height:1.5}
+#assistant .chat-note>div{width:100%}
+#assistant .motion-switch{border:none;background:none;text-decoration:underline;color:#0043bc;line-height:1.5;min-height:28px;padding:0;max-width:max-content}
+#assistant .motion-switch:focus-visible{outline:3px solid #0844bf}
+#assistant #starters{gap:7px!important;margin-top:10px!important}
+#assistant #starters>span{width:100%;font-size:.81rem;line-height:1.6;color:#405273}
+#assistant #starters button{border-color:#b1c7ed;color:#003ebc;background:white;border-radius:20px!important;font-size:.905rem;line-height:1.4;font-weight:610;min-height:41px;text-align:left;padding:8px 14px!important;max-width:100%}
+#assistant #starters button:hover{background:#edf4ff}
+#assistant #starters button:focus-visible{outline:3px solid #0047d5;outline-offset:1px}
+@media(max-width:767.98px){
+ :is(.mast,#archie-dialog) #assistant{border-radius:18px}
+ #assistant chat-page-snippet{border-radius:17px 17px 0 0}
+ #assistant .chat-note{padding:6px 15px 62px}
+ #assistant .urgent{padding:10px 15px}
+ #assistant #chat-lifetime{padding:10px 15px 0}
+ #assistant #starters button{min-height:39px;font-size:.845rem}
+}
+@media print{.archie-launcher{display:none!important}}
+
+:is(.mast,#archie-dialog) #assistant{display:flex;flex-direction:column}
+:is(.mast,#archie-dialog) #assistant[hidden],#assistant .motion-switch[hidden],.archie-launcher[hidden]{display:none!important}
+#assistant chat-page-snippet,#assistant #chat-fallback{order:-1}
+#assistant chat-page-snippet{height:clamp(462px,calc(100svh - 175px),650px)}
+#assistant #chat-lifetime{padding-top:9px}
+#assistant .chat-note{padding-bottom:11px}
+#assistant .urgent{position:static;order:2}
+@media(max-width:767px){#assistant chat-page-snippet{height:clamp(450px,calc(100svh - 148px),680px)}}
+@media(max-width:360px){#assistant chat-page-snippet{height:clamp(480px,calc(100svh - 105px),650px)}}
+#archie-dialog{
+ width:min(790px,calc(100vw - 32px));max-width:none;
+ max-height:calc(100dvh - 32px);padding:0;margin:auto;border:none;border-radius:24px;
+ background:#fff;color:#0a1739;box-shadow:0 16px 68px #0013344d;
+ overflow:auto;overscroll-behavior:contain
+}
+#archie-dialog::backdrop{background:#01143199}
+#archie-dialog #assistant{box-shadow:none;outline:none;margin:0;background:#fff}
+#archie-dialog #assistant chat-page-snippet{flex:none;height:clamp(420px,calc(100dvh - 210px),650px)}
+#archie-dialog #assistant #chat-lifetime{max-width:none}
+@media screen{
+ html:has(#archie-dialog[open]){overflow:hidden}
+ body:has(dialog[open]) .archie-launcher{display:none}
+}
+@media(max-width:767.98px){
+ #archie-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:18px}
+ #archie-dialog #assistant chat-page-snippet{height:clamp(472px,calc(100dvh - 235px),660px)}
+}
+@media print{
+ #archie-dialog,#archie-dialog::backdrop{display:none!important}
+}
+
+/* Reserve the exact dimensions before the animated mascot upgrades. */
+.archie-launcher .launcher-art{display:block;flex:none;aspect-ratio:660/576;line-height:0}
+.archie-launcher .launcher-art>img{display:block;width:100%;height:100%}
+#archie-loading{
+ position:fixed;inset:auto clamp(12px,2.1vw,32px) calc(max(15px,env(safe-area-inset-bottom)) + 96px) auto;
+ margin:0;max-width:calc(100vw - 28px);padding:14px 18px;
+ border:1px solid #c3d5ed;border-radius:16px;background:#fff;color:#071941;
+ box-shadow:0 5px 22px #001e4933;font:1rem/1.4 Inter,system-ui,sans-serif
+}
+#archie-loading{display:none}
+#archie-loading:popover-open{display:block}
+#archie-loading strong,#archie-loading a{display:block}
+#archie-loading a{font-size:.9rem;margin-top:4px;color:#003ebc}
+@media print{#archie-loading{display:none!important}}
+
+/* Reserve a place in the header so Archie never covers records or controls. */
+.navbar .archie-launcher{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.42rem;min-height:44px;min-width:44px;margin-inline:5px;border:1px solid transparent;border-radius:24px;padding:0 3px;background:white;color:#071941;font:700 .87rem/1.15 Inter,system-ui,sans-serif;white-space:nowrap}
+.navbar .archie-launcher .launcher-art{width:44px}
+.navbar .archie-launcher:is(:hover,:focus-visible){background:#f2f6ff;border-color:#91afe2;color:#0036c0}
+.navbar .archie-launcher:focus-visible{outline:3px solid #0048bf;outline-offset:1px}
+@media(min-width:992px){
+ .navbar .archie-launcher{order:5;margin-inline:10px 0}
+}
+@media(max-width:1399.98px){
+ .navbar .archie-launcher span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(min-width:1400px){
+ .navbar .archie-launcher{border-color:#ccdaef;padding-inline:5px 12px}
+}
+@media(max-width:419.98px){
+ .navbar>.container{width:95%}
+ .navbar .archie-launcher{margin-inline:0;padding:0}
+ .navbar .navbar-brand{margin-right:0}
+}
+/* Leave room for the longer Spanish navigation and for enlarged text. */
+@media(min-width:1321px) and (max-width:1535px){
+ :lang(es) .navbar-expand-lg .navbar-nav{gap:.2rem}
+ :lang(es) .navbar .navbar-nav .nav-link{font-size:.92rem;padding-inline:.3rem}
+}
+@media(min-width:992px) and (max-width:1080px){
+ .navbar .navbar-nav .nav-link{padding-inline:.2rem}
+ .navbar .archie-launcher{margin-left:4px;padding:0}
+}

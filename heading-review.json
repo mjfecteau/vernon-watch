@@ -1,0 +1,1157 @@
+{
+ "files": {
+  "98a98fbced82aa90654b": {
+   "ref": "CC-2014-16",
+   "names": [
+    "James Hanlon",
+    "Maria Pacino",
+    "Frank Lucadamo #2131",
+    "Pedro Abreu #2073"
+   ],
+   "proof": [
+    [
+     "98a98fbced82aa90654b",
+     23,
+     "subject officer s hanlon 2077 pacino 2084 lucadamo 2131 abreu 2073"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "efb2d6770a911bd3f11e": {
+   "ref": "CC-2017-02",
+   "names": [
+    "Racquel Davidson",
+    "Mario Curzio"
+   ],
+   "proof": [
+    [
+     "efb2d6770a911bd3f11e",
+     4,
+     "alleged that p o davidson remained"
+    ],
+    [
+     "efb2d6770a911bd3f11e",
+     4,
+     "alleged that the supervisor later identified as lt curzio"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "dd37e299d927cb488b80": {
+   "ref": "CC-2010-48",
+   "names": [
+    "Jorge Monge"
+   ],
+   "proof": [
+    [
+     "dd37e299d927cb488b80",
+     3,
+     "nature of complaint p o jorge monge 2066 failed"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "9490c71218089b34f1c6": {
+   "ref": "CC-2023-MV-6317",
+   "names": [
+    "Mario Stewart"
+   ],
+   "proof": [
+    [
+     "9490c71218089b34f1c6",
+     4,
+     "alleges that sgt stewart physically poked him"
+    ]
+   ],
+   "role": "complaint",
+   "note": [
+    "The contact allegation names Stewart. The letter gives no separate finding for each officer.",
+    "La alegación de contacto físico identifica a Stewart. La carta no indica un resultado por agente."
+   ]
+  },
+  "c20ed420e9256064d67e": {
+   "ref": "CC-2022-01",
+   "names": [
+    "Christopher Cartwright",
+    "Allison Allen"
+   ],
+   "proof": [
+    [
+     "c20ed420e9256064d67e",
+     1,
+     "po cartwright ordered the complainant"
+    ],
+    [
+     "c20ed420e9256064d67e",
+     1,
+     "sergeant allen was rude and unprofessional"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "df03aaeffaa072d8e6d5": {
+   "ref": "CC-2019-33",
+   "names": [
+    "Richard Castelhano"
+   ],
+   "proof": [
+    [
+     "df03aaeffaa072d8e6d5",
+     6,
+     "alleges that p o castelhano used excessive force"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "526409e63dbd1d0d5404": {
+   "ref": "CC-2023-37",
+   "names": [
+    "Andrew Felix",
+    "Sharrika Brent",
+    "Gabriel Saladini"
+   ],
+   "proof": [
+    [
+     "526409e63dbd1d0d5404",
+     1,
+     "felix po s brent po g saladini"
+    ],
+    [
+     "d6c9bc4538af9ef6c975",
+     2,
+     "to p o andrew felix p o sharrika brent p o gabriel saladini"
+    ],
+    [
+     "d6c9bc4538af9ef6c975",
+     2,
+     "civilian complaint 2023 37 for your records civilian complaint filed against you"
+    ]
+   ],
+   "role": "notice",
+   "note": [
+    "The heading follows the final notice on page 2 of the related file. The initial report lists different names.",
+    "El título sigue el aviso final de la página 2 del archivo relacionado. El informe inicial enumera otros nombres."
+   ]
+  },
+  "c8ce8d78c50933029ccb": {
+   "ref": "CC-2023-10",
+   "names": [
+    "Brian Elegar"
+   ],
+   "proof": [
+    [
+     "c8ce8d78c50933029ccb",
+     3,
+     "events alleged in the complaint did occur as per officer elegar"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "c1333c3594775446f5cd": {
+   "ref": "CC-2013-48",
+   "names": [
+    "Richard Castelhano",
+    "Williams #2042"
+   ],
+   "proof": [
+    [
+     "c1333c3594775446f5cd",
+     5,
+     "civilian complaint that was lodged against p o castelhano and p o williams"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "5813605af975864b9d5e": {
+   "ref": "CC-2023-06",
+   "names": [
+    "Robert Wuttke"
+   ],
+   "proof": [
+    [
+     "5813605af975864b9d5e",
+     9,
+     "subject officer lt robert wuttke"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "7be7c8cd6bca722bd93f": {
+   "ref": "CC-2016-13",
+   "names": [
+    "Michael Hutchins"
+   ],
+   "proof": [
+    [
+     "7be7c8cd6bca722bd93f",
+     5,
+     "allegations against p o hutchins"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "3f9e679c6ebe360839ac": {
+   "ref": "CC-2023-48",
+   "names": [
+    "Gabriel Saladini",
+    "Willy Altema"
+   ],
+   "proof": [
+    [
+     "3f9e679c6ebe360839ac",
+     2,
+     "complaint against po saladini and po altema"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "3859a18ceb61fddadb49": {
+   "ref": "CC-2015-36",
+   "names": [
+    "Avion Lee"
+   ],
+   "proof": [
+    [
+     "3859a18ceb61fddadb49",
+     3,
+     "civilian complaint against po avion lee 2103"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "93208e3963abea6aba74": {
+   "ref": "IA-2020-6",
+   "names": [
+    "Allen Patterson"
+   ],
+   "proof": [
+    [
+     "93208e3963abea6aba74",
+     3,
+     "subject officer s detective allen patterson"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "5ea2da61be7d0b724f5c": {
+   "ref": "IA-2013-15",
+   "names": [
+    "Martin Bailey"
+   ],
+   "proof": [
+    [
+     "5ea2da61be7d0b724f5c",
+     2,
+     "committed by on duty detective martin bailey"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "b4ba1c72bd684701b7d9": {
+   "ref": "CC-2014-31",
+   "names": [
+    "Steven Sexton",
+    "Michael Kushnir",
+    "Martin Bailey",
+    "Orville Kitson",
+    "Marc Todaro",
+    "Jeremy Villanueva",
+    "Dan O’Grady"
+   ],
+   "proof": [
+    [
+     "b4ba1c72bd684701b7d9",
+     2,
+     "to sgt steven sexton p o michael kushnir sgt martin bailey p o orville kitson p o marc tadaro p o jeremy villanueva p o dan o grady"
+    ],
+    [
+     "b4ba1c72bd684701b7d9",
+     2,
+     "civilian complaint 14 31 for your records civilian complaint filed against you"
+    ],
+    [
+     "b4ba1c72bd684701b7d9",
+     34,
+     "daniel j id 2 todaro marc"
+    ]
+   ],
+   "role": "notice",
+   "note": [
+    "The names are from the notice for 14-31 on page 2. This file also contains 14-24. Page 2 spells the surname Tadaro. Pages 1 and 34 use Todaro.",
+    "Los nombres figuran en el aviso 14-31 de la página 2. Este archivo también incluye el caso 14-24. La página 2 usa el apellido Tadaro. Las páginas 1 y 34 indican Todaro."
+   ]
+  },
+  "4e2df63cdaa197628e11": {
+   "ref": "CC-2014-18",
+   "names": [
+    "Krista Mann",
+    "EZ Carruthers"
+   ],
+   "proof": [
+    [
+     "4e2df63cdaa197628e11",
+     3,
+     "krista mann sergeant 10 patrol"
+    ],
+    [
+     "4e2df63cdaa197628e11",
+     4,
+     "civ comp 2014 018 ez carruthers po 2046"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "6a441fcc4d95d838ec5e": {
+   "ref": "CC-2020-21",
+   "names": [
+    "John Hecht",
+    "Justin Keeney",
+    "Dante Barrera"
+   ],
+   "proof": [
+    [
+     "6a441fcc4d95d838ec5e",
+     2,
+     "disciplinary action for officers hecht or keeney"
+    ],
+    [
+     "6a441fcc4d95d838ec5e",
+     8,
+     "the report completed by po barrera"
+    ]
+   ],
+   "role": "complaint",
+   "note": [
+    "The unit roster and page 2 disagree about who was at the scene.",
+    "La lista de la unidad y la página 2 difieren sobre quiénes estuvieron en el lugar."
+   ]
+  },
+  "918e247eb05356a9a202": {
+   "ref": "CC-2019-18",
+   "names": [
+    "Robert Kressman",
+    "Rodney Henriquez"
+   ],
+   "proof": [
+    [
+     "918e247eb05356a9a202",
+     1,
+     "officers robert kressman and rodney henriquez"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "a293cfd888cdd19027c4": {
+   "ref": "CC-2012-47",
+   "names": [
+    "Det. Jones",
+    "Alissa Rhodes"
+   ],
+   "proof": [
+    [
+     "a293cfd888cdd19027c4",
+     3,
+     "complainant alleges that det jones and det rhodes"
+    ]
+   ],
+   "role": "complaint"
+  },
+  "c890166677a8aa6267a0": {
+   "ref": "CC-2023-MV-5805",
+   "names": [
+    "Mount Vernon Police Department"
+   ],
+   "proof": [
+    [
+     "c890166677a8aa6267a0",
+     5,
+     "entered illegally by the mount vernon buildings department and mount vernon police department"
+    ]
+   ],
+   "role": "agency"
+  }
+ },
+ "other": {
+  "15507fcf12ba1d6b4589": {
+   "reason": "internal charge"
+  },
+  "8a747fbe9408f7f963bf": {
+   "reason": "supervisor order"
+  },
+  "e06ab221e74442c3d41b": {
+   "reason": "internal identification card charge"
+  },
+  "b2815b16316d99baf4c8": {
+   "reason": "supervisor report"
+  },
+  "1de03490018e46ad6269": {
+   "reason": "separate internal investigation mentioning an earlier complaint"
+  },
+  "13528bf4bdf663116e4e": {
+   "reason": "related supervisory review"
+  },
+  "3ca2c7ce2c630d08ef28": {
+   "reason": "related supervisory review"
+  },
+  "4752d16f93edeadf6806": {
+   "reason": "related departmental charge"
+  },
+  "4068f0b5e3ff724433de": {
+   "reason": "quality control referral from IA"
+  },
+  "5de95cc056e1a679891b": {
+   "reason": "mixed correspondence and employee complaint"
+  },
+  "6d9ab085f785ccbc92ee": {
+   "reason": "employee complaint"
+  },
+  "a76a33c3d20259ceb703": {
+   "reason": "employment discrimination"
+  },
+  "f3d2db8a9d16a992e9ba": {
+   "reason": "employee complaint"
+  },
+  "a62e5995cb9e9f63fc3b": {
+   "reason": "individual discipline form"
+  },
+  "34a6cd4f418bffa4151e": {
+   "reason": "additional copy or decision",
+   "parent": "4e2df63cdaa197628e11"
+  },
+  "5d1f2cc447cd7d15106b": {
+   "reason": "additional copy or decision",
+   "parent": "c1333c3594775446f5cd"
+  },
+  "19132acc2fb32772d6f2": {
+   "reason": "additional copy or decision",
+   "parent": "918e247eb05356a9a202"
+  },
+  "4fba4555fbae7a63637d": {
+   "reason": "additional copy or decision",
+   "parent": "918e247eb05356a9a202"
+  },
+  "176d05fd43ba8d18dbe1": {
+   "reason": "additional copy or decision",
+   "parent": "df03aaeffaa072d8e6d5"
+  },
+  "d6c9bc4538af9ef6c975": {
+   "reason": "additional copy or decision",
+   "parent": "526409e63dbd1d0d5404"
+  }
+ },
+ "packets": {
+  "001": {
+   "names": [
+    "Joseph DeCarlo",
+    "Edwin Jimenez"
+   ],
+   "pages": [
+    1,
+    7,
+    17,
+    19
+   ],
+   "role": "form"
+  },
+  "002": {
+   "names": [
+    "Didier Florez",
+    "Cody Housen"
+   ],
+   "pages": [
+    37,
+    40,
+    43
+   ],
+   "role": "form",
+   "note": [
+    "The review identifies both officers on PDF page 4. Sgt. Florez lists shield #17 on PDF page 9. Officer Housen’s report lists #2080 on City source page 47, outside the public PDF. The handwritten number on PDF page 7 differs.",
+    "La revisión identifica a ambos agentes en la página 4 del PDF. El sargento Florez indica la placa #17 en la página 9. El informe del agente Housen indica la placa #2080 en la página original 47, fuera del PDF público. El número escrito a mano en la página 7 del PDF es distinto."
+   ]
+  },
+  "003": {
+   "names": [
+    "Brandon Hunter-Carney",
+    "Sharrika Brent"
+   ],
+   "pages": [
+    48,
+    49,
+    51,
+    69,
+    59
+   ],
+   "role": "review",
+   "note": [
+    "The doorway and property issues were reviewed separately.",
+    "Se revisaron por separado la entrada y las pertenencias."
+   ]
+  },
+  "004": {
+   "names": [],
+   "pages": [
+    81
+   ],
+   "role": "unknown",
+   "topics": [
+    "Use of force during an arrest",
+    "Uso de la fuerza durante un arresto"
+   ]
+  },
+  "005": {
+   "names": [
+    "Christopher Cartwright",
+    "Shanakay Irving"
+   ],
+   "pages": [
+    82,
+    94,
+    103,
+    104
+   ],
+   "role": "review"
+  },
+  "006": {
+   "names": [
+    "Steve Dandridge (DPW)"
+   ],
+   "pages": [
+    107,
+    108,
+    112
+   ],
+   "role": "form",
+   "note": [
+    "The review identifies the ticket writer as a Public Works employee. It says Gonzalez and Tetaj did not issue the ticket.",
+    "Según la revisión, la multa la emitió un empleado de Obras Públicas. No la emitieron Gonzalez ni Tetaj."
+   ]
+  },
+  "007": {
+   "names": [
+    "Lexis Campbell",
+    "Rajen Shah",
+    "James Johnson"
+   ],
+   "pages": [
+    121,
+    127
+   ],
+   "role": "review"
+  },
+  "008": {
+   "names": [
+    "McPartland"
+   ],
+   "pages": [
+    197,
+    199
+   ],
+   "role": "review",
+   "note": [
+    "The complaint questioned the interrogation. The review separately addressed camera use by Baker, Marcano and Mason.",
+    "La queja cuestionó el interrogatorio. La revisión trató por separado el uso de cámaras de Baker, Marcano y Mason."
+   ]
+  },
+  "009": {
+   "names": [
+    "Betty",
+    "Martinez"
+   ],
+   "pages": [
+    215
+   ],
+   "note": [
+    "The complaint lists Betty as #2113 and Martinez as #2082, without first names. A separate MVPD report lists Betty as #2008. The badge numbers differ, so the two reports may refer to different officers.",
+    "La queja identifica a Betty con la placa #2113 y a Martinez con la #2082, sin nombres de pila. Otro informe del MVPD indica la placa #2008 para Betty. La diferencia podría deberse a que se trata de dos personas distintas."
+   ],
+   "role": "form"
+  },
+  "010": {
+   "names": [
+    "Maximillian Ward",
+    "Relvas",
+    "Centeno"
+   ],
+   "pages": [
+    217,
+    225
+   ],
+   "role": "review"
+  },
+  "011": {
+   "names": [
+    "James McPartland Jr."
+   ],
+   "pages": [
+    227,
+    233,
+    243
+   ],
+   "role": "review",
+   "note": [
+    "The complaint identifies the operator by role. The review recommends a reprimand for McPartland and clears the dispatchers.",
+    "La queja identifica al operador por su función. La revisión recomienda una amonestación para McPartland y exime a los operadores."
+   ]
+  },
+  "012": {
+   "names": [
+    "Zaree Foster"
+   ],
+   "pages": [
+    248,
+    253,
+    249
+   ],
+   "role": "form"
+  },
+  "013": {
+   "names": [
+    "Patrese Magwood",
+    "Christian Pacheco"
+   ],
+   "pages": [
+    258,
+    261,
+    262
+   ],
+   "role": "review"
+  },
+  "014": {
+   "names": [
+    "Krystal Johnson"
+   ],
+   "pages": [
+    297,
+    301
+   ],
+   "role": "form"
+  },
+  "015": {
+   "names": [
+    "Andrew Felix"
+   ],
+   "pages": [
+    315,
+    319
+   ],
+   "role": "form",
+   "note": [
+    "The form also lists an unidentified officer.",
+    "El formulario también menciona a un agente sin identificar."
+   ]
+  },
+  "016": {
+   "names": [
+    "Wendell Griffin",
+    "Earl Scott"
+   ],
+   "pages": [
+    327,
+    334,
+    329
+   ],
+   "role": "review",
+   "note": [
+    "The review says Scott was absent.",
+    "Según la revisión, Scott no estaba presente."
+   ]
+  },
+  "017": {
+   "names": [
+    "Anthony Burnett"
+   ],
+   "pages": [
+    344,
+    345,
+    346
+   ],
+   "role": "form"
+  },
+  "018": {
+   "names": [
+    "Allen Patterson",
+    "Brian Bamfo"
+   ],
+   "pages": [
+    348,
+    353,
+    357,
+    356
+   ],
+   "role": "form"
+  },
+  "020": {
+   "names": [
+    "Brian Familia"
+   ],
+   "pages": [
+    377,
+    381,
+    383
+   ],
+   "role": "form"
+  },
+  "021": {
+   "names": [
+    "Joshua Marcano",
+    "David Tlatelpa"
+   ],
+   "pages": [
+    385,
+    387,
+    403,
+    404
+   ],
+   "role": "review"
+  },
+  "022": {
+   "names": [
+    "Zaree Foster"
+   ],
+   "pages": [
+    409
+   ],
+   "role": "form"
+  },
+  "023A": {
+   "names": [
+    "Edwin Jimenez #2183"
+   ],
+   "pages": [
+    412,
+    413
+   ],
+   "role": "form",
+   "note": [
+    "The complaint lists shield #2183. MVPD reports on source pages 19 and 439 identify the officer as Edwin Jimenez.",
+    "La queja indica la placa n.º 2183. Los informes del MVPD en las páginas 19 y 439 del archivo original identifican al agente como Edwin Jimenez."
+   ]
+  },
+  "023B": {
+   "names": [
+    "Mark Symonette"
+   ],
+   "pages": [
+    414,
+    823
+   ],
+   "role": "form",
+   "note": [
+    "Name matched by surname and badge #6 on source page 823.",
+    "Nombre cotejado por apellido y placa n.º 6 en la página original 823."
+   ]
+  },
+  "023C": {
+   "names": [
+    "Patrese Magwood"
+   ],
+   "pages": [
+    416,
+    417,
+    261
+   ],
+   "role": "form",
+   "note": [
+    "Name matched by surname and badge #2186 on source page 261.",
+    "Nombre cotejado por apellido y placa n.º 2186 en la página original 261."
+   ]
+  },
+  "023D": {
+   "names": [
+    "Joseph Aufiero #2172"
+   ],
+   "pages": [
+    422
+   ],
+   "role": "form",
+   "topics": [
+    "Confrontation at the police station",
+    "Enfrentamiento en la comisaría"
+   ],
+   "note": [
+    "The form lists Aufiero and #2172. Department record 93-2022-111 pairs Joseph Aufiero with the same badge on pages 6 and 11.",
+    "El formulario indica Aufiero y la placa #2172. Las páginas 6 y 11 del expediente 93-2022-111 vinculan a Joseph Aufiero con esa placa."
+   ]
+  },
+  "024": {
+   "names": [],
+   "pages": [
+    429,
+    430
+   ],
+   "role": "unknown",
+   "topics": [
+    "Officer conduct in a storage access dispute",
+    "Trato policial en una disputa por el acceso a un depósito"
+   ]
+  },
+  "025": {
+   "names": [
+    "Raiton Betty"
+   ],
+   "pages": [
+    431,
+    437
+   ],
+   "role": "review",
+   "note": [
+    "The review says R. Betty. The signed report lists #2008 and spells the first name “Ration.” MVPD record 93-2023-10, page 9, matches the personnel number and shield to Raiton Betty.",
+    "La revisión indica R. Betty. El informe firmado muestra la placa #2008 y el nombre «Ration». La página 9 del expediente 93-2023-10 del MVPD vincula el número de personal y la placa con Raiton Betty."
+   ]
+  },
+  "026": {
+   "names": [],
+   "pages": [
+    466,
+    467
+   ],
+   "role": "referral",
+   "note": [
+    "The officer fields on page 2 appear to read “Muhammad, Arthur Glover” and “Johnson, Nichelle.” The third entry reads “Micheal” with an unclear surname. The memo confirms the referral. It does not verify these identities or their roles.",
+    "En los campos de agentes de la página 2 parecen figurar «Muhammad, Arthur Glover» y «Johnson, Nichelle». La tercera línea dice «Micheal» con un apellido poco legible. El memorando confirma la remisión, sin verificar las identidades ni los cargos."
+   ]
+  },
+  "027": {
+   "names": [
+    "Patrese Magwood"
+   ],
+   "pages": [
+    469,
+    472,
+    476
+   ],
+   "role": "review"
+  },
+  "028": {
+   "names": [],
+   "pages": [
+    482,
+    483,
+    484
+   ],
+   "role": "response",
+   "note": [
+    "Officer Cabral and Communications Specialist Darmand took the calls. Officer O’Connor towed the vehicle. Officer Alexander Green supplied recordings for the review. The complaint did not single out a staff member. City records on source pages 495 and 499–501 confirm the first names and O’Connor’s badge.",
+    "La agente Cabral y el especialista en comunicaciones Darmand atendieron las llamadas. El agente O’Connor remolcó el vehículo. El agente Alexander Green entregó las grabaciones para la revisión. La queja no señaló a una persona en particular. Las páginas originales 495 y 499 a 501 confirman los nombres de pila y la placa de O’Connor."
+   ],
+   "topics": [
+    "Police response to reports of illegal parking and abandoned vehicles",
+    "Respuesta policial a reportes de estacionamiento ilegal y vehículos abandonados"
+   ],
+   "responders": [
+    "Junior A. O'Connor",
+    "Bethania Cabral",
+    "CS LeClerc A. Darmand"
+   ]
+  },
+  "029": {
+   "names": [
+    "Alphonse Piliero"
+   ],
+   "pages": [
+    503,
+    504,
+    506
+   ],
+   "role": "form"
+  },
+  "030": {
+   "names": [
+    "Ramone McConnell",
+    "Stevesha Marsden",
+    "Dammone Mack"
+   ],
+   "pages": [
+    510,
+    519,
+    520,
+    523
+   ],
+   "role": "review"
+  },
+  "031": {
+   "names": [
+    "Edward Fitchett"
+   ],
+   "pages": [
+    539,
+    544,
+    542
+   ],
+   "role": "review",
+   "note": [
+    "The form and the officer’s report use Fitchett. The review also uses Fitchette.",
+    "El formulario y el informe del agente dicen Fitchett. La revisión también usa Fitchette."
+   ]
+  },
+  "032": {
+   "names": [],
+   "pages": [
+    547,
+    548,
+    549
+   ],
+   "role": "response",
+   "note": [
+    "The review identifies Officers Shah and Altema and dispatch staff Darmand and Smith. The complaint concerned the response and did not single out an officer. Source pages 557 and 576–580 identify staff. Detective Darius Mitchell wrote a supplemental report on source page 592.",
+    "La revisión identifica a los agentes Shah y Altema y al personal de la central de comunicaciones, Darmand y Smith. La queja se refería a la respuesta sin señalar a un agente en particular. Las páginas originales 557 y 576 a 580 identifican al personal. El detective Darius Mitchell redactó un informe adicional en la página original 592."
+   ],
+   "topics": [
+    "Burglary response and documentation of injuries",
+    "Respuesta policial ante un robo y registro de lesiones"
+   ],
+   "responders": [
+    "Rajen S. Shah",
+    "Willy Altema",
+    "CS LeClerc A. Darmand",
+    "CS Cheryl Smith"
+   ]
+  },
+  "033": {
+   "names": [
+    "Jeverson Cruz"
+   ],
+   "pages": [
+    593,
+    595
+   ],
+   "role": "review"
+  },
+  "034": {
+   "names": [
+    "Brian Familia"
+   ],
+   "pages": [
+    613,
+    619,
+    628
+   ],
+   "role": "form"
+  },
+  "035": {
+   "names": [
+    "Jessica Baker"
+   ],
+   "pages": [
+    631,
+    644
+   ],
+   "role": "form"
+  },
+  "036": {
+   "names": [
+    "Mitchell"
+   ],
+   "pages": [
+    657
+   ],
+   "role": "form",
+   "note": [
+    "The form names Detective Mitchell and leaves the badge number blank. The second officer is unnamed.",
+    "El formulario identifica al detective Mitchell solo por apellido y deja la placa en blanco. No se indica el nombre de la segunda agente."
+   ]
+  },
+  "037": {
+   "names": [
+    "Mark Symonette"
+   ],
+   "pages": [
+    663,
+    823
+   ],
+   "role": "form",
+   "note": [
+    "Name matched by surname and badge #6 on source page 823.",
+    "Nombre cotejado por apellido y placa n.º 6 en la página original 823."
+   ]
+  },
+  "038": {
+   "names": [
+    "Gregory Basciano"
+   ],
+   "pages": [
+    672
+   ],
+   "role": "form"
+  },
+  "039": {
+   "names": [
+    "Kristin Rose Hambas"
+   ],
+   "pages": [
+    675,
+    699
+   ],
+   "role": "review"
+  },
+  "040": {
+   "names": [
+    "Peter Vitelli"
+   ],
+   "pages": [
+    700,
+    706,
+    712
+   ],
+   "role": "review"
+  },
+  "041": {
+   "names": [
+    "Eduardo Pedrosa",
+    "Christian Pacheco"
+   ],
+   "pages": [
+    715,
+    718,
+    724,
+    725
+   ],
+   "role": "review"
+  },
+  "042": {
+   "names": [
+    "Joshua Marcano"
+   ],
+   "pages": [
+    731,
+    738
+   ],
+   "role": "form"
+  },
+  "043": {
+   "names": [
+    "Earl Scott"
+   ],
+   "pages": [
+    747,
+    750,
+    758
+   ],
+   "role": "form"
+  },
+  "044": {
+   "names": [
+    "Gregory Basciano"
+   ],
+   "pages": [
+    780,
+    782,
+    785
+   ],
+   "role": "reporting",
+   "note": [
+    "The form says “Basicano” and #2058. The incident reports name Gregory Basciano as the reporting officer. The spelling differs, and the badge number is unverified.",
+    "El formulario dice «Basicano» y n.º 2058. Los informes identifican a Gregory Basciano como agente que redactó el informe. Los apellidos no coinciden y el número de placa sigue sin verificarse."
+   ]
+  },
+  "045": {
+   "names": [
+    "Michael Barnes"
+   ],
+   "pages": [
+    793,
+    795,
+    810
+   ],
+   "role": "review",
+   "note": [
+    "The complaint concerned handcuffing. The review identifies Sgt. Barnes as the person who applied the handcuffs.",
+    "La queja se refería al uso de esposas. La revisión identifica al sargento Barnes como quien las colocó."
+   ]
+  },
+  "046": {
+   "names": [
+    "Jorge Monge"
+   ],
+   "pages": [
+    814
+   ],
+   "role": "form"
+  },
+  "047": {
+   "names": [
+    "Mark Symonette"
+   ],
+   "pages": [
+    821,
+    823
+   ],
+   "role": "review"
+  },
+  "048": {
+   "names": [
+    "Andrew Martin",
+    "Michael Balducci",
+    "Charles Rizzo"
+   ],
+   "pages": [
+    827,
+    837,
+    840,
+    834
+   ],
+   "role": "review"
+  },
+  "049": {
+   "names": [
+    "Caldwell"
+   ],
+   "pages": [
+    849
+   ],
+   "role": "form"
+  },
+  "050": {
+   "names": [
+    "#2088",
+    "#2127"
+   ],
+   "pages": [
+    854
+   ],
+   "role": "badge",
+   "topics": [
+    "Home entry after a reported leak",
+    "Entrada a una vivienda tras el aviso de una fuga"
+   ]
+  },
+  "051": {
+   "names": [
+    "Det. Khi (?)",
+    "Det. Rose",
+    "Det. Jones"
+   ],
+   "pages": [
+    861
+   ],
+   "role": "form",
+   "note": [
+    "The handwriting appears to say “Khi” and lists Rose as retired. Montika Jones is a possible match for Detective Jones. The form gives no first name or badge for Jones. The numbers 5560 BJ and 6619 BK match staff IDs for John Beckham and Kyren Braunskill in report 26-4417. That report lists Beckham as lead investigator and Braunskill as the person who assigned the case. It does not confirm the handwritten names or shield numbers.",
+    "El primer nombre parece decir «Khi» y el formulario indica que Rose se jubiló. Montika Jones podría ser la detective Jones. El formulario no indica su nombre de pila ni su placa. Los números 5560 BJ y 6619 BK coinciden con los identificadores de John Beckham y Kyren Braunskill en el informe 26-4417. Según el informe, Beckham investigó el caso y Braunskill lo asignó. No se confirman los nombres manuscritos ni los números de placa."
+   ]
+  },
+  "052": {
+   "names": [
+    "#9023"
+   ],
+   "pages": [
+    870
+   ],
+   "role": "badge",
+   "topics": [
+    "Cash amount on a property receipt",
+    "Cantidad de efectivo en un recibo de pertenencias"
+   ]
+  },
+  "053": {
+   "names": [
+    "Bocher",
+    "#2076"
+   ],
+   "pages": [
+    878
+   ],
+   "role": "form"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+.summary-panel {border:1px solid #cfdef1;background:#f6f9fe;border-radius:1rem;padding:clamp(1rem,2.4vw,1.5rem);margin:1rem 0}
+#detail .summary-panel h3 {font-size:1.23rem;letter-spacing:-.02em;margin:0 0 1rem;color:#0a4ca3}
+.record-basics{display:grid;gap:.88rem;margin:0 0 .95rem;line-height:1.48;overflow-wrap:anywhere}
+.record-basics dt{font-weight:700;color:#102d53}
+.record-basics dd{color:#203958;margin:.16rem 0 0}
+.proof-pages{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem;font-size:.92rem;border-top:1px solid #dce6f3;padding-top:.5rem}
+.proof-pages span{font-weight:600;color:#455c7b}
+.proof-pages a{display:inline-flex;align-items:center;min-height:2.5rem;font-weight:600}
+.summary-source{padding:.72rem .15rem;border-top:1px solid #e1e9f5;overflow-wrap:anywhere}
+.summary-source summary{font-size:.97rem;font-weight:600}
+#detail #detail-title{line-height:1.22;font-size:clamp(1.25rem,3vw,1.7rem);overflow-wrap:anywhere}
+#detail .detail-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+#detail .detail-actions>*{font-size:1rem;line-height:1.4;min-height:44px}
+#detail .summary-source #page-content{font-size:.94rem}
+.record-info .record-basics{margin:.75rem 0;gap:.55rem;font-size:.97rem}
+.record-roles{display:grid;gap:.28rem;margin:.45rem 0 .65rem;line-height:1.45;font-size:.9rem;overflow-wrap:anywhere}
+.record-roles>div{display:flex;align-items:baseline;gap:.2rem .85rem;flex-wrap:wrap}
+.record-roles dt{color:#435b79;font-weight:600;min-width:11em}
+.record-roles dd{margin:0;color:#112b51;flex:1 1 14em}
+.record-roles [data-role=review] dt{color:#0a6264}
+#officer-form .filter-controls{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 1rem}
+#officer-form .filter-controls #advanced[open]{width:100%}
+#officer-form .people-index{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;font-size:.94rem;text-underline-offset:.19em}
+#officer-form .people-index:hover{color:#ffd48e}
+@media(max-width:540px){.record-roles>div{display:block}.record-roles dt{font-size:.83rem}.record-roles{gap:.4rem}#officer-form .people-index{font-size:.88rem}}
+@media(max-width:540px){#detail .detail-actions>*{width:100%}#detail .summary-panel{padding:.85rem}#detail .proof-pages span{width:100%}#detail .summary-source{font-size:.92rem}}
+
+
+.complaint-card{overflow-wrap:anywhere}
+.complaint-card h3,.complaint-card h3>a,.complaint-card h3>button{font-weight:700;color:var(--bs-link-color,#0048b1);font-size:1.25rem;line-height:1.3}
+.complaint-card h3>button{white-space:normal;overflow-wrap:anywhere;border:0}
+.complaint-card h3>a:hover,.complaint-card h3>button:hover{text-decoration:underline}

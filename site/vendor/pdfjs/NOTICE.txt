@@ -1,0 +1,9 @@
+PDF.js (pdfjs-dist 6.5.438), Mozilla Foundation
+https://github.com/mozilla/pdf.js
+Apache License, Version 2.0. See LICENSE.
+
+Files in this directory are distributed unmodified by npm package content.
+The legacy ES modules pdf.min.mjs and pdf.worker.min.mjs use the .js extension
+for compatibility with the site's JavaScript MIME configuration.
+The included JavaScript image decoders serve scanned PDF pages without WebAssembly.
+See LICENSE_JBIG2, LICENSE_OPENJPEG, LICENSE_PDFJS_JBIG2 and LICENSE_PDFJS_OPENJPEG.

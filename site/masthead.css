@@ -1,0 +1,97 @@
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair.woff2) format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-italic.woff2) format('woff2');font-weight:700 900;font-style:italic;font-display:swap}
+:root{--midnight:#031534;--royal:#003ed6;--amber:#ffbf65;--editorial:"Playfair Display",Georgia,serif;--bs-body-font-family:Inter,system-ui,sans-serif}
+.home-width,.navbar>.container{width:91%;max-width:1400px;margin-inline:auto;padding-inline:0}
+.navbar{padding-block:10px}
+.navbar .navbar-brand{font-size:clamp(1.32rem,2.25vw,1.78rem);font-weight:800;letter-spacing:-.042em;gap:.66rem;color:#081b48}
+.navbar-brand img{width:clamp(36px,3.4vw,43px);height:auto}
+.navbar-brand b{font-weight:800;color:#053ed3}
+.navbar .locale{display:inline-flex;align-items:center;gap:.48rem;font-size:.91rem;text-decoration:none;color:#003ed6;min-height:44px}
+.locale:before{content:"";width:1px;height:1.28rem;background:#a2afbd;margin-right:.85rem}
+.locale .symbol{width:1rem;height:1rem}
+.navbar .nav-link{color:#081a3d;font-size:clamp(.85rem,1.15vw,1rem);font-weight:550}
+.navbar a:hover,.more-resources a:hover{text-decoration:underline;text-underline-offset:4px}
+.navbar .navbar-brand:hover{text-decoration:none}
+.navbar-toggler{min-width:44px;min-height:44px}
+.navbar .nav-link[aria-current]{color:#003cc9;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.navbar :focus-visible{outline:3px solid #0048bf;outline-offset:3px}
+@media(max-width:991.98px){
+ .navbar{padding-block:8px}
+ .navbar-nav .nav-link{min-height:44px;display:flex;align-items:center}
+}
+@media(max-width:767.98px){
+ .navbar{padding-block:6px}
+ .navbar .navbar-brand{font-size:clamp(1rem,4.7vw,1.31rem);gap:7px}
+ .navbar .navbar-brand img{width:32px}
+ .navbar .locale{margin-right:4px;gap:.3rem;font-size:.85rem}
+ .locale:before{display:none}
+}
+@media(max-width:420px){
+ .locale .symbol{display:none}
+ .navbar .locale{margin-left:auto}
+}
+@media(max-width:359px){
+ .navbar .navbar-brand img{width:28px}
+ .navbar .navbar-brand{font-size:.96rem}
+ .navbar .locale{font-size:.78rem}
+}
+/* Interior pages use the same City Hall illustration at its native proportions. */
+.section-mast{
+ position:relative;isolation:isolate;overflow:hidden;background:#01142f;color:white;
+ min-height:clamp(232px,21.5vw,338px);display:flex;align-items:center
+}
+.section-mast::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url(/courthouse.webp) right center/auto 100% no-repeat;
+ mask-image:linear-gradient(90deg,transparent 31%,#0004 50%,#000 69%)
+}
+.section-mast .home-width{padding-block:clamp(25px,3vw,46px)}
+.section-mast h1{
+ font:800 clamp(2.65rem,4.4vw,4.45rem)/1.1 var(--editorial);letter-spacing:-.04em;
+ margin:0;max-width:61%;text-wrap:balance;color:white
+}
+.section-mast .deck{color:#f5f7ff;max-width:min(55%,38rem);margin:.67rem 0 0;line-height:1.48;font-size:clamp(1rem,1.39vw,1.23rem);text-wrap:pretty}
+.section-label{display:flex;align-items:center;gap:1em;margin:0 0 1.15em;color:white;font-size:clamp(.67rem,1vw,.88rem);letter-spacing:.17em;text-transform:uppercase;font-weight:700}
+.section-label::before{content:"";width:3em;height:2.5px;background:#ffad46}
+.section-mast+.portal,.section-mast+.guide-layout{margin-top:clamp(16px,2vw,32px)}
+@media(min-width:1750px){
+ .section-mast::before{right:calc(50% - 875px);mask-image:linear-gradient(90deg,transparent 38%,#000 72%,#000 90%,transparent)}
+}
+@media(max-width:991.98px){
+ .section-mast::before{mask-image:linear-gradient(90deg,transparent 22%,#0003 48%,#000 69%)}
+ .section-label{font-size:.63rem;letter-spacing:.13em}
+ .section-mast h1{font-size:clamp(2.1rem,4.7vw,2.9rem)}
+ .section-mast .deck{max-width:54%;font-size:.96rem}
+}
+@media(max-width:700px){
+ .section-mast{min-height:clamp(160px,38vw,220px);align-items:flex-start}
+ .section-mast::before{background-position:right top;background-size:auto min(39vw,235px);
+  mask-image:linear-gradient(to right,transparent 33%,#0002 53%,#000 71%),linear-gradient(#000 0 min(29vw,189px),transparent min(39vw,235px));mask-composite:intersect}
+ .section-mast .home-width{padding-block:24px 22px}
+ .section-label{font-size:.66rem;gap:.8em;letter-spacing:.115em;margin-bottom:.78rem}
+ .section-label span{display:none}
+ .section-label::before{width:1.9em}
+ .section-mast h1{font-size:clamp(1.7rem,7.3vw,2.55rem);line-height:1.07;max-width:60%}
+ .section-mast .deck{font-size:.93rem;max-width:100%;margin-top:.85rem}
+ .section-mast .home-width:has(.deck) h1{min-height:min(19vw,110px)}
+}
+@media print{.section-mast{display:none}.section-mast+.guide-layout{margin-top:0}}
+/* Give utility copy sufficient contrast on the pale page background. */
+footer .text-secondary{color:#495d76!important}
+@media(max-width:767.98px){
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(1rem,16px)}
+}
+@media(min-width:992px){
+ .navbar-expand-lg .navbar-nav{gap:clamp(0rem, .65vw, .8rem)}
+ .navbar-expand-lg .navbar-nav .nav-link{padding-inline:clamp(.28rem,.4vw,.5rem)}
+ .navbar .locale{margin-left:clamp(.65rem,1vw,1.4rem)}
+}
+@media(min-width:992px) and (max-width:1320px){
+ .navbar>.container{width:96%}
+ .navbar-expand-lg .navbar-nav{gap:0}
+ .navbar .navbar-brand{font-size:clamp(1.1rem,1.85vw,1.47rem);gap:7px}
+ .navbar .navbar-nav .nav-link{font-size:clamp(.81rem,1.15vw,.95rem)}
+ .navbar .locale{font-size:.84rem;gap:.34rem}
+ .navbar .locale:before{margin-right:.35rem}
+}

@@ -1,0 +1,1 @@
+{"name":"mvpdrecords-cloudflare","private":true,"type":"module","scripts":{"build":"node build.js","test":"node --test test/*.test.js"},"devDependencies":{"wrangler":"4.173.1"}}

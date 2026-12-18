@@ -1,0 +1,9 @@
+node_modules/
+*.pdf
+.wrangler/
+.dev.vars
+archie-config
+
+# Full scanned text can contain private contact details
+site/corpus.json
+site/records-index/

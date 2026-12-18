@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="/home.css?v=home1x"><link rel="preload" as="image" href="/courthouse.webp" fetchpriority="high"><link rel="preload" as="font" href="/fonts/playfair.woff2" type="font/woff2" crossorigin><script src="/home.js?v=home1" defer></script></head>
+<body><a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+<nav class="navbar bg-white navbar-expand-lg" aria-label="Main navigation"><div class="container">
+<a class="navbar-brand" href="/"><img width="42" height="42" src="/favicon.svg" alt=""><span>Ve<span class="brand-r">r</span>non <b>Watch</b></span></a>
+<a class="locale" lang="es" hreflang="es" href="/es/"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg>Español</a>
+<button class="navbar-toggler" id="menu" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div id="nav" class="collapse navbar-collapse"><div class="navbar-nav align-items-lg-center ms-auto">
+<a href="/database/" class="nav-link">Database</a><a href="/library/" class="nav-link">Complaint Library</a><a href="/records-room/" class="nav-link">Reading Room</a><a href="/resources/" class="nav-link">Resources</a><a href="/guide/" class="nav-link">Complaints</a><a href="/guide/#footage" class="nav-link">FOIL requests</a><a href="/news/" class="nav-link">News</a></div>
+</div></div></nav>
+<main id="main">
+<section class="mast" aria-labelledby="title">
+<div class="scene" aria-hidden="true"></div>
+<div class="home-width">
+<p class="kicker">Independent archive <span>/</span> Mount Vernon, NY</p>
+<h1 id="title">Mount Vernon police, <em>on the record.</em></h1>
+<p class="intro">Look up an officer. Trace a complaint. Read the original files.</p>
+<div class="lookup-tabs" id="officers" role="tablist" aria-label="Explore the archive">
+<button type="button" role="tab" aria-selected="true" aria-controls="officer-panel" id="officer-heading"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.6"/><path d="m16 16 5 5"/></svg><span>Search records</span></button>
+<button type="button" role="tab" aria-selected="false" aria-controls="assistant" id="ask-archie" tabindex="-1"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18H5l-2 3 .9-5A8 8 0 0 1 11 3h3a7.5 7.5 0 1 1 0 15z"/></svg><span>Ask Archie</span></button>
+</div>
+<section id="officer-panel" role="tabpanel" aria-labelledby="officer-heading">
+<form id="officer-form" aria-describedby="search-help coverage-note">
+<div class="quick">
+<label class="visually-hidden" for="query">Officer name, case or shield number</label>
+<input id="query" type="search" maxlength="128" autocomplete="off" enterkeyhint="search" aria-describedby="search-help" placeholder="Officer name, case or shield number">
+<button class="btn btn-primary" id="find" type="submit" disabled>Search <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</div>
+<span class="visually-hidden" id="search-help">Search by name, case number or badge number. Open Advanced search for separate fields and more filters.</span>
+<div class="filter-controls">
+<details id="advanced">
+<summary><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h3m4 0h13M2 12h13m4 0h3M2 19h6m4 0h10"/><circle cx="7" cy="5" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="10" cy="19" r="2"/></svg>Advanced search<span id="filter-count" aria-live="polite"></span></summary>
+<div class="row g-3"><div class="col-sm-6"><label for="first">First name</label><input class="form-control" id="first" maxlength="65" autocomplete="off" type="search" placeholder="e.g. Alex" ></div><div class="col-sm-6"><label for="last">Last name</label><input class="form-control" id="last" maxlength="65" autocomplete="off" type="search" placeholder="e.g. Cruz" ></div>
+
+<div class="col-sm-6"><label for="case">Case number</label><input class="form-control" id="case" maxlength="65" autocomplete="off" type="search" placeholder="e.g. CC-2023-MV-5805" ></div><div class="col-sm-6"><label for="shield">Badge (shield) number or staff ID</label><input class="form-control" id="shield" maxlength="65" autocomplete="off" type="search" placeholder="Up to 8 digits" inputmode="numeric" pattern="[0-9]{1,8}" title="Enter up to eight digits"></div>
+<div class="col-sm-6"><label for="year">Case year</label><select class="form-select" id="year"><option value="">All years</option></select></div>
+<div class="col-sm-6"><label for="availability">Searchable pages</label><select class="form-select" id="availability"><option value="">All documents</option><option value="complete">All pages</option><option value="partial">Some pages</option><option value="none">No pages</option></select></div>
+</div>
+<div class="more-actions"><button type="reset" class="btn reset-link"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg> Reset</button><button type="submit" class="btn btn-primary apply">Search<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></details>
+
+</div>
+
+</form>
+<div class="hits" hidden><div id="officer-status" role="status" tabindex="-1"></div><div id="officer-results"></div><div id="officer-mentions" aria-live="polite"></div><button class="btn btn-outline-primary" id="more-officers" hidden>Show more matches</button></div>
+</section>
+<section class="panel portal-body" id="assistant" role="tabpanel" aria-labelledby="ask-archie" hidden tabindex="-1">
+<h2 class="visually-hidden" id="chat-heading"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-5q-1-1-1-3V7q0-3 3-3zM8 9h8m-8 4h5"/></svg> Records chat</h2>
+<p class="urgent">In an emergency, call 911. Archie can’t send help.</p>
+<!--chat--></section>
+</div>
+</section>
+<section class="home-width resident-links" aria-labelledby="resident">
+<h2 id="resident">Resident resources</h2>
+<div class="topics"><a class="topic" href="/guide/#complaints"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9V6l-5-5H4Q2 1 2 3v18q0 2 2 2h9M13 1v5h5M5 9h9M5 13h6M5 17h3M21 11l2 2-8 8-3 1 1-3zM19 13l2 2"/></svg><span><strong>File a complaint</strong><small>Forms and next steps</small></span></a><a class="topic" href="/guide/#footage"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="15" height="14" rx="2"/><path d="m16 9 6-4q1-.4 1 1v12q0 1.4-1 1l-6-4z"/></svg><span><strong>Request footage</strong><small>FOIL request guide</small></span></a><a class="topic" href="/library/"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3 4 3 1 5v15c3-2 8-2 11 1 3-3 8-3 11-1V5c-3-2-8-2-11 1v15"/></svg><span><strong>Browse complaints</strong><small>Explore original documents</small></span></a></div>
+<p class="coverage-2025" id="coverage-note" role="note"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.1"/></svg><span>We’re still adding 2025 civilian complaints. Counts for that year are incomplete.</span></p>
+<div class="more-resources"><a href="/guide/#report">DOJ investigation</a> <a href="/records-room/">Reading Room</a> <span>A complaint is an allegation. Check the original record for findings.</span></div>
+</section>

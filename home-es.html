@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="/home.css?v=home1x"><link rel="preload" as="image" href="/courthouse.webp" fetchpriority="high"><link rel="preload" as="font" href="/fonts/playfair.woff2" type="font/woff2" crossorigin><script src="/home.js?v=home1" defer></script></head>
+<body><a class="visually-hidden-focusable skip-link" href="#main">Ir al contenido</a>
+<nav class="navbar bg-white navbar-expand-lg" aria-label="Navegación principal"><div class="container">
+<a class="navbar-brand" href="/es/"><img width="42" height="42" src="/favicon.svg" alt=""><span>Ve<span class="brand-r">r</span>non <b>Watch</b></span></a>
+<a class="locale" lang="en" hreflang="en" href="/"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg>English</a>
+<button class="navbar-toggler" id="menu" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-expanded="false" aria-controls="nav" aria-label="Mostrar u ocultar el menú"><span class="navbar-toggler-icon"></span></button>
+<div id="nav" class="collapse navbar-collapse"><div class="navbar-nav align-items-lg-center ms-auto">
+<a href="/es/database/" class="nav-link">Base de datos</a><a href="/es/library/" class="nav-link">Biblioteca de quejas</a><a href="/es/records-room/" class="nav-link">Sala de lectura</a><a href="/es/resources/" class="nav-link">Recursos</a><a href="/es/guide/" class="nav-link">Quejas</a><a href="/es/guide/#footage" class="nav-link">Solicitudes FOIL</a><a href="/es/news/" class="nav-link">Noticias</a></div>
+</div></div></nav>
+<main id="main">
+<section class="mast" aria-labelledby="title">
+<div class="scene" aria-hidden="true"></div>
+<div class="home-width">
+<p class="kicker">Archivo independiente <span>/</span> Mount Vernon, NY</p>
+<h1 id="title">Policía de Mount Vernon, <em>en los archivos.</em></h1>
+<p class="intro">Busque a un agente. Siga una queja. Lea los documentos originales.</p>
+<div class="lookup-tabs" id="officers" role="tablist" aria-label="Consultar el archivo">
+<button type="button" role="tab" aria-selected="true" aria-controls="officer-panel" id="officer-heading"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.6"/><path d="m16 16 5 5"/></svg><span>Buscar registros</span></button>
+<button type="button" role="tab" aria-selected="false" aria-controls="assistant" id="ask-archie" tabindex="-1"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18H5l-2 3 .9-5A8 8 0 0 1 11 3h3a7.5 7.5 0 1 1 0 15z"/></svg><span>Pregunte a Archie</span></button>
+</div>
+<section id="officer-panel" role="tabpanel" aria-labelledby="officer-heading">
+<form id="officer-form" aria-describedby="search-help coverage-note">
+<div class="quick">
+<label class="visually-hidden" for="query">Nombre, número de caso o de placa</label>
+<input id="query" type="search" maxlength="128" autocomplete="off" enterkeyhint="search" aria-describedby="search-help" placeholder="Nombre, número de caso o de placa">
+<button class="btn btn-primary" id="find" type="submit" disabled>Buscar <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</div>
+<span class="visually-hidden" id="search-help">Busque por nombre, número de caso o placa. Abra la búsqueda avanzada para ver los filtros.</span>
+<div class="filter-controls">
+<details id="advanced">
+<summary><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h3m4 0h13M2 12h13m4 0h3M2 19h6m4 0h10"/><circle cx="7" cy="5" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="10" cy="19" r="2"/></svg>Búsqueda avanzada<span id="filter-count" aria-live="polite"></span></summary>
+<div class="row g-3"><div class="col-sm-6"><label for="first">Nombre</label><input class="form-control" id="first" maxlength="65" autocomplete="off" type="search" placeholder="Ej. Alex" ></div><div class="col-sm-6"><label for="last">Apellido</label><input class="form-control" id="last" maxlength="65" autocomplete="off" type="search" placeholder="Ej. Cruz" ></div>
+
+<div class="col-sm-6"><label for="case">Número de caso</label><input class="form-control" id="case" maxlength="65" autocomplete="off" type="search" placeholder="Ej. CC-2023-MV-5805" ></div><div class="col-sm-6"><label for="shield">Número de placa o ID del personal</label><input class="form-control" id="shield" maxlength="65" autocomplete="off" type="search" placeholder="Hasta 8 dígitos" inputmode="numeric" pattern="[0-9]{1,8}" title="Hasta ocho dígitos"></div>
+<div class="col-sm-6"><label for="year">Año del caso</label><select class="form-select" id="year"><option value="">Todos los años</option></select></div>
+<div class="col-sm-6"><label for="availability">Páginas con texto</label><select class="form-select" id="availability"><option value="">Todos los documentos</option><option value="complete">Todas las páginas</option><option value="partial">Algunas páginas</option><option value="none">Ninguna página</option></select></div>
+</div>
+<div class="more-actions"><button type="reset" class="btn reset-link"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg> Restablecer</button><button type="submit" class="btn btn-primary apply">Buscar<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></details>
+
+</div>
+
+</form>
+<div class="hits" hidden><div id="officer-status" role="status" tabindex="-1"></div><div id="officer-results"></div><div id="officer-mentions" aria-live="polite"></div><button class="btn btn-outline-primary" id="more-officers" hidden>Ver más resultados</button></div>
+</section>
+<section class="panel portal-body" id="assistant" role="tabpanel" aria-labelledby="ask-archie" hidden tabindex="-1">
+<h2 class="visually-hidden" id="chat-heading"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-5q-1-1-1-3V7q0-3 3-3zM8 9h8m-8 4h5"/></svg> Chat del archivo</h2>
+<p class="urgent">En caso de emergencia, llame al 911. Archie no puede enviar ayuda.</p>
+<!--chat--></section>
+</div>
+</section>
+<section class="home-width resident-links" aria-labelledby="resident">
+<h2 id="resident">Recursos para residentes</h2>
+<div class="topics"><a class="topic" href="/es/guide/#complaints"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9V6l-5-5H4Q2 1 2 3v18q0 2 2 2h9M13 1v5h5M5 9h9M5 13h6M5 17h3M21 11l2 2-8 8-3 1 1-3zM19 13l2 2"/></svg><span><strong>Presentar una queja</strong><small>Formularios y pasos a seguir</small></span></a><a class="topic" href="/es/guide/#footage"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="15" height="14" rx="2"/><path d="m16 9 6-4q1-.4 1 1v12q0 1.4-1 1l-6-4z"/></svg><span><strong>Solicitar videos</strong><small>Guía de solicitudes FOIL</small></span></a><a class="topic" href="/es/library/"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3 4 3 1 5v15c3-2 8-2 11 1 3-3 8-3 11-1V5c-3-2-8-2-11 1v15"/></svg><span><strong>Explorar quejas</strong><small>Consultar documentos originales</small></span></a></div>
+<p class="coverage-2025" id="coverage-note" role="note"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.1"/></svg><span>Seguimos incorporando las quejas ciudadanas de 2025. Los recuentos de ese año están incompletos.</span></p>
+<div class="more-resources"><a href="/es/guide/#report">Investigación federal</a> <a href="/es/records-room/">Sala de lectura</a> <span>Una queja por sí sola no demuestra una falta. Consulte el documento original para ver la decisión.</span></div>
+</section>

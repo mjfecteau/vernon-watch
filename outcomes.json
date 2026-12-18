@@ -1,0 +1,495 @@
+{
+  "CC-2014-16": {
+    "stage": "recommendation",
+    "codes": [
+      "exonerated"
+    ],
+    "source": {
+      "id": "98a98fbced82aa90654b",
+      "page": 1,
+      "proof": [
+        "recommend the complaint be classified as exonerated"
+      ]
+    },
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2017-02": {
+    "stage": "recommendation",
+    "codes": [
+      "substantiated",
+      "unsubstantiated"
+    ],
+    "source": {
+      "id": "efb2d6770a911bd3f11e",
+      "page": 1,
+      "proof": [
+        "recommend that civilian complaint 17 02",
+        "performing her detail substantiated",
+        "responding officers unsubstantiated"
+      ]
+    },
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2010-48": {
+    "stage": "recommendation",
+    "codes": [
+      "substantiated",
+      "exonerated"
+    ],
+    "source": {
+      "id": "dd37e299d927cb488b80",
+      "page": 2,
+      "proof": [
+        "recommend that the complaint be classified as substantiated exonerated"
+      ]
+    },
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2023-MV-6317": {
+    "stage": "letter",
+    "codes": [
+      "partly founded"
+    ],
+    "source": {
+      "id": "c890166677a8aa6267a0",
+      "page": 2,
+      "proof": [
+        "cc mv 6317 23",
+        "a portion of the investigation has been deemed founded"
+      ]
+    },
+    "topic": "2023-03-03 | allegation of entry without permission and physical contact",
+    "other": [
+      {
+        "id": "9490c71218089b34f1c6",
+        "page": 3,
+        "proof": [
+          "regarding incident 23 006317"
+        ]
+      },
+      {
+        "id": "9490c71218089b34f1c6",
+        "page": 4,
+        "proof": [
+          "allegations",
+          "physically poked"
+        ]
+      },
+      {
+        "id": "9490c71218089b34f1c6",
+        "page": 2,
+        "proof": [
+          "classified as substantiated",
+          "as being unsubstantiated"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2023-MV-5805": {
+    "stage": "letter",
+    "codes": [
+      "no evidence of misconduct or policy violations"
+    ],
+    "source": {
+      "id": "c890166677a8aa6267a0",
+      "page": 1,
+      "proof": [
+        "cc mv 5805 23",
+        "no evidence of misconduct or violations of department policy",
+        "july 29 2023",
+        "august 8 2024"
+      ]
+    },
+    "topic": "2023-02-26 | alleged unlawful entry into an apartment | complaint registered July 29, 2023 | notice August 8, 2024",
+    "other": [
+      {
+        "id": "c890166677a8aa6267a0",
+        "page": 5,
+        "proof": [
+          "23 005805",
+          "basement apartment was entered illegally"
+        ]
+      },
+      {
+        "id": "c890166677a8aa6267a0",
+        "page": 9,
+        "proof": [
+          "incident report dated 02 26 2023 incident 23 005805"
+        ]
+      }
+    ],
+    "report": {
+      "id": "c890166677a8aa6267a0",
+      "page": 14,
+      "proof": [
+        "cc mv 005805 23",
+        "02 26 2023",
+        "officers involved"
+      ]
+    }
+  },
+  "CC-2020-21": {
+    "stage": "review",
+    "codes": [
+      "unfounded",
+      "unsubstantiated"
+    ],
+    "source": {
+      "id": "6a441fcc4d95d838ec5e",
+      "page": 1,
+      "proof": [
+        "unfounded or unsubstantiated",
+        "concur with the findings"
+      ]
+    },
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2019-18": {
+    "stage": "recommendation",
+    "codes": [
+      "substantiated"
+    ],
+    "source": {
+      "id": "918e247eb05356a9a202",
+      "page": 1,
+      "proof": [
+        "recommend this complaint be classified",
+        "mandatory arrest substantiated"
+      ]
+    },
+    "topic": "documentation and mandatory arrest",
+    "other": [
+      {
+        "id": "19132acc2fb32772d6f2",
+        "page": 1,
+        "proof": [
+          "civilian complaint 19 18"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2015-43": {
+    "stage": "unclear",
+    "codes": [],
+    "source": null,
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2015-45": {
+    "stage": "unclear",
+    "codes": [],
+    "source": null,
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2015-32": {
+    "stage": "unclear",
+    "codes": [],
+    "source": null,
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2015-35": {
+    "stage": "unclear",
+    "codes": [],
+    "source": null,
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2022-01": {
+    "stage": "review",
+    "codes": [
+      "unsubstantiated",
+      "unfounded"
+    ],
+    "source": {
+      "id": "c20ed420e9256064d67e",
+      "page": 2,
+      "proof": [
+        "findings",
+        "unfounded",
+        "unsubstantiated"
+      ]
+    },
+    "topic": "",
+    "other": [
+      {
+        "id": "c20ed420e9256064d67e",
+        "page": 1,
+        "proof": [
+          "cc 2022 01",
+          "unfounded"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2019-33": {
+    "stage": "conflicting",
+    "codes": [
+      "unfounded",
+      "disputed"
+    ],
+    "source": {
+      "id": "df03aaeffaa072d8e6d5",
+      "page": 1,
+      "proof": [
+        "deemed the allegation unfounded"
+      ]
+    },
+    "topic": "excessive force allegation | conflicting reviewer assessments",
+    "other": [
+      {
+        "id": "176d05fd43ba8d18dbe1",
+        "page": 1,
+        "proof": [
+          "civilian complaint 19 33",
+          "do not agree",
+          "deemed unfounded"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2012-47": {
+    "stage": "review",
+    "codes": [
+      "founded"
+    ],
+    "source": {
+      "id": "a293cfd888cdd19027c4",
+      "page": 1,
+      "proof": [
+        "civilian complaint 12 47",
+        "complaint classified as founded"
+      ]
+    },
+    "topic": "",
+    "other": [
+      {
+        "id": "a293cfd888cdd19027c4",
+        "page": 2,
+        "proof": [
+          "i do not concur",
+          "be classified as founded"
+        ]
+      },
+      {
+        "id": "a293cfd888cdd19027c4",
+        "page": 3,
+        "proof": [
+          "cc 12 47",
+          "findings unfounded investigation"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2023-37": {
+    "stage": "adjudication",
+    "codes": [
+      "exonerated",
+      "substantiated"
+    ],
+    "source": {
+      "id": "d6c9bc4538af9ef6c975",
+      "page": 2,
+      "proof": [
+        "civilian complaint 2023 37",
+        "adjudicated as exonerated substantiated"
+      ]
+    },
+    "topic": "return of keys and identification",
+    "other": [
+      {
+        "id": "526409e63dbd1d0d5404",
+        "page": 1,
+        "proof": [
+          "giving of keys",
+          "return the complainant"
+        ]
+      },
+      {
+        "id": "a62e5995cb9e9f63fc3b",
+        "page": 1,
+        "proof": [
+          "cc 2023 37"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2014-18": {
+    "stage": "recommendation",
+    "codes": [
+      "substantiated"
+    ],
+    "source": {
+      "id": "4e2df63cdaa197628e11",
+      "page": 1,
+      "proof": [
+        "recommend complaint be classified as substantiated"
+      ]
+    },
+    "topic": "",
+    "other": [
+      {
+        "id": "34a6cd4f418bffa4151e",
+        "page": 1,
+        "proof": [
+          "civilian complaint 14 18"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2023-10": {
+    "stage": "review",
+    "codes": [
+      "substantiated"
+    ],
+    "source": {
+      "id": "c8ce8d78c50933029ccb",
+      "page": 2,
+      "proof": [
+        "cc 2023 10",
+        "deem this matter as substantiated",
+        "disciplinary measures are different"
+      ]
+    },
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2013-48": {
+    "stage": "recommendation",
+    "codes": [
+      "substantiated"
+    ],
+    "source": {
+      "id": "c1333c3594775446f5cd",
+      "page": 1,
+      "proof": [
+        "recommend complaint be classified as substantiated"
+      ]
+    },
+    "topic": "",
+    "other": [
+      {
+        "id": "5d1f2cc447cd7d15106b",
+        "page": 2,
+        "proof": [
+          "civ comp 2013 048"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2023-06": {
+    "stage": "adjudication",
+    "codes": [
+      "substantiated"
+    ],
+    "source": {
+      "id": "5813605af975864b9d5e",
+      "page": 2,
+      "proof": [
+        "adjudicated as substantiated"
+      ]
+    },
+    "topic": "response time and complaint handling",
+    "other": [
+      {
+        "id": "5813605af975864b9d5e",
+        "page": 7,
+        "proof": [
+          "took a long time",
+          "investigated substantiated"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2016-13": {
+    "stage": "review",
+    "codes": [
+      "exonerated",
+      "unfounded"
+    ],
+    "source": {
+      "id": "7be7c8cd6bca722bd93f",
+      "page": 5,
+      "proof": [
+        "exonerated and unfounded",
+        "cc 16 13"
+      ]
+    },
+    "topic": "",
+    "other": [],
+    "report": null
+  },
+  "CC-2023-48": {
+    "stage": "review",
+    "codes": [
+      "exonerated"
+    ],
+    "source": {
+      "id": "3f9e679c6ebe360839ac",
+      "page": 2,
+      "proof": [
+        "cc 2023 048",
+        "should be labeled exonerated"
+      ]
+    },
+    "topic": "reason for a police stop",
+    "other": [],
+    "report": null
+  },
+  "CC-2015-36": {
+    "stage": "report",
+    "codes": [
+      "substantiated",
+      "unsubstantiated"
+    ],
+    "source": {
+      "id": "3859a18ceb61fddadb49",
+      "page": 2,
+      "proof": [
+        "complaint no 1 substantiated complaint no 2 unsubstantiated"
+      ]
+    },
+    "topic": "",
+    "other": [
+      {
+        "id": "3859a18ceb61fddadb49",
+        "page": 3,
+        "proof": [
+          "complaint no 3 substantiated"
+        ]
+      }
+    ],
+    "report": null
+  },
+  "CC-2023-31": {
+    "stage": "unclear",
+    "codes": [],
+    "source": null,
+    "topic": "",
+    "other": [],
+    "report": null
+  }
+}

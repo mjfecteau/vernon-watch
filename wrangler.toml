@@ -1,0 +1,36 @@
+name = "mvpdrecords"
+pages_build_output_dir = "./site"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "LOOKUPS"
+id = "YOUR_KV_NAMESPACE_ID"
+
+[[d1_databases]]
+binding = "ARCHIE_DB"
+database_name = "archie_usage"
+database_id = "YOUR_D1_DATABASE_ID"
+
+[vars]
+ARCHIE_BACKOFF_MS = "1200"
+ARCHIE_BREAKER_FAILURES = "3"
+ARCHIE_CF_FREE = "true"
+ARCHIE_CF_NEURONS = "1500"
+ARCHIE_CF_RPD = "60"
+ARCHIE_CF_RPM = "6"
+ARCHIE_CF_SHARED_NEURONS = "0"
+ARCHIE_ENABLED = "true"
+ARCHIE_GROQ_FREE = "true"
+ARCHIE_GROQ_RPD = "80"
+ARCHIE_GROQ_RPM = "6"
+ARCHIE_GROQ_SHARED_REQUESTS = "0"
+ARCHIE_GROQ_SHARED_TOKENS = "0"
+ARCHIE_GROQ_TPD = "150000"
+ARCHIE_GROQ_TPM = "6000"
+ARCHIE_OUTPUT_TOKENS = "900"
+ARCHIE_PRIORITY = "groq"
+ARCHIE_SEARCH_FREE = "true"
+ARCHIE_TIMEOUT_MS = "15000"

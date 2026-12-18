@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "lang": "es",
+  "name": "Vernon Watch",
+  "short_name": "Vernon Watch",
+  "description": "Registros de la policía de Mount Vernon",
+  "start_url": "/es/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#092556",
+  "icons": [
+    {
+      "src": "/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Biblioteca de quejas",
+      "url": "/es/library/"
+    },
+    {
+      "name": "Quejas",
+      "url": "/es/guide/"
+    },
+    {
+      "name": "Noticias del MVPD",
+      "url": "/es/news/"
+    }
+  ]
+}
