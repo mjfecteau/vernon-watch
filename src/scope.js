@@ -192,6 +192,8 @@ function plainAnswer(question,es){
   return {kind:'resident-guide',text:text+'\n\n'+guideLink(es?'Cómo funciona el proceso':'How the process works',base+'/guide/#process')};
  }
  const say=(en,sp,...links)=>({kind:'resident-guide',text:(es?sp:en)+(links.length?'\n\n'+links.join(' · '):'')});
+ if(/\banonym\w*|\banonim\w*/.test(q)&&q.split(' ').length<13&&/\b(?:file|filing|complain\w*|report|present\w+|quejas?|denuncia\w*)\b/.test(q)&&!/\b(?:how|como|foil|records?|tips?|phone|number|telefono|numero|name|nombre)\b/.test(q))
+  return say('Yes. Anyone can file a complaint, including anonymously. Include the date, the location and what happened. If you want follow-up, leave your name and phone number.','Sí. Cualquier persona puede presentar una queja, incluso de forma anónima. Indique la fecha, el lugar y lo que ocurrió. Si desea seguimiento, deje su nombre y teléfono.',guideLink(es?'Cómo presentar una queja':'How to file a complaint',base+'/guide/#complaints'),guideLink(es?'Formularios de la Policía':'Police Form Center',official.filing));
  const words=q.split(' ').length,ia=/\b(?:internal affairs|iab|iau|asuntos internos)\b/.test(q);
  const iaLink=guideLink(es?'Asuntos Internos':'Internal Affairs',official.ia),forms=guideLink(es?'Formularios de la Policía':'Police Form Center',official.filing);
  // Phone number and address of Internal Affairs.

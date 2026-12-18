@@ -68,11 +68,11 @@ function officerFacts(questions,es){
  if(!found.length){
   if(/\b(?:cover|covers|covered|cubre|cubren)\b/.test(context))return '';
   if(targeted||!complaint.test(context)||!/\b(?:by year|por ano|what years|which years|que anos|20\d\d)\b/.test(context))return '';
-  const vocab=new Set('how many what which are the there do did you have total complaint complaints civilian cases cc number of in year years by per for and show me breakdown about from count records archive library your this quejas queja denuncias cuantas hay hubo por anos que ano en total de numero civiles y del el las los archivo dame desglose'.split(' '));
+  const vocab=new Set('how many what which are were was filed made received presentaron presentadas presentado the there do did you have total complaint complaints civilian cases cc number of in year years by per for and show me breakdown about from count records archive library your this quejas queja denuncias cuantas hay hubo por anos que ano en total de numero civiles y del el las los archivo dame desglose'.split(' '));
   if(!context.split(' ').every(t=>vocab.has(t)||/^20\d\d$/.test(t)))return answerWithReferences(es,unknown,'- '+libraryLink);
   const refs=comparisonRefs.filter(r=>!year||r.ref.slice(3,7)===year);
   if(!refs.length)return answerWithReferences(es,unknown,'- '+libraryLink);
-  return answerWithReferences(es,[a('I found '+refs.length+' distinct civilian complaint references in the pages reviewed. These years come from complaint numbers. Filing dates and outcomes can differ. The total is unknown.','Encontré '+refs.length+' referencias distintas a quejas ciudadanas en las páginas revisadas. El año corresponde al número de queja. La fecha de presentación y el resultado pueden variar. El total se desconoce.'),
+  return answerWithReferences(es,year?a('At least '+refs.length+' civilian '+(refs.length===1?'complaint has':'complaints have')+' a '+year+' case number. The full total is unknown.','Al menos '+refs.length+(refs.length===1?' queja ciudadana tiene':' quejas ciudadanas tienen')+' un número de caso de '+year+'. El total completo se desconoce.'):[a('I found '+refs.length+' distinct civilian complaint references in the pages reviewed. These years come from complaint numbers. Filing dates and outcomes can differ. The total is unknown.','Encontré '+refs.length+' referencias distintas a quejas ciudadanas en las páginas revisadas. El año corresponde al número de queja. La fecha de presentación y el resultado pueden variar. El total se desconoce.'),
    a('By reference year, the references are '+ccYearGroups(refs)+'.','Por año de referencia, las referencias son '+ccYearGroups(refs)+'.')].join('\n\n'),
    (year?refs.map(r=>'- '+(r.url?noticeLink(r,es):ccSource(r,r.cp,r.ref))):['- '+libraryLink]).join('\n'));
  }
@@ -501,15 +501,15 @@ async function officerProfileAnswer(questions,es,ai,reserve){
    const surname=name.replace(/ #\d+$/,'').split(' ').at(-1),order=['notice','listed','subject','identified','involved','department','mentioned','review'];
    const role=s=>rows.filter(f=>s.ref?f.ref===s.ref:f.role===s.role).map(f=>f.role).sort((x,y)=>order.indexOf(x)-order.indexOf(y))[0]||s.role;
    const tells=s=>(s.what+' '+s.result).includes(surname),named=s=>['notice','listed','subject'].includes(role(s));
-   const alone=s=>rows.some(f=>(s.ref?f.ref===s.ref:f.role===s.role)&&libraryBasics.records[library.find(d=>originalPDF(d)===f.url)?.id]?.who.length===1);
-   const s=summaries.find(s=>named(s)&&tells(s))||summaries.find(s=>tells(s)&&role(s)!=='review')||summaries.find(s=>named(s)&&alone(s))||summaries.find(named)||summaries[0];
+   const alone=s=>rows.some(f=>String(s.url).split('#')[0]===f.url&&libraryBasics.records[library.find(d=>originalPDF(d)===f.url)?.id]?.who.length===1);
+   const s=summaries.find(s=>named(s)&&tells(s))||summaries.find(s=>tells(s)&&role(s)!=='review')||summaries.find(s=>named(s)&&alone(s))||summaries.find(s=>alone(s)&&role(s)!=='review')||summaries.find(named)||summaries[0];
    const how={notice:['is named in the final notice','figura en el aviso final'],listed:['is named in the complaint','figura en la queja'],subject:['is named in the investigation','figura en la investigación'],
     identified:['is identified in the review','figura en la revisión'],involved:['is listed among the personnel involved','figura entre el personal que intervino'],review:['is the investigator or a reviewer','figura como investigador o revisor'],
     mentioned:['is only mentioned','solo aparece mencionado'],department:['is named in the department file','figura en el documento interno']}[role(s)]||['is named','figura'];
    const res=sentenceList(s.result),own=res.filter(p=>p.includes(surname));
    parts.push(a('In '+(s.ref||'one record')+', '+surname+' '+how[0]+'.','En '+(s.ref||'un registro')+', '+surname+' '+how[1]+'.'));
    if(tells(s)||alone(s))parts.push(a('The summary says: ','El resumen dice: ')+firstSentences(s.what,1)+' '+(own.length?own:res).slice(0,2).join(' ').replace(/^It exonerated/,'Internal Affairs exonerated').replace(/^Exoneró/,'Asuntos Internos exoneró'));
-   if(!tells(s))parts.push(a('The summary does not mention '+surname+' by name.','El resumen no menciona a '+surname+' por su nombre.'));
+   if(!tells(s)&&!alone(s))parts.push(a('The summary does not mention '+surname+' by name.','El resumen no menciona a '+surname+' por su nombre.'));
   }
   if(filings.length){
    const hasInd=filings.some(f=>f.kind==='indictment');
