@@ -214,6 +214,33 @@ writeFileSync('site/library/decisions.js','const libraryDecisions='+JSON.stringi
 for(const b of Object.values(basics.records).concat(Object.values(basics.notices))){
  for(const t of [b.what,b.result])assert(t.length===2&&t.every(v=>typeof v==='string'&&v.trim()&&!/[<>@]/.test(v)));
 }
+// A person's rank, only as printed beside their name on that file's own pages.
+// The rank must clearly dominate; a file that mixes ranks for one name gives none.
+const caseRanks={};
+{
+ const titles='(Det(?:ective)?\\.?[ /]*(?:Sgt|Sergeant)\\.?|Det(?:ective)?\\.?|Lt\\.?|Lieut(?:enant)?\\.?|Sgt\\.?|Sergeant|Capt(?:ain)?\\.?|P\\.? ?O\\.?|Police Officer|Deputy Chief|Officer)';
+ const kind=t=>{const v=t.toLowerCase().replace(/[^a-z]/g,'');return /^det.*(?:sgt|sergeant)$/.test(v)?'detsgt':v.startsWith('det')?'det':v.startsWith('l')?'lt':v.startsWith('s')?'sgt':v.startsWith('cap')?'capt':v.startsWith('deputy')?'deputy':v==='officer'?'generic':'po'};
+ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ for(const [id,row] of Object.entries(basics.records)){
+  for(const raw of row.who){
+   const parts=raw.replace(/ #\d+$/,'').split(' ');if(parts.length<2)continue;
+   const first=esc(parts[0]),sur=esc(parts.at(-1));
+   const pat=new RegExp('\\b'+titles+'\\s+(?:'+first+'\\s+|'+first[0]+'\\.?\\s+)?(?:[A-Z]\\.?\\s+)?'+sur+'\\b','gi');
+   const seen={};
+   for(const p of corpus.get(id)||[]){
+    if(!p.text||p.retrieval_only||p.do_not_train)continue;
+    for(const m of p.text.matchAll(pat)){const k=kind(m[1]);(seen[k]||={n:0,page:p.page}).n++;}
+   }
+   const generic=seen.generic;delete seen.generic;
+   const order=Object.entries(seen).sort((a,b)=>b[1].n-a[1].n);
+   const same=row.who.filter(n=>n.replace(/ #\d+$/,'').split(' ').at(-1)===parts.at(-1)).length>1;
+   if(same)continue;
+   if(!order.length){if(generic)(caseRanks[id]||={})[raw]=['po',generic.page];continue;}
+   if(order[1]&&order[1][1].n*3>order[0][1].n)continue;
+   (caseRanks[id]||={})[raw]=[order[0][0],order[0][1].page];
+  }
+ }
+}
 writeFileSync('site/summary-data.js','const libraryBasics='+JSON.stringify(basics)+';\n');
 const batchData=JSON.parse(read('packets.json'));
 const scanHashes=JSON.parse(read('scan-hashes.json'));
@@ -237,7 +264,7 @@ for(const row of batchData.rows.concat(batchData.memo)){
  row.url=publicPDF(row.url,scanHashes[row.id]);
 }
 writeFileSync('site/library/packets.js','const packetDB='+JSON.stringify(batchData)+';\n');
-const data=renderCollections(library,complaintIndex,corpus,key,batchData,noticeRows)+read('site/library/packets.js')+read('site/summary-data.js')+'const noticeRows='+JSON.stringify(noticeRows)+';\n'+read('site/complaint-index.js')+'const checked='+JSON.stringify(checked)+';\nconst lookupForms='+JSON.stringify(keys)+';\nconst nameMatches='+JSON.stringify(leads)+';\nconst roster='+JSON.stringify(roster)+';\nconst topicPages='+JSON.stringify(topicPages)+';\nconst library='+JSON.stringify(library)+';\nconst stats='+JSON.stringify(metadata)+';\n';
+const data=renderCollections(library,complaintIndex,corpus,key,batchData,noticeRows)+read('site/library/packets.js')+read('site/summary-data.js')+'const caseRanks='+JSON.stringify(caseRanks)+';\n'+'const noticeRows='+JSON.stringify(noticeRows)+';\n'+read('site/complaint-index.js')+'const checked='+JSON.stringify(checked)+';\nconst lookupForms='+JSON.stringify(keys)+';\nconst nameMatches='+JSON.stringify(leads)+';\nconst roster='+JSON.stringify(roster)+';\nconst topicPages='+JSON.stringify(topicPages)+';\nconst library='+JSON.stringify(library)+';\nconst stats='+JSON.stringify(metadata)+';\n';
 const dictionary=JSON.parse(read('es.json')),esKeys=JSON.parse(read('es-guide-keys.json'));
 const spanishData=Object.fromEntries(Object.entries(esKeys).map(([key,source])=>{assert(dictionary[source],key);return [key,dictionary[source]]}));
 import {recordsHelp} from './records-help.js';

@@ -20,7 +20,7 @@ for(const es of [false,true]){
   assert.match(names,/James Hanlon, Maria Pacino, Frank Lucadamo #2131, Pedro Abreu #2073/);
   assert.match(names,/#page=23\)/);
   const follow=await ask(es,'CC-2012-47',es?'¿Quiénes participaron?':'Who was named?');
-  assert.match(follow,/Det\. Jones, Alissa Rhodes/);
+  assert.match(follow,/Det\. Jones.*Alissa Rhodes/);
   assert.match(follow,/#page=3\)/);
   const notice=await ask(es,who+'CC-2023-37?');
   assert.ok(notice.includes((es?'En el aviso':'Named in the notice')+': Andrew Felix, Sharrika Brent, Gabriel Saladini'));
