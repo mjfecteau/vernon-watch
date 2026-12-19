@@ -106,10 +106,12 @@ test('Officer and case answers stay short, name the case and say who only review
   const felix=lead(await ask(es,es?'¿Qué pasó en CC-2023-37?':'What happened in CC-2023-37?'));
   assert.ok(felix.length<400,felix);assert.match(felix,/^\*\*CC-2023-37:\*\*/);assert.match(felix,/Felix/);
  }
- for(const q of ['What evidence did Internal Affairs rely on in IA-2020-6?','Who was involved in IA-2020-6?','What discipline was given in IA-2020-6?']){
+ for(const q of ['What evidence did Internal Affairs rely on in IA-2020-6?','Who was involved in IA-2020-6?']){
   const t=lead(await ask(false,q));
   assert.match(t,/^\*\*IA-2020-6/);assert.match(t,/Mixed findings/);assert.doesNotMatch(t,/matching records|library summary says/);
  }
+ // A direct question about the penalty gets the penalty, not the whole case.
+ assert.match(lead(await ask(false,'What discipline was given in IA-2020-6?')),/^\*\*IA-2020-6:\*\* The chief ordered deductions.*40 hours each for Abreu and Griffin, 32 for Patterson and 16 each for Cheron and Braig/);
 });
 test('Article 78, complaint packet and stop answers are direct',async()=>{
  assert.match(await ask(false,'What is an Article 78?'),/^Article 78 is how you ask New York State Supreme Court/);
@@ -163,7 +165,7 @@ test('Discipline, firing and other common questions are answered from the record
   const c=es?'¿Qué pasó en CC-2023-06?':'What happened in CC-2023-06?';
   assert.match(await go(es,c,es?'¿Quién era el teniente?':'Who was the lieutenant?'),/^\*\*Robert Wuttke\*\*/);
   assert.match(await go(es,c,es?'¿Quiénes participaron?':'Who was involved?'),/Robert Wuttke.*Allen Patterson/);
-  assert.match(await go(es,c,es?'¿Hubo sanción?':'Was anyone disciplined?'),es?/CC-2023-06 no registra una sanción/:/CC-2023-06 does not record a penalty/);
+  assert.match(await go(es,c,es?'¿Hubo sanción?':'Was anyone disciplined?'),es?/corregir su conducta/:/officers were counseled/);
   assert.match(await go(es,c,es?'¿Cuándo ocurrió?':'When did it happen?'),/2023.*14|14.*2023/);
   // A second follow-up still belongs to the same case.
   assert.match(await go(es,c,es?'¿Quiénes participaron?':'Who was involved?',es?'¿Quién era el detective?':'Who was the detective?'),/^\*\*Allen Patterson/);

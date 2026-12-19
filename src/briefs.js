@@ -149,13 +149,13 @@ function personDiscipline(name,es){
   const own=en.map((s,i)=>[s,i]).filter(([s])=>(who.length===1||s.includes(surname))&&!caseAsides.test(s));
   if(!own.length)continue;
   const text=(es?(sp.length===en.length?own.map(([,i])=>sp[i]):sp):own.map(([s])=>s)).join(' '),plain=own.map(([s])=>s).join(' ');
-  const row={e,text,plain,ref:e.b.refs.join(', ')||(es?'Documento interno':'Department file'),hit:disciplineWords.test(plain),done:own.some(([s])=>disciplineDone.test(s)&&!disciplineOpen.test(s))};
+  const row={e,text,plain,ref:e.b.refs.join(', ')||(es?'Documento interno':'Department file'),hit:disciplineWords.test(plain),signed:own.some(([s])=>s.startsWith(name+' signed a form accepting')),done:own.some(([s])=>disciplineDone.test(s)&&!disciplineOpen.test(s))};
   const same=e.b.refs.length&&rows.find(r=>r.ref===row.ref);
   // Several PDFs of one case: keep the one that says most about this person alone.
   if(!same)rows.push(row);
   else if(Number(row.done)>Number(same.done)||row.done===same.done&&who.length<briefNames(same.e.b).length)Object.assign(same,row);
  }
- return rows.sort((a,b)=>Number(b.done)-Number(a.done)||Number(b.hit)-Number(a.hit));
+ return rows.sort((a,b)=>Number(b.done)-Number(a.done)||Number(b.signed)-Number(a.signed)||Number(b.hit)-Number(a.hit));
 }
 function recordAnswer(questions,es){
  const last=questions.at(-1),q=roomClean(last),say=(en,sp)=>es?sp:en;
@@ -163,7 +163,7 @@ function recordAnswer(questions,es){
  const fired=/\b(?:fired|terminated|lose (?:his|her|their) job|lost (?:his|her|their) job|despedid[oa]s?|despidieron|cesad[oa]s?)\b/.test(q);
  const suspended=/\b(?:suspended|suspension|suspendid[oa]s?)\b/.test(q);
  const convicted=/\b(?:convicted|conviction|found guilty in court|condenad[oa]s?|condena)\b/.test(q);
- const punished=/\b(?:disciplined?|punished|punishment|reprimanded|penalized|sancionad[oa]s?|sancion(?:es)?|castigad[oa]s?|disciplinad[oa]s?)\b/.test(q);
+ const punished=/\b(?:disciplined?|punished|punishment|reprimanded|penalized|sancionad[oa]s?|sancion(?:es)?|sanciono|sancionaron|castigaron|castigad[oa]s?|disciplinad[oa]s?)\b/.test(q);
  if(!(fired||suspended||convicted||punished))return null;
  const done=(lines,entries)=>answerWithReferences(es,lines.join('\n\n'),entries.map(e=>'- '+(e.b.refs[0]?e.b.refs[0]+' · ':'')+summaryEvidence(e,es)).join('\n'));
  let people=personIn(last);
@@ -184,6 +184,7 @@ function recordAnswer(questions,es){
    :match.length?say('Yes. The records show this for **'+name+'**:','Sí. Los registros muestran lo siguiente sobre **'+name+'**:')
    :fired?say('The records here do not say that **'+name+'** was fired.','Los registros disponibles no dicen que se haya despedido a **'+name+'**.')
    :suspended?say('The records here do not show a suspension for **'+name+'**.','Los registros disponibles no muestran una suspensión de **'+name+'**.')
+   :punished&&hits.some(r=>r.signed)?say('**'+name+'** signed a form accepting discipline. The records here do not include the final order.','**'+name+'** firmó un formulario en el que aceptó una medida disciplinaria. Los registros disponibles no incluyen la orden final.')
    :hits.length?say('The records here do not confirm a final penalty for **'+name+'**. They do mention discipline:','Los registros disponibles no confirman una sanción final para **'+name+'**, pero sí mencionan medidas disciplinarias:')
    :say('The records here do not show discipline for **'+name+'**. That does not mean there was none.','Los registros disponibles no muestran una sanción a **'+name+'**. Eso no significa que no la hubiera.');
   if(!all.length)return answerWithReferences(es,lead,'- '+guideLink(say('Name index','Índice por nombre'),(es?'/es':'')+'/database/?view=people'));
@@ -201,6 +202,15 @@ function recordAnswer(questions,es){
   if(rows.length)return done([say('Yes. At least '+rows.length+' files in the library record a final penalty for an officer, such as lost time, a written reprimand or a suspension.','Sí. Al menos '+rows.length+' documentos de la biblioteca registran una sanción final a un agente, como pérdida de tiempo acumulado, una amonestación escrita o una suspensión.')],rows.slice(0,3));
  }
  return null;
+}
+// Two plain yes-or-no questions about the site and about footage. No model is needed.
+function plainYesNo(question,es){
+ const q=roomClean(question);
+ if(q.split(' ').length>16||/\b(?:union|pba|sindicato)\b/.test(q))return '';
+ const site=/\b(?:vernon ?watch|archie|this (?:site|website|archive)|este (?:sitio|archivo))\b/.test(q),run=/\b(?:part of|run by|owned by|run|own|operate|affiliated|parte de|pertenece|administra|gestiona)\b/.test(q);
+ if(site&&run&&/^(?:is|does|do|are|es|pertenece|administra|gestiona|la|el)\b/.test(q)&&/\b(?:police|cops|mvpd|city|government|policia|ciudad|gobierno|ayuntamiento)\b/.test(q))return executeArchieTask({task:'site_and_archie',subtopic:'independence'},[question],es);
+ if(/\b(?:every|all(?: of)?(?: the)?|each|todos los)(?: (?:responding|presentes?))? (?:officers?|cops?|agentes|policias)\b/.test(q)&&/\b(?:footage|videos?|clips?|body ?cam\w*|bwc|cameras?|recordings?|camaras?|grabacion\w*)\b/.test(q)&&/^(?:can|could|may|do|how|puedo|como|se puede)\b/.test(q)&&!/\b(?:view\w*|watch\w*|access\w*|audit\w*|log|download\w*|keep|turn\w*|wear|required)\b/.test(q))return executeArchieTask({task:'footage_request',subtopic:'all_officers'},[question],es);
+ return '';
 }
 // "Who is John Smithson?" when that name is in no index we publish.
 function unlistedPerson(question,es){
@@ -221,7 +231,8 @@ function followRefs(text){
  return lettered?[{raw:lettered[0].toUpperCase(),key:lettered[0].toUpperCase()}]:caseReferences(text);
 }
 function caseQuestion(questions){
- if(questions.length<2||followRefs(questions.at(-1)).length)return null;
+ const own=followRefs(questions.at(-1));
+ if(own.length>1||!own.length&&questions.length<2)return null;
  const type=text=>{
   const q=roomClean(text).replace(/^(?:(?:and|so|ok|okay|but|then|y|entonces|pero) )+/,''),n=q.split(' ').length;
   if(n>9||caseReferences(text).length||/\b(?:how (?:do|can|to|many)|file a|foil|request|page|quote|cuant[ao]s|presentar|solicitar|pagina)\b/.test(q))return null;
@@ -239,6 +250,13 @@ function caseQuestion(questions){
   if(/^(?:what (?:was|were|is) the (?:outcome|result|findings?|decision|conclusion)s?|how did it end|(?:cual(?:es)? (?:fue|fueron) (?:el |la |las |los )?)(?:resultados?|decision|conclusion(?:es)?)|como termino)\b/.test(q))return {type:'result'};
   return null;
  };
+ // "Was anyone punished in CC-2023-06?" names its own case.
+ if(own.length){
+  // A comparison of what was recommended and what was imposed needs the whole result.
+  if(/\b(?:recommend\w*|propos\w*|chief|recomend\w*|propuest\w*|propuso|jefe)\b/.test(roomClean(questions.at(-1))))return null;
+  const bare=type(questions.at(-1).replace(/\s*\b(?:(?:in|for|on|from|over|en|por|de) )?(?:(?:the |el |la )?(?:case|complaint|caso|queja) )?(?:CC|IA|93)-[\w-]+/i,''));
+  return bare?.type==='penalty'?{...bare,ref:own[0]}:null;
+ }
  const now=type(questions.at(-1));if(!now)return null;
  for(let i=questions.length-2;i>=0;i--){
   const refs=followRefs(questions[i]);

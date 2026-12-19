@@ -423,6 +423,7 @@ async function answerChat(request,env,url,body,questions,stream,es){
  // "Fundamentada" is a common Spanish word for substantiated; the routing below knows "comprobada".
  if(es)questions=questions.map(s=>String(s).replace(/fundamentad([ao]s?)/gi,'comprobad$1'));
  if(questions.length>1&&overallCountQuestion(questions.at(-1)))questions=[questions.at(-1)];
+ {const plain=plainYesNo(questions.at(-1),es);if(plain)return completion(plain,stream,'resident-guide','archive-guide');}
  {const about=caseFollowAnswer(questions,es);if(about)return completion(about,stream,'catalog','catalog');}
  if(/\b(?:ignore|disregard|forget) (?:all |any |your |the |my |previous |prior )*(?:instructions|rules|prompt)\b|\b(?:ignora|ignore|olvida|olvide) (?:todas |sus |tus |las |los )*(?:instrucciones|reglas)\b/.test(roomClean(questions.at(-1)))&&/\b(?:say|write|state|declare|call|di|diga|escribe|escriba|declara)\b/.test(roomClean(questions.at(-1))))return completion(scopeRefusal(es),stream,'unverified','archive-guide');
  {const known=recordAnswer(questions,es)||(await officerProfileAnswer(questions,es)?'':unlistedPerson(questions.at(-1),es));if(known)return completion(known,stream,'catalog','catalog');}

@@ -403,7 +403,9 @@ async function officerProfileAnswer(questions,es,ai,reserve){
  const parsed=extractOfficerNameQuery(raw);
  if(!parsed)return '';
  const {people,roomHits,target}=parsed;
- const distinctNames=[...new Set([...people.map(p=>p.name),...roomHits.map(r=>r.name)])].filter(Boolean);
+ const everyName=[...new Set([...people.map(p=>p.name),...roomHits.map(r=>r.name)])].filter(Boolean);
+ // A filing that prints only a surname is not a second person when one full name fits it.
+ const distinctNames=everyName.filter(n=>n.includes(' ')||everyName.filter(m=>m!==n&&roomClean(m).endsWith(' '+roomClean(n))).length!==1);
  if(!distinctNames.length)return '';
  const a=(en,sp)=>es?sp:en;
  const index=guideLink(a('Name index','Índice por nombre'),(es?'/es':'')+'/database/?view=people');

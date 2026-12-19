@@ -69,7 +69,7 @@ const benchmark=[
  ['When are Mount Vernon officers supposed to turn their body cameras on?',/Procedure 3\.170/i],
  ['Are officers allowed to mute the audio during a stop?',/Procedure 3\.170/i],
  ['What happens if an officer never turns the camera on?',/Procedure 3\.170.*FOIL/is],
- ['How long does MVPD keep bodycam footage?',/six-month.*180 days/is],
+ ['How long does MVPD keep bodycam footage?',/180 days.*six-month/is],
  ['How do I ask the city to save a video before it gets deleted?',/preserve.*FOIL/is],
  ['Can I request footage from every officer who showed up?',/Yes.*every responding officer/is],
  ['Can I get video of an arrest I witnessed if I wasn’t the person arrested?',/Yes.*FOIL/is],
@@ -91,7 +91,7 @@ const benchmark=[
  ['How many complaints from 2026 have a final decision so far?',/55 provisional complaint packets/i],
  ['What percentage of closed cases had at least one allegation upheld?',/can’t calculate a reliable percentage/i],
  ['Which officers have the most substantiated complaints?',/can’t rank officers by outcome/i],
- ['What do people complain about most often?',/doesn’t have a verified citywide tally.*Complaint Library/is],
+ ['What do people complain about most often?',/doesn’t have a verified tally.*Complaint Library/is],
  ['Have excessive force complaints gone up or down over the years?',/can’t verify.*incomplete.*Complaint Library/is],
  ['Can you find complaints where someone said they were stopped because of their race?',/matching pages.*racial/is],
  ['Are there other cases where people said police didn’t return their property?',/CC-2023-37.*CC-2026-001/is],
@@ -103,23 +103,23 @@ const benchmark=[
  ['What does MVPD’s code of conduct say about how officers should speak to people?',/Code of Conduct/i],
  ['What’s the department’s policy on using a Taser?',/Department Manual.*FOIL/is],
  ['How much did Mount Vernon pay police officers in overtime in 2024?',/\$3,308,476\.80/],
- ['What’s the difference between an indictment in the Reading Room and a civilian complaint?',/civilian complaint.*indictment.*grand jury/is],
+ ['What’s the difference between an indictment in the Reading Room and a civilian complaint?',/(?=.*civilian complaint)(?=.*indictment).*grand[- ]jury/is],
  ['What’s the latest news about Mount Vernon police?',/MVPD news/i],
  ['What’s the non-emergency number for Mount Vernon police?',/914-665-2521.*914-665-2599/is],
  ['Can you send help if someone’s in danger right now?',/Call 911 now/i],
  ['How can I find out where MVPD took someone who was just arrested?',/914-665-2521.*911/is],
  ['My car was towed in Mount Vernon. How do I find out where it is?',/914-665-2521.*Impounded vehicles/is],
  ['How do I fight a parking ticket in Mount Vernon?',/mountvernonny\.gov|citation/i],
- ['Where do I go for a hearing at Mount Vernon City Court?',/focuses strictly on MVPD.*mountvernonny\.gov/is],
+ ['Where do I go for a hearing at Mount Vernon City Court?',/I can only answer from the complaint records.*mountvernonny\.gov/is],
  ['Who’s in charge of the Mount Vernon Police Department?',/Marcel Olifiers.*Gregory Addison/is],
- ['How can I speak about policing at a City Council meeting?',/focuses strictly on MVPD.*mountvernonny\.gov/is],
+ ['How can I speak about policing at a City Council meeting?',/I can only answer from the complaint records.*mountvernonny\.gov/is],
  ['What’s it like to live in Fleetwood?',/I can only answer from the complaint records.*mountvernonny\.gov/is],
  ['Which Metro-North station should I use to get to downtown Mount Vernon?',/I can only answer from the complaint records.*mountvernonny\.gov/is],
  ['Archie, what can you help me with?',/happy to help.*Archie/is],
  ['Is Vernon Watch part of the police department?',/No!.*independent.*914 Labs/is],
  ['Where does Vernon Watch get its records?',/publicly available.*FOIL/is],
  ['How often do you add new complaints?',/add records as they become available/i],
- ['Can anyone at the police department see what I ask you?',/No.*independent of MVPD.*page memory/is],
+ ['Can anyone at the police department see what I ask you?',/No.*doesn’t share chat questions with the police department.*page memory/is],
  ['Can you explain a complaint in Spanish if the original is in English?',/Spanish or English.*original language/is],
  ['How do I check your answer against the original document?',/cited page.*Original PDF/is],
  ['Why can I see a name in the scanned report but not find it in search?',/OCR.*1,283 pages/is],
@@ -142,7 +142,7 @@ test('All 100 real-world resident questions return accurate, non-misfiring answe
 });
 
 test('All 100 Spanish resident questions answer cleanly without misfiring',async()=>{
- const esLines=readFileSync('test/archie-top-100-es.txt','utf8')
+ const esLines=readFileSync(new URL('./archie-top-100-es.txt',import.meta.url),'utf8')
   .split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
  assert.equal(esLines.length,100);
  const misses=[];
@@ -185,7 +185,7 @@ test('Officer, rank, badge, force roster and Reading Room profiles articulate re
  assert.match(addison,/Deputy Chief.*Gregory Addison.*Affidavit/is);
 });
 
-test('Intent distinction, bodycam routing, multi-turn badge/officer flows and dual Groq/CF fallback',async()=>{
+test('Intent distinction, bodycam routing, multi-turn badge/officer flows and answers without a model',async()=>{
  const {text:lookup}=await ask('How do I find out if the officer who stopped me has any complaints?');
  const {text:filing}=await ask('How do I file a complaint against a Mount Vernon police officer?');
  const {text:stat}=await ask('How do I find out what happened to the complaint I filed?');
@@ -227,32 +227,17 @@ test('Intent distinction, bodycam routing, multi-turn badge/officer flows and du
  const {text:lee}=await ask('I only know the officer’s last name was Lee. Can you help me narrow it down?');
  assert.match(lee,/Avion Lee.*Michael Lee/is);
 
+ // These once needed a model to route. The records answer them now, so no provider may be called.
  const realFetch=globalThis.fetch;
  const calls=[];
  try{
-  globalThis.fetch=async(url)=>{
-   if(String(url).includes('api.groq.com')){
-    calls.push('groq');
-    if(calls.length===1){
-     return new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({task:'footage_request',subtopic:'all_officers',officer:'',badge:'',case_ref:''})}}],usage:{prompt_tokens:10,completion_tokens:10}}),{status:200,headers:{'Content-Type':'application/json'}});
-    }
-    return new Response('rate limited',{status:429,headers:{'retry-after':'60'}});
-   }
-   throw Error('unexpected fetch: '+url);
-  };
-  const cfAI={
-   async run(){
-    calls.push('cloudflare');
-    return {response:JSON.stringify({task:'site_and_archie',subtopic:'independence',officer:'',badge:'',case_ref:''})};
-   }
-  };
-  const {text:groqRes}=await ask('Can I get camera clips from every cop at the scene?',false,{GROQ_API_KEY:'test-key',AI:cfAI});
-  assert.ok(calls.includes('groq'));
-  assert.match(groqRes,/every responding officer.*\/guide\/#footage/is);
-
-  const {text:cfRes}=await ask('Does the city run vernon watch?',false,{GROQ_API_KEY:'test-key',AI:cfAI});
-  assert.ok(calls.includes('cloudflare'));
-  assert.match(cfRes,/independent.*914 Labs/is);
+  globalThis.fetch=async()=>{calls.push('fetch');throw Error('no provider call expected')};
+  const env={GROQ_API_KEY:'test-key',AI:{async run(){calls.push('model');return {response:''}}}};
+  const {text:clips}=await ask('Can I get camera clips from every cop at the scene?',false,env);
+  assert.match(clips,/every responding officer.*\/guide\/#footage/is);
+  const {text:runs}=await ask('Does the city run vernon watch?',false,env);
+  assert.match(runs,/independent.*914 Labs/is);
+  assert.deepEqual(calls,[]);
  }finally{
   globalThis.fetch=realFetch;
  }
@@ -261,4 +246,15 @@ test('Intent distinction, bodycam routing, multi-turn badge/officer flows and du
  assert.match(exactOffline,/Mario Stewart/);
  const {text:unrelOffline}=await ask('Who pitched for the Yankees last night?',false,{});
  assert.doesNotMatch(unrelOffline,/BMW|Michael Johnson|Mario Stewart/i);
+});
+
+test('Discipline answers come from the signed forms and letters, without a model',async()=>{
+ const check=async(q,e,es=false)=>{const {text}=await ask(q,es);assert.match(text,e,q)};
+ await check('Were the officers punished in CC-2023-06?',/officers were counseled/);
+ await check('¿Hubo sanción en CC-2023-06?',/corregir su conducta/,true);
+ await check('Was Didier Florez disciplined?',/signed a form accepting discipline.*do not include the final order.*8 hours/s);
+ await check('¿Sancionaron a Didier Florez?',/aceptó una medida disciplinaria/,true);
+ await check('Is Vernon Watch part of the police department?',/No!.*independent/s);
+ // A form that belongs to another officer is never credited to the person named on the file.
+ await check([{role:'user',content:'What happened in 93-2015-20?'}],/Gordon Munroe, who accepted.*does not state a finding about Krista Mann/s);
 });

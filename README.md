@@ -21,7 +21,7 @@ npm run build
 npm test
 ```
 
-Building and some tests need the PDFs and scanned text, which are not included. A few other tests describe answers still being worked on, so they fail.
+Building and some tests need the PDFs and scanned text, which are not included.
 
 It runs on Cloudflare Pages. To host your own copy, put your own IDs in `wrangler.toml`, set the owner address in `src/worker.js`, and see `.env.example` for settings. Never commit keys.
 
