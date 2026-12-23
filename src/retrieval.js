@@ -33,10 +33,12 @@ function archiveQuery(terms){
 function filterByMetadata(ctx,doc){
  if(ctx.page&&ctx.page>doc.pages)return false;
  if(ctx.hits.length&&!ctx.hits.some(h=>library[h.i].id===doc.id))return false;
- const year=ctx.q.match(/\b(?:in|from|during|year|en|del|ano|año|durante)\s+((?:19|20)\d{2})\b/i)?.[1];
+ const year=ctx.q.match(/\b(?:in|from|during|year|for|en|del|ano|año|durante|para)\s+((?:19|20)\d{2})\b/i)?.[1];
  const type=ctx.q.match(/\b(CC|IA|UOF)(?:\s+(?:cases?|files?|records?|complaints?|de|del|from|in))\b/i)?.[1]?.toLowerCase();
- // Do not combine IA in one year with CC in another year on a multi-case PDF.
- return (!type&&!year)||doc.cases.some(c=>(!type||c.startsWith(type+' '))&&(!year||c.split(' ')[1]===year));
+ // A mixed-year PDF cannot tie a particular OCR passage to one year.
+ // Apply this restriction before either local or hosted candidates are ranked.
+ if(year&&(!doc.cases.length||doc.cases.some(c=>c.split(' ')[1]!==year)))return false;
+ return !type||doc.cases.some(c=>c.startsWith(type+' '));
 }
 function archiveRelevance(text,query){
  const words=tokens(text).map(stem);

@@ -1,6 +1,6 @@
 # Vernon Watch release pipeline
 
-Run from the checkout using Node 24 or newer. Use `npm install` for local releases. GitHub runs the offline checks on the sanitized checkout with no private records or Cloudflare credentials. A manual run also probes the published feeds and reference pages. The workflow has read-only repository permissions and cannot deploy.
+Run from the checkout using Node 24 or newer. Use `npm install` for local releases. GitHub runs the offline checks on the sanitized checkout with no private records or Cloudflare credentials. A manual run also probes the published feeds and reference pages. The separate live workflow checks the public site every six hours and on demand. The workflow has read-only repository permissions and cannot deploy.
 
 ## Commands
 
@@ -10,7 +10,7 @@ Use `npm run pipeline -- COMMAND`. To get a machine-readable report, use `node t
 | --- | --- |
 | `sources` | Read the three publisher endpoints, bilingual RSS, live headline status and five official references. |
 | `login` | Start Wrangler device authorization and confirm access to the actual production project. |
-| `doctor` | Check the selected local archive, Cloudflare settings, public sources and six live Archie behaviors. |
+| `doctor` | Check the selected local archive, Cloudflare settings, public sources and twelve live Archie behaviors. |
 | `check` | Copy inputs into a private temporary directory, rebuild the index and Worker, run the full project tests, audit the results and print a build digest. Works offline with dependencies installed. |
 | `plan` | Run the isolated build and source checks, then compare the static manifest with production. Show the base deployment ID, digest and changed paths. |
 | `publish` | Rebuild, verify the approved plan, upload once through Wrangler, verify the deployment and previous version, check the live web assets and test Archie. |
@@ -46,6 +46,20 @@ A separate review is needed for inventory or records changes. This release path 
 
 ## Archie evaluation
 
-Each local release build runs a fixed regression sample of 500 question turns in 452 dialogues. The sample covers 250 turns per language and includes repeated follow-ups, 465 distinct phrasings, citation targets, deliberate name and case conflicts, and references to scanned pages. The runner blocks network requests and uses the built Worker with local static assets. It checks specified facts, exclusions and links. Passing this development sample does not establish accuracy on unseen visitor questions or test the hosted AI providers.
+Each local release build runs a fixed regression sample of 2,000 question turns in 1,632 dialogues. The sample covers 1,000 turns per language and includes repeated follow-ups, 1,659 distinct phrasings, citation targets, deliberate name and case conflicts, and references to scanned pages. The runner blocks network requests and uses the built Worker with local static assets. It checks specified facts, exclusions and links. Passing this development sample does not establish accuracy on unseen visitor questions or test the hosted AI providers.
 
-Use `npm run evaluate:archie` in a built checkout with the private archive. To save an aggregate comparison outside the checkout, run `node evaluation/quality-run.mjs . "$REPORT_FILE"`. For before-and-after comparisons, use the same evaluator on each root and compare the rubric, data and scorer digests. The release step requires all 500 checks and no invalid links or attempted network requests. Review the rubric when published coverage changes.
+Use `npm run evaluate:archie` in a built checkout with the private archive. To save an aggregate comparison outside the checkout, run `node evaluation/quality-run.mjs . "$REPORT_FILE"`. For before-and-after comparisons, use the same evaluator on each root and compare the rubric, data and scorer digests. The release step requires all 500 baseline checks and 1,500 expanded checks and no invalid links or attempted network requests. Review the rubric when published coverage changes.
+
+## Monitoring
+
+The read-only workflow runs at 00:17, 06:17, 12:17 and 18:17 UTC. It checks eleven feeds and source endpoints, twelve bilingual conversation scenarios and four official City PDF digests. It invokes only fixed, synthetic public queries. A warning or failure marks the run unsuccessful and identifies the failing check in GitHub Actions. GitHub notification preferences determine alert delivery. No raw answers, PDF contents, private records, visitor histories or Cloudflare credentials are sent to the workflow.
+
+To reproduce the public checks from a populated or public checkout, run `node tools/monitor.mjs` and `python3 -B tools/check-city.py`. The latter requires a Python installation with a working CA trust store. Changes to a City document require review of the upstream file and digest before revising `tools/city-digests.json`. Treat rate limits and connection errors separately from content changes.
+
+## Private intake
+
+Use Python 3.12 with PyMuPDF on a private host. Keep the state directory outside the site and repository. It must be owned by the operator and have mode 0700. Run `python3 -B tools/intake.py "$STATE"`. Incoming PDFs placed in `inbox/` are validated and deduplicated by SHA-256 alongside the four official City documents. The site's public headline feed supplies suggestions from known publishers. Links inside documents or feeds are never fetched. New files produce a manifest, page images and a review queue under `pending/`. Reprocessing verifies the stored files and leaves prior entries intact. Inspect any errors even when other items succeed.
+
+For a disconnected run, use `--offline` to process the local inbox only. When the City host is unreachable, use `--snapshot` to refresh headlines and read previously verified PDFs in `city-cache/` named after keys in `tools/city-digests.json` with the extension `.pdf`. This mode checks the pinned SHA-256 for each file and cannot refresh a changed City document. The live GitHub check verifies the upstream files independently. Run the intake tests with `python3 -B -m unittest discover -s test -p intake_test.py`.
+
+All intake and OCR output stays private. Compare candidate text against the visible original, check redactions and numbers, and review source scope before updating the approved archive. The code deployment tool rejects archive changes.

@@ -299,7 +299,14 @@ const complainantPrivacy=es=>es?'No identifico a quienes presentan quejas, a ví
 // The same short answers for the 2026 complaint files.
 function packetFollowAnswer(ask,es){
  const r=packetDB.rows.find(v=>v.ref===ask.ref.key||caseReferences(v.ref)[0]?.key===ask.ref.key),h=r&&complaintHeadings[r.ref];
- if(!h||['jurisdiction','referral'].includes(h.role))return '';
+ if(!r)return '';
+ // A referral concerns jurisdiction, not an outcome or a named officer.
+ // Keep discipline follow-ups scoped even when there is no subject heading.
+ if(!h||['jurisdiction','referral'].includes(h.role)){
+  if(ask.type!=='penalty')return '';
+  const text=es?'El resumen de '+r.ref+' no registra una sanción. Eso no significa que no la hubiera.':'The summary of '+r.ref+' does not record a penalty. That does not establish whether anyone was disciplined.';
+  return answerWithReferences(es,text,'- '+r.ref+' · '+packetSourceLinks(r,es));
+ }
  const say=(en,sp)=>es?sp:en,label=r.ref,lines=[];
  const result=r.result[+es],what=r.what[+es],title='**'+h.titles[+es]+'**';
  const names=say(label+' is listed under '+title+'.',label+' figura como '+title+'.');

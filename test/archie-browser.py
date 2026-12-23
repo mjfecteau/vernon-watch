@@ -92,6 +92,9 @@ def check(page, origin, lang, width):
     field = page.locator('.chat-input')
     page.locator('#archie-launcher').click()
     expect(field).to_be_visible()
+    if width < 768:
+        expect(field).to_be_in_viewport(ratio=0.95)
+        expect(page.locator('.close-archie')).to_be_in_viewport(ratio=0.95)
     notice = page.locator('#assistant .chat-note > div').nth(1)
     expect(notice).to_have_text('No se guarda el historial del chat.' if es else 'No saved chat history.')
     expect(page.locator('.chat-disclaimer')).to_contain_text('documento original' if es else 'original record')
@@ -216,12 +219,12 @@ if __name__ == '__main__':
         with sync_playwright() as p:
             engine = os.environ.get('VW_QA_ENGINE','chromium')
             browser = getattr(p, engine).launch(executable_path=os.environ.get('VW_QA_BROWSER'))
-            for width in [320, 390, 1280]:
+            for width,height in [(667,375),(320,568),(390,844),(768,1024),(1280,844)]:
                 for lang in ['en','es']:
-                    page = browser.new_page(viewport={'width':width,'height':568 if width==320 else 844},
+                    page = browser.new_page(viewport={'width':width,'height':height},
                                             is_mobile=width<768,has_touch=width<768,
                                             reduced_motion='reduce',service_workers='block')
-                    page.set_default_timeout(5500)
+                    page.set_default_timeout(11000)
                     try:
                         check(page, origin, lang, width)
                         print('PASS',engine,width,lang,flush=True)

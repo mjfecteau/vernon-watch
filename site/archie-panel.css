@@ -96,3 +96,8 @@
  .navbar .navbar-nav .nav-link{padding-inline:.2rem}
  .navbar .archie-launcher{margin-left:4px;padding:0}
 }
+/* Keep the composer in view on a short screen. Notes scroll below it. */
+@media screen and (max-height:520px) {
+ :is(.mast,#archie-dialog) #assistant chat-page-snippet,
+ #archie-dialog #assistant chat-page-snippet {height:max(285px,calc(100dvh - 28px))}
+}

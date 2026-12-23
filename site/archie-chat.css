@@ -179,3 +179,17 @@
  .chat-input-area{padding-block:7px}
  .chat-disclaimer{font-size:.74rem;margin-top:5px}
 }
+@media screen and (max-height:520px) {
+ .chat-page-header{padding:4px 8px;gap:4px}
+ .chat-page-header-title archie-mascot{width:44px}
+ .chat-page-header-title .role{display:none}
+ .chat-page-header-title .name{font-size:1.05rem}
+ .chat-page-header-left{padding-right:0;width:auto}
+ .chat-page-header-actions{width:auto;margin-left:auto;gap:3px}
+ .chat-page-header-actions .header-button{flex:none;padding-inline:6px}
+ .chat-page-header-actions .close-archie{position:static}
+ .chat-input-area{padding:5px 9px}
+ .chat-disclaimer{margin-top:4px;font-size:.74rem;line-height:1.25}
+ .chat-messages{padding-block:6px}
+ .chat-input,.chat-input:placeholder-shown{min-height:44px;max-height:64px}
+}

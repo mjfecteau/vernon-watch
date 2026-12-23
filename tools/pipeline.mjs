@@ -35,14 +35,14 @@ async function guarded(name,action){
  }
 }
 async function liveAssets(hashes){
- const list=['/index.html','/es/index.html','/archie-ui.js','/archie-stream.js','/cloudflare-chat.js','/es/cloudflare-chat.js','/officers.js','/es/officers.js'];
+ const list=['/index.html','/es/index.html','/archie-panel.css','/archie-chat.css','/archie-ui.js','/archie-stream.js','/cloudflare-chat.js','/es/cloudflare-chat.js','/officers.js','/es/officers.js'];
  for(let attempt=0;attempt<4;attempt++){
   const results=await Promise.all(list.map(async key=>{
    const url='https://'+domain+key.replace(/index\.html$/,'');
    const r=await fetch(url,{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(12000),redirect:'error'});
    return r.ok&&createHash('sha256').update(new Uint8Array(await r.arrayBuffer())).digest('hex')===hashes[key];
   }));
-  if(results.every(Boolean))return record('Live assets','pass','Both homepages and six client scripts match the tested release');
+  if(results.every(Boolean))return record('Live assets','pass','Both homepages, chat styles and six client scripts match the tested release');
   if(attempt<3)await delay(4000);
  }
  throw Error('A live page or script differs from the built files. Inspect the active deployment and edge caching.');
@@ -64,7 +64,7 @@ async function run(){
  }
  if(mode==='login')return;
  if(mode==='doctor'||mode==='verify'){
-  const results=await Promise.all([auditSources(root),probeSources(root),smoke()]);
+  const results=await Promise.all([auditSources(root),probeSources(root),smoke(fetch,{extended:true})]);
   results.forEach(merge);
   if(mode==='verify'){
    const expected=await manifest(path.join(root,'site'));
@@ -85,7 +85,7 @@ async function run(){
   try{count=build(dir);}
   catch(e){merge(await auditSources(dir));throw e;}
   record('Isolated build','pass',count+' tests passed');
-  record('Archie regression sample','pass','500 question turns across English and Spanish with local evidence checks');
+  record('Archie regression sample','pass','2,000 question turns across English and Spanish with local evidence checks');
   merge(await auditSources(dir));
   const result=await manifest(path.join(dir,'site'));
   report.digest=result.digest;
@@ -105,7 +105,7 @@ async function run(){
   report.production=updated.d.id;
   record('Published','pass',updated.d.id+' verified. Previous deployment retained '+current.d.id);
   await guarded('Live assets',()=>liveAssets(result.digests));
-  merge(await smoke());
+  merge(await smoke(fetch,{extended:true}));
  }finally{fs.rmSync(scratch,{recursive:true,force:true});}
 }
 await guarded('Pipeline',run);

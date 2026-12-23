@@ -395,3 +395,40 @@ function dialogueSpelling(raw,q){
  if(!names.size)return;
  return {names:[...names],query:(' '+q+' ').replace(' '+fragment+' ',' '+[...names][0]+' ').trim()};
 }
+
+// Topic filters are reconstructed only from complete, consecutive user
+// requests. Any unrelated request resets the chain. An unknown restriction
+// must never silently become a broad search for the original topic.
+function topicDialogue(questions){
+ let state;
+ for(const question of questions){
+  const q=tokens(question).join(' ').replace(/^(?:please|por favor) /,'').replace(/ (?:please|por favor)$/,'')
+   .replace(/^(?:can you |could you |show me |show |puedes |podrias )(?=(?:narrow|limit|restrict|filter|only|just|filtra\w*|limita\w*|solo) )/,'')
+   .replace(/^(?:filter by|search|filtra(?:r)? por|buscar en) (?=\d{4}\b)/,'');
+  const current=topicRequest(q);
+  if(current.index>=0){
+   state={...current,indices:current.indices||[current.index]};
+   continue;
+  }
+  if(!state||state.index<0||current.ref||current.ambiguous){state=current;continue}
+  const year=q.match(/^(?:(?:and|but|now|how about|what about|what if|same(?: search| thing)?|repeat(?: that)?|try|in|from|for|only|just|show me|those|the ones|during|the year|instead|y|pero|ahora|que tal|que hay|en|de|del|para|solo|durante|el ano|lo mismo|mejor|en cambio|las|los|muestrame|igual) )*(\d{4})(?: instead| only| en cambio| mejor| solamente)?$/);
+  if(year){state.archiveYear=year[1];continue}
+  if(/^(?:all years|any year|remove (?:the )?year filter|todos los anos|sin filtro de ano)$/.test(q)){state.archiveYear=undefined;continue}
+  if(/^(?:(?:show|give|send|open|list|can i get|can you show|please|me|the|their|those|muestra|muestrame|dame|ver|abre|los|las|sus|esos|esas|original) )*(?:pdfs?|sources?|originals?|links?|documents?|fuentes?|originales?|enlaces?|documentos?)(?: originales?)?$/.test(q))continue;
+  const filter=q.match(/^(?:(?:and|but|y|pero) )?(?:(?:narrow|limit|restrict|filter)(?: it| that| those| these| the results)? (?:down )?(?:to|by)|just|only|of those|among those|which of (?:those|these)|what about|how about|also|with|and|que tal|y que hay de|filtra(?:r|los|las)?(?: por| a)?|limita(?:r|los|las)? a|solo|solamente|unicamente|de esas|de esos|cuales de (?:estas|esas|esos)|tambien|con|y) (.+)$/);
+  if(!filter){state=current;continue}
+  const clause=filter[1].replace(/^(?:the |los |las )?(?:(?:ones|those|cases|documents|complaints|records|files|pages|casos|documentos|quejas|expedientes|paginas) )?(?:(?:that|which|que) )?(?:also |tambien )?(?:(?:involving|involve|mention|mentions|mentioning|include|with|about|mencionan|mencionen|incluyen|con|sobre|de) )?(?:a |an |the |el |la |los |las )?/,'');
+  const change=/^(?:what about|how about|que tal|y que hay de) /.test(q)||/ instead$/.test(q);
+  const next=topicRequest('which files mention '+clause.replace(/ instead$/,''));
+  if(next.index<0){
+   // A new, self-contained question about a different subject should use its
+   // own handler. Unsupported narrowing cannot fall back to arbitrary links.
+   state=next.ambiguous||/^(?:(?:and|but|y|pero) )?(?:narrow|limit|restrict|filter|just|only|of those|among those|which of|with|filtra\w*|limita\w*|solo|solamente|unicamente|de esas|de esos|cuales de|con)\b/.test(q)?
+    {index:-1,clarify:true}:current;
+   continue;
+  }
+  const indices=[...new Set([...(change?[]:state.indices),...(next.indices||[next.index])])];
+  state={index:indices[0],indices,archiveYear:next.archiveYear||state.archiveYear};
+ }
+ return state||{index:-1};
+}

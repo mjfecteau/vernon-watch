@@ -27,7 +27,7 @@ function copyInputs(src,dest,filter){
 export function stage(root,dest,{archive,news}={}){
  if(!regular(root))throw Error('Use a project directory as the source root.');
  copyInputs(root,dest,([folder,child],p)=>{
-  if(folder==='evaluation')return !child||['questions.mjs','quality-rubric.mjs','quality-run.mjs'].includes(child);
+  if(folder==='evaluation')return !child||['questions.mjs','quality-rubric.mjs','quality-extended.mjs','quality-run.mjs'].includes(child);
   if(folder==='site'&&(child==='records-index'||(archive&&(child==='corpus.json'||p.endsWith('.pdf')))))return false;
   return keep.has(folder)||(!child&&/\.(?:js|css|html|json|toml)$/.test(folder));
  });
@@ -67,8 +67,8 @@ export function build(root){
  const evaluation=run(['evaluation/quality-run.mjs',root,report]);
  if(evaluation.status!==0)throw Error('Offline evaluation failed. Check the reviewed archive and question count.');
  const score=JSON.parse(read(report));
- if(score.summary?.total!==500||score.summary.passed!==500||score.networkAttempts!==0||score.citations?.invalidLinks!==0||
-   !['en','es'].every(k=>score.byLanguage?.[k]?.passed===250))
+ if(score.version!==2||score.summary?.total!==2000||score.summary.passed!==2000||score.bySuite?.baseline?.passed!==500||score.bySuite?.extended?.passed!==1500||score.networkAttempts!==0||score.citations?.invalidLinks!==0||
+   !['en','es'].every(k=>score.byLanguage?.[k]?.passed===1000 && score.byLanguage[k].total===1000))
   throw Error('Bilingual evaluation failed. Run npm run evaluate:archie to inspect the failed checks.');
  return passed;
 }

@@ -102,3 +102,10 @@ test('Bilingual streamed regressions pass against the built Worker with no exter
  assert.equal(checks.length,6);
  assert.ok(checks.every(c=>c.status==='pass'),JSON.stringify(checks));
 });
+
+test('Extended public checks reject unrelated or incomplete replies without retaining text',async()=>{
+ const {checks}=await smoke(async()=>new Response('private123'),{extended:true});
+ assert.equal(checks.length,12);
+ assert.ok(checks.every(c=>c.status==='fail'));
+ assert.doesNotMatch(JSON.stringify(checks),/private123/);
+});

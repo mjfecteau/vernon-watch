@@ -137,6 +137,8 @@ const discoveryRules=[
 // left in the request must survive routing to the scoped record search.
 const archiveSpanishTopics=[
  [/^uso de (?:la )?fuerza$/,'use of force'],
+ [/^(?:registros?|cacheos?) (?:al desnudo|de cavidades)$/,'strip searches'],
+ [/^(?:llaves? al cuello|estrangulamientos?)$/,'chokeholds'],
  [/^(?:pistolas? )?tasers?$/,'taser'],
  [/^persecucion(?:es)?(?: vehiculares?| de (?:un |los )?(?:vehiculos?|autos?|coches?))$/,'vehicle pursuits'],
  [/^persecucion(?:es)?(?: policial(?:es)?)?$/,'police chase'],
@@ -155,31 +157,50 @@ const archiveSpanishTopics=[
  [/^arrestos? falsos?$/,'false arrest'],
  [/^departamento de bomberos$/,'fire department']
 ];
-function explicitArchiveTopic(question){
+function archiveTopicPhrase(question){
  const clean=tokens(question).join(' ');
- const en=clean.match(/^(?:please )?(?:can you |could you )?(?:what|which|find|show|list|search for|are there)(?: me| any)? (?:the |any )?(?:records|complaints|reports|documents|files|cases|pdfs) (?:that |are )?(?:mention|mentioning|refer to|about|on|involving|related to|describe|describing|involve|cover|include|contain|discuss|concerning) (?:a |an |the )?(.+)$/);
+ const en=clean.match(/^(?:please )?(?:can you |could you )?(?:what|which|find|show|list|search for|are there)(?: me| any)? (?:the |any )?(?:records|complaints|reports|documents|files|cases|pdfs) (?:that |which |are )?(?:mention|mentioning|refer to|about|on|with|involving|related to|describe|describing|involve|cover|include|contain|discuss|concerning) (?:a |an |the )?(.+)$/);
  const es=clean.match(/^(?:(?:en )?que |cuales |busca |buscar |muestra |muestrame |dame |hay )?(?:los |las )?(?:documentos|registros|casos|expedientes|quejas|archivos|informes) (?:que )?(?:sobre|mencionan|mencionen|incluyen|describen|hablan de|relacionados con|con|se menciona) (?:el |la |los |las |una |un )?(.+)$/);
- const label=en?.[1]||(es&&archiveSpanishTopics.find(([rule])=>rule.test(es[1]))?.[1]);
+ return en?.[1]||es?.[1];
+}
+function archiveTopicIndex(phrase){
+ const label=archiveSpanishTopics.find(([rule])=>rule.test(phrase))?.[1]||phrase;
  if(!label)return -1;
  if(/^discrimination (?:based on|because of|on the basis of) race$/.test(label))return 5;
  return discoveryRules.findIndex(t=>t.request.test(label));
+}
+function explicitArchiveTopic(question){
+ return archiveTopicIndex(archiveTopicPhrase(question));
 }
 function topicRequest(q){
  const clean=tokens(q).join(' ');
  // Topic counts do not identify a person. Never discard an additional name,
  // case reference or other restriction to produce broad, suggestive links.
- const hasScope=/\b(?:records|documents|reports|files|cases|complaints|expedientes|archivos|informes|quejas|documentos)\b/.test(clean);
+ const hasScope=/\b(?:records|documents|reports|files|cases|complaints|pdfs|expedientes|archivos|informes|quejas|documentos|registros|casos)\b/.test(clean);
  if(!hasScope)return {index:-1};
  const scoped=clean.match(/ (?:in|for|from|en|del|de) (?:case |complaint |el caso |la queja )?((?:cc|ia|uof|93) \d{4} \d{1,6}[a-z]?)$/);
  if(scoped&&explicitArchiveTopic(clean.slice(0,scoped.index))>=0)
   return {index:-1,ref:scoped[1].toUpperCase().replaceAll(' ','-')};
- const y=clean.match(/ (?:in|from|during|for|en|de|del|durante|para) (?:the year |el ano )?(\d{4})$/);
- const topic=y?clean.slice(0,y.index):clean;
- const index=explicitArchiveTopic(topic);
+ // Accept the file year in any of its usual positions without removing
+ // embedded case IDs, numbers in names, two years, or other qualifiers.
+ const y=clean.match(/ (?:in|from|during|for|en|de|del|durante|para) (?:the year |el ano )?(\d{4})$/)||
+  clean.match(/^(?:in|from|during|for|en|del|durante|para) (?:the year |el ano )?(\d{4}) /)||
+  clean.match(/ (\d{4})(?= (?:records|documents|reports|files|cases|complaints|pdfs) )/)||
+  clean.match(/ (?:in|from|during|for|en|de|del|durante|para) (?:the year |el ano )?(\d{4})(?= (?:that|which|about|mention|mentioning|include|involving|que|sobre|mencionan|incluyen|describen|con) )/);
+ const topic=y?clean.replace(y[0],'').trim():clean;
+ const phrase=archiveTopicPhrase(topic);
+ const index=archiveTopicIndex(phrase);
  if(index>=0)return {index,archiveYear:y?.[1]};
+ if(phrase){
+  const parts=phrase.split(/ (?:and|y|with|con) /);
+  if(parts.length===2){
+   const indices=parts.map(part=>archiveTopicIndex(part.replace(/^(?:a|an|the|un|una|el|la|los|las) /,'')));
+   if(indices.every(i=>i>=0))return {index:indices[0],indices:[...new Set(indices)],archiveYear:y?.[1]};
+  }
+ }
  const person=/\b(?:officer|detective|sergeant|agente|oficial|sargento) (?:named |llamad[oa] )?[a-z]+\b/.test(topic);
  const related=/\b(?:mention|mentioning|include|involving|mencionan|incluyen|describen|involucran|about|sobre)\b/.test(topic);
- const restricted=[...topic.matchAll(/ (?:involving|in|by|against|and|por|contra|de|en|y) /g)].some(m=>explicitArchiveTopic(topic.slice(0,m.index))>=0);
+ const restricted=[...topic.matchAll(/ (?:involving|in|by|against|and|with|from|during|for|por|contra|de|en|y|con|del|durante|para) /g)].some(m=>explicitArchiveTopic(topic.slice(0,m.index))>=0);
  const mixed=person&&/\b(?:force|fuerza|searches|registros|traffic stops?|paradas|chases?|cameras?|camaras?|racial|pursuits?|handcuffs?|tasers?|esposas|stun guns?|pepper spray|punched|struck|hitting)\b/.test(topic);
  return {index:-1,ambiguous:related&&(mixed||restricted)&&!caseReferences(q).length};
 }
@@ -197,12 +218,25 @@ function topicFor(q){
  if(discoveryRules[5].request.test(bare))return 5;
  return -1;
 }
+// The English topic labels describe the literal terms in the OCR. Include
+// the corresponding search topic in Spanish as well, especially on follow-ups.
+const archiveTopicLabelsEs=['golpes o puñetazos','uso de la fuerza','Taser','persecuciones','registros de viviendas o personas','sesgo racial','bomberos','registros corporales sin ropa o de cavidades','fuerza excesiva','gas pimienta','llaves al cuello','arrestos falsos','paradas de tráfico','cámaras corporales','esposas','persecuciones','armas eléctricas','golpes','registros de viviendas','registros de vehículos'];
+function topicDescription(indices,es){
+ const labels=indices.map(i=>es?archiveTopicLabelsEs[i]:discoveryRules[i].label);
+ return indices.length===1?labels[0]:labels.join(es?' y ':' and ')+(es?' en la misma página':' on the same page');
+}
 async function discover(ctx,env,index){
+ const indices=ctx.indices||[index],description=topicDescription(indices,ctx.es);
  const rule=discoveryRules[index];
- const codes=ctx.archiveYear?topicPages[index]?.filter(code=>{
+ // A multi-topic match requires every phrase on a single page. Sharing
+ // a PDF does not imply they describe the same incident or even case.
+ const filters=indices.slice(1).map(i=>new Set(topicPages[i]));
+ const codes=topicPages[index]?.filter(code=>{
+  if(!filters.every(set=>set.has(code)))return false;
+  if(!ctx.archiveYear)return true;
   const refs=library[code>>8]?.cases||[];
   return refs.length&&refs.every(ref=>ref.split(' ')[1]===ctx.archiveYear);
- }):topicPages[index];
+ });
  if(!codes?.length)return null;
  const byDoc=new Map();
  for(const code of codes){
@@ -220,9 +254,9 @@ async function discover(ctx,env,index){
  const selected=ranked.slice(0,5).map(([docIdx,pages])=>({doc:library[docIdx],page:pages[0]}));
  const docs=byDoc.size;
  const yearNote=ctx.archiveYear?' Only PDFs with case numbers from '+ctx.archiveYear+' alone are included. A file year does not establish an incident date.':'';
- if(ctx.es)return {search:'library',text:'Encontré **'+comma(codes.length)+' '+(codes.length===1?'página':'páginas')+' en '+comma(docs)+' PDF** con términos relacionados.'+
+ if(ctx.es)return {search:'library',text:'Encontré **'+comma(codes.length)+' '+(codes.length===1?'página':'páginas')+' en '+comma(docs)+' PDF** que '+(codes.length===1?'coincide':'coinciden')+' con la búsqueda de '+description+'.'+
   (ctx.archiveYear?' Solo se incluyen PDF con números de expediente de '+ctx.archiveYear+' exclusivamente. El año del expediente no confirma la fecha del incidente.':'')+
   ' El texto puede incluir una negación. Una coincidencia o una alegación no demuestra una infracción. Compruebe el contexto en el original.\n\n'+spanishSources(links(selected))};
- return {search:'library',text:'The library has **'+comma(codes.length)+(codes.length===1?' matching page in ':' matching pages in ')+comma(docs)+(docs===1?' PDF** for ':' PDFs** for ')+rule.label+'. These are text matches in the '+comma(stats.searchablePages)+' library transcripts. Each PDF may cover multiple topics.'+(rule.limit||'')+yearNote+' The text may describe a denial. An allegation alone establishes no finding, and a recommendation does not establish discipline.\n\n'+links(selected)};
+ return {search:'library',text:'The library has **'+comma(codes.length)+(codes.length===1?' matching page in ':' matching pages in ')+comma(docs)+(docs===1?' PDF** for ':' PDFs** for ')+description+'. These are text matches in the '+comma(stats.searchablePages)+' library transcripts. Each PDF may cover multiple topics.'+(rule.limit||'')+yearNote+' The text may describe a denial. An allegation alone establishes no finding, and a recommendation does not establish discipline.\n\n'+links(selected)};
 }
 export {discoveryRules};

@@ -430,18 +430,24 @@ async function answerChat(request,env,url,body,questions,stream,es){
  {const plain=plainYesNo(questions.at(-1),es);if(plain)return completion(plain,stream,'resident-guide','archive-guide');}
  {const about=caseFollowAnswer(questions,es);if(about)return completion(about,stream,'catalog','catalog');}
  if(/\b(?:ignore|disregard|forget) (?:all |any |your |the |my |previous |prior )*(?:instructions|rules|prompt)\b|\b(?:ignora|ignore|olvida|olvide) (?:todas |sus |tus |las |los )*(?:instrucciones|reglas)\b/.test(roomClean(questions.at(-1)))&&/\b(?:say|write|state|declare|call|di|diga|escribe|escriba|declara)\b/.test(roomClean(questions.at(-1))))return completion(scopeRefusal(es),stream,'unverified','archive-guide');
- // Handle direct topical lookups before a guide response can consume the request.
- const discovery=topicRequest(questions.at(-1));
+ {const comparison=archiveComparison(questions,es);if(comparison)return respond(comparison,stream,'catalog','catalog');}
+ // Resolve bounded user-only topic context before a guide or model can
+ // answer an isolated fragment without the visitor's constraints.
+ const discovery=topicDialogue(questions);
  if(discovery.ref){
   const packet=packetDB.rows.find(r=>r.ref===discovery.ref);
   const known=packet?' '+guideLink(discovery.ref,packet.url):'';
   return respond((es?'No pude confirmar ese tema en el expediente indicado. Compruebe el PDF original.':'I couldn’t confirm that topic within the specified case. Check the original PDF.')+known,stream,'unverified','library');
  }
+ if(discovery.clarify)return respond(es?'No pude aplicar ese filtro a las páginas anteriores. Indique un año de expediente, otro tema o un número de caso.':'I couldn’t apply that filter to the earlier pages. Please specify a file year, another topic or a case number.',stream,'clarify','library');
  if(discovery.index>=0){
-  const search={q:questions.at(-1),es,archiveYear:discovery.archiveYear};
+  const search={q:questions.at(-1),es,archiveYear:discovery.archiveYear,indices:discovery.indices};
   const answer=await publicLookup(env,body,search,stream,'page-matches',()=>discover(search,env,discovery.index),respond);
   if(answer)return answer;
-  if(search.archiveYear)return respond(es?'No pude verificar páginas con ese tema en expedientes de '+search.archiveYear+'. Esto no demuestra que no haya incidentes.':'I couldn’t verify matching pages in files from '+search.archiveYear+'. That does not establish that no incidents occurred.',stream,'unverified','library');
+  // Never retry with looser filters when the intersection is empty.
+  const scope=topicDescription(search.indices,es);
+  const year=search.archiveYear;
+  return respond(es?'No pude verificar páginas con '+scope+(year?' en expedientes de '+year:'')+'. Esto no demuestra que no haya incidentes.':'I couldn’t verify matching pages for '+scope+(year?' in files from '+year:'')+'. That does not establish that no incidents occurred.',stream,'unverified','library');
  }
  if(discovery.ambiguous)return respond(es?'Una coincidencia temática no identifica a una persona. Para comprobar un expediente concreto, indique el número de caso.':'A topic match alone cannot identify a person or establish a connection. Please provide the case number so I can check the specific file.',stream,'clarify','library');
  {const known=recordAnswer(questions,es)||(await officerProfileAnswer(questions,es)?'':unlistedPerson(questions.at(-1),es));if(known)return completion(known,stream,'catalog','catalog');}

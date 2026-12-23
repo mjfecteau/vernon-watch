@@ -1,3 +1,4 @@
+import {extendedCases} from './quality-extended.mjs';
 import {archive,corpusCases,hash,normalized} from './quality-rubric.mjs';
 import fs from 'node:fs';
 import {resolve,join,sep} from 'node:path';
@@ -11,7 +12,7 @@ export function evidence(a,root){
  for(const d of [...a.packets.rows,a.packets.memo])files.set(d.url,d.scan.count);
  for(const [,url,,count] of JSON.parse(fs.readFileSync(join(root,'room-metadata.json'))))if(count)files.set(url,count);
  for(const row of JSON.parse(fs.readFileSync(join(root,'site/corpus.json'))))for(const p of row.pages)pages.set(row.id+'-'+p.page,p.text);
- return {files,ids,pages,exists:p=>fs.existsSync(join(root,'site',p))};
+ return {files,ids,pages,outcomes:JSON.parse(fs.readFileSync(join(root,'outcomes.json'))),exists:p=>fs.existsSync(join(root,'site',p))};
 }
 export function score(text,step,refs){
  const failures=new Set(),paths=new Set(),targets=new Set(),viewers=new Set(),citationErrors=[];
@@ -50,11 +51,23 @@ export function score(text,step,refs){
   if(!viewers.size)add('no-ocr-match');
   else for(const key of viewers)if(!step.literal.test((refs.pages.get(key)||'').replace(/\s+/g,' ')))add('irrelevant-page');
  }
+ if(step.allowedPages){
+  const valid=new Set(step.allowedPages);
+  if(!viewers.size||[...viewers].some(k=>!valid.has(k)))add('wrong-scoped-page');
+  for(const target of targets){
+   const [path,page]=target.split('#page=');
+   const d=[...refs.ids.values()].find(d=>d.url===path);
+   if(!d||!valid.has(d.id+'-'+page))add('wrong-scoped-page');
+  }
+ }
+ if(step.allowedFiles&&[...paths].some(p=>!step.allowedFiles.includes(p)))add('wrong-file');
  if(citationErrors.length)add('broken-citation');
  return {failures:[...failures],pdfs:paths.size,pageTargets:targets.size,viewerTargets:viewers.size,invalidLinks:citationErrors.length};
 }
 export async function evaluate(root){
- const a=archive(root),scenarios=corpusCases(a),refs=evidence(a,root),worker=join(root,'site/_worker.js'),site=join(root,'site');
+ const a=archive(root),refs=evidence(a,root),baseline=corpusCases(a);
+ const scenarios=[...baseline.map(s=>({...s,suite:'baseline'})),...extendedCases(a,refs).map(s=>({...s,suite:'extended'}))];
+ const worker=join(root,'site/_worker.js'),site=join(root,'site');
  const originalFetch=globalThis.fetch;
  let networkAttempts=0;
  globalThis.fetch=async()=>{networkAttempts++;throw Error('Network disabled')};
@@ -69,7 +82,7 @@ export async function evaluate(root){
   for(const s of scenarios){
    const messages=[],ip=randomUUID();
    for(const [i,p] of s.steps.entries()){
-    const item={id:s.id+'-'+(i+1),area:s.area,lang:s.lang};
+    const item={id:s.id+'-'+(i+1),area:s.area,lang:s.lang,suite:s.suite};
     messages.push({role:'user',content:p.question});
     try{
      const req=new Request(base+'/records-ai/'+(s.lang==='es'?'es/':'')+'chat/completions',{method:'POST',headers:{Origin:base,'Content-Type':'application/json','CF-Connecting-IP':ip},body:JSON.stringify({messages})});
@@ -92,8 +105,8 @@ export async function evaluate(root){
  const groups=k=>Object.fromEntries(Object.entries(Object.groupBy(results,x=>x[k])).map(([k,v])=>[k,stats(v)]));
  const sum=k=>results.reduce((a,r)=>a+(r[k]||0),0);
  const digest=x=>hash(JSON.stringify(x,(_,v)=>v instanceof RegExp?v.toString():v));
- return {version:1,worker:hash(fs.readFileSync(worker)),rubric:digest(scenarios),data:digest(a),scorer:hash(fs.readFileSync(fileURLToPath(import.meta.url))),networkAttempts,
-  dialogues:scenarios.length,uniqueTexts:new Set(scenarios.flatMap(s=>s.steps.map(x=>x.question))).size,summary:stats(results),byArea:groups('area'),byLanguage:groups('lang'),
+ return {version:2,worker:hash(fs.readFileSync(worker)),rubric:digest(scenarios),baselineRubric:digest(baseline),data:digest(a),outcomes:digest(refs.outcomes),scorer:hash(fs.readFileSync(fileURLToPath(import.meta.url))),networkAttempts,
+  dialogues:scenarios.length,uniqueTexts:new Set(scenarios.flatMap(s=>s.steps.map(x=>x.question))).size,summary:stats(results),bySuite:groups('suite'),byArea:groups('area'),byLanguage:groups('lang'),
   citations:{pdfs:sum('pdfs'),pageTargets:sum('pageTargets'),viewerTargets:sum('viewerTargets'),invalidLinks:sum('invalidLinks')},
   failures:results.filter(x=>x.failures.length).map(({id,area,failures})=>({id,area,failures}))};
 }
@@ -102,5 +115,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n',{mode:0o600});
  console.log(report.summary,report.byLanguage,report.citations,'blocked network attempts',report.networkAttempts);
  for(const [k,v] of Object.entries(report.byArea))console.log(k,v.passed+'/'+v.total);
- if(report.networkAttempts||report.summary.total!==500||report.failures.length&&process.env.EVAL_STRICT==='1')process.exitCode=1;
+ if(report.networkAttempts||report.summary.total!==2000||report.bySuite.baseline.total!==500||report.bySuite.extended.total!==1500||report.failures.length&&process.env.EVAL_STRICT==='1')process.exitCode=1;
 }
