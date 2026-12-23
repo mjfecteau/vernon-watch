@@ -27,6 +27,7 @@ function copyInputs(src,dest,filter){
 export function stage(root,dest,{archive,news}={}){
  if(!regular(root))throw Error('Use a project directory as the source root.');
  copyInputs(root,dest,([folder,child],p)=>{
+  if(folder==='evaluation')return !child||['questions.mjs','quality-rubric.mjs','quality-run.mjs'].includes(child);
   if(folder==='site'&&(child==='records-index'||(archive&&(child==='corpus.json'||p.endsWith('.pdf')))))return false;
   return keep.has(folder)||(!child&&/\.(?:js|css|html|json|toml)$/.test(folder));
  });
@@ -59,6 +60,16 @@ export function build(root){
  const passed=Number(out.stdout?.match(/^# pass (\d+)/m)?.[1]);
  if(out.status!==0||!passed||!/^# fail 0$/m.test(out.stdout)||!/^# skipped 0$/m.test(out.stdout)||!/^# cancelled 0$/m.test(out.stdout))
   throw Error('Release test failures or skips. Run npm test in a populated checkout and review failures privately.');
+ // The release's scored cases are deliberately independent of the test count.
+ // The scratch report contains identifiers and failure classes only.
+ const report=path.join(path.dirname(root),'score.json');
+ if(!fs.existsSync(path.join(root,'evaluation/quality-run.mjs')))throw Error('Missing evaluation/quality-run.mjs. Supply the reviewed benchmark with the build inputs.');
+ const evaluation=run(['evaluation/quality-run.mjs',root,report]);
+ if(evaluation.status!==0)throw Error('Offline evaluation failed. Check the reviewed archive and question count.');
+ const score=JSON.parse(read(report));
+ if(score.summary?.total!==500||score.summary.passed!==500||score.networkAttempts!==0||score.citations?.invalidLinks!==0||
+   !['en','es'].every(k=>score.byLanguage?.[k]?.passed===250))
+  throw Error('Bilingual evaluation failed. Run npm run evaluate:archie to inspect the failed checks.');
  return passed;
 }
 export async function manifest(site){

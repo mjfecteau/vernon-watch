@@ -242,6 +242,20 @@ function archieDialogue(history,es=false){
   }
  }
 
+ // A request for originals after a named complaint count must preserve the
+ // user's year and any qualifying words. Reconstructing it from a directory
+ // name alone can silently substitute the full career or an unrelated file.
+ const wantOriginal=/^(?:please |por favor )?(?:(?:can|could|may) i (?:see|read|view|open|get)|(?:can|could) you (?:show|send|give) me|(?:puedo|podria) (?:ver|leer|abrir|consultar)|(?:puede|podria) mostrarme) (?:the |el |la |los |las )?(?:originals?|originales|pdfs?|original (?:files?|records?|documents?|pdfs?)|(?:documentos?|expedientes?|pdfs?) original(?:es)?)(?: please| por favor)?$/;
+ if(last&&(wantOriginal.test(current)||originals.test(current))){
+  const prior=turns[last-1];
+  if(/\b(?:how many|number of|cuantas|numero de)\b/.test(prior)&&/\b(?:complaints?|quejas?|denuncias?)\b/.test(prior)&&
+    /\b(?:19|20)\d{2}\b/.test(prior)&&!caseReferences(questions[last-1]).length){
+   // Replay only the user's complete query through the same validated routes,
+   // including ambiguity and no-match responses. Never trust assistant links.
+   return {questions:[questions[last-1]]};
+  }
+ }
+
  // Resolve a direct personal follow-up only when a single directory entry
  // supports the referent. Include the exact name in the existing scoped query.
  if(last&&(personal.test(current)||originals.test(current)||sustained.test(current)||comparison.test(current))){

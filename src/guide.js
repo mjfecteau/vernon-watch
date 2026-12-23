@@ -649,7 +649,7 @@ async function reportResponse(ctx,env,url){
   const hits=tokensWanted.filter(t=>lower.includes(t));
   if(!page&&!hits.length)continue;
   const start=Math.max(0,Math.min(lower.indexOf(hits[0])-350,text.length-2600));
-  candidates.push({page:n,score:hits.length,text:text.slice(start,start+2600),doc:{title:'DOJ Mount Vernon investigation, December 2024',report:true}});
+  candidates.push({page:n,score:hits.length,text:text.slice(start,start+2600),physical:text,doc:{title:'DOJ Mount Vernon investigation, December 2024',report:true}});
  }
  const sources=candidates.sort((a,b)=>b.score-a.score).slice(0,4);
  let result='I couldn’t verify that in the report. '+guideLink('Read the full report',reportPath);

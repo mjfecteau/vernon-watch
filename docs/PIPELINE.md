@@ -43,3 +43,9 @@ A separate review is needed for inventory or records changes. This release path 
 | Publisher warnings | Look for a blocked request, rate limit or stale update. An empty valid RSS channel can be normal. The site can serve prior successful headlines. |
 | Changed deployment or uncertain upload | Inspect the active production ID and run verify before deciding whether to submit a new plan. For a confirmed regression, inspect the previous deployment in Cloudflare Pages before rolling back. |
 | Chat regression | Check the named language and behavior in the source tests. The rate fixture is 12 of 55 for one review and must be revised when the reviewed source changes. |
+
+## Archie evaluation
+
+Each local release build runs a fixed regression sample of 500 question turns in 452 dialogues. The sample covers 250 turns per language and includes repeated follow-ups, 465 distinct phrasings, citation targets, deliberate name and case conflicts, and references to scanned pages. The runner blocks network requests and uses the built Worker with local static assets. It checks specified facts, exclusions and links. Passing this development sample does not establish accuracy on unseen visitor questions or test the hosted AI providers.
+
+Use `npm run evaluate:archie` in a built checkout with the private archive. To save an aggregate comparison outside the checkout, run `node evaluation/quality-run.mjs . "$REPORT_FILE"`. For before-and-after comparisons, use the same evaluator on each root and compare the rubric, data and scorer digests. The release step requires all 500 checks and no invalid links or attempted network requests. Review the rubric when published coverage changes.

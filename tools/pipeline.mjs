@@ -85,6 +85,7 @@ async function run(){
   try{count=build(dir);}
   catch(e){merge(await auditSources(dir));throw e;}
   record('Isolated build','pass',count+' tests passed');
+  record('Archie regression sample','pass','500 question turns across English and Spanish with local evidence checks');
   merge(await auditSources(dir));
   const result=await manifest(path.join(dir,'site'));
   report.digest=result.digest;

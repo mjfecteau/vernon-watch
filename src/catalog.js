@@ -121,8 +121,68 @@ const discoveryRules=[
  {request:/^excessive force$/,label:'“excessive force”',evidence:/\bexcessive force\b/i},
  {request:/^(?:pepper spray|oc spray|mace)$/,label:'“pepper spray” or “OC spray”',evidence:/\b(?:pepper[- ]?spray|oc spray|oleoresin)\b/i},
  {request:/^(?:chokeholds?|choke holds?|neck restraints?)$/,label:'“chokehold” or “neck restraint”',evidence:/\b(?:chokehold\w*|choke hold\w*|neck restraint\w*)\b/i},
- {request:/^false arrests?$/,label:'“false arrest”',evidence:/\bfalse arrest\w*\b/i}
+ {request:/^false arrests?$/,label:'“false arrest”',evidence:/\bfalse arrest\w*\b/i},
+ // Index only words actually present on each scanned page. Translated and
+ // colloquial requests must not turn a mention into an attributed act.
+ {request:/^(?:(?:traffic|vehicle|car) stops?|(?:car|vehicle|driver|motorist) (?:being |was )?pulled over|pulling (?:cars|vehicles|drivers) over)$/,label:'traffic stops or vehicles being pulled over',evidence:/\b(?:(?:traffic|vehicle) stops?|pulled over|stopped (?:a|the|my) (?:vehicle|car))\b/i},
+ {request:/^(?:bwc|body ?cams?|body(?: worn)? cameras?|body ?cam footage|wearable cameras?)$/,label:'“BWC”, “body camera” or “body-worn”',evidence:/\b(?:bwc\w*|body[ -](?:worn|cam)\w*)/i},
+ {request:/^(?:hand ?cuffs?|handcuffing|handcuffed|cuffs?)$/,label:'mentions of handcuffs or cuffing',evidence:/\b(?:hand)?cuff(?:s|ed|ing)?\b/i},
+ {request:/^(?:(?:police|vehicle|high speed|car) )?chases?$/,label:'mentions of a chase or pursuit',evidence:/\b(?:pursuits?|chas(?:e|ed|ing))\b/i},
+ {request:/^(?:(?:police |an? )?officers? )?(?:(?:using|used|fired|deploying) (?:a )?)?(?:stun guns?|electroshock weapons?|conducted electrical weapons?)$/,label:'“Taser”, “stun gun” or “conducted electrical”',evidence:/\b(?:tasers?|stun gun|conducted electrical)\b/i},
+ {request:/^(?:(?:police )?officers? )?(?:hit(?:ting)?|slapp(?:ed|ing)|punch(?:ing|ed)?|striking|struck) (?:a person|a civilian|someone|people|civilians?)$/,label:'mentions of a strike, punch, hit or slap',evidence:/\b(?:struck|punched|hit|punching|striking|slapped)\b/i,limit:' The match does not establish who acted.'},
+ {request:/^(?:home|residential|house|apartment) search(?:es)?$/,label:'references to searches near mentions of a home',evidence:/\bsearch(?:es|ed|ing)?\b.{0,75}\b(?:home|apartment|residence|house)\b|\b(?:home|apartment|residence|house)\b.{0,75}\bsearch(?:es|ed|ing)?\b/i},
+ {request:/^(?:vehicle|car) search(?:es)?$/,label:'references to searches near mentions of a vehicle',evidence:/\bsearch(?:es|ed|ing)?\b.{0,70}\b(?:car|vehicle|trunk)\b|\b(?:car|vehicle|trunk)\b.{0,70}\bsearch(?:es|ed|ing)?\b/i}
 ];
+// Translate complete topic phrases only. A name, year, page or other qualifier
+// left in the request must survive routing to the scoped record search.
+const archiveSpanishTopics=[
+ [/^uso de (?:la )?fuerza$/,'use of force'],
+ [/^(?:pistolas? )?tasers?$/,'taser'],
+ [/^persecucion(?:es)?(?: vehiculares?| de (?:un |los )?(?:vehiculos?|autos?|coches?))$/,'vehicle pursuits'],
+ [/^persecucion(?:es)?(?: policial(?:es)?)?$/,'police chase'],
+ [/^(?:prejuicio racial|sesgo racial|racismo|discriminacion (?:racial|por (?:motivos de )?raza))$/,'racial bias'],
+ [/^(?:registros?|allanamientos?) de (?:casas|viviendas|domicilios) (?:o|y) personas$/,'searches of homes or people'],
+ [/^(?:registros? (?:domiciliarios?|de (?:casas?|viviendas?|domicilios?))|allanamientos?)$/,'home search'],
+ [/^registros? (?:vehiculares?|de (?:vehiculos?|coches?|autos?))$/,'vehicle searches'],
+ [/^(?:(?:agentes?|policias?) (?:que )?)?(?:dieron (?:un )?|dio (?:un )?)?punetazos?(?: a (?:personas|alguien|un civil))?$/,'punching'],
+ [/^(?:(?:agentes?|policias?) (?:que )?)?(?:golpearon|golpeando|golpes)(?: a (?:personas|alguien|un civil))?$/,'hitting people'],
+ [/^(?:paradas? de (?:trafico|transito)|(?:vehiculo|auto|coche) detenido por la policia|controles? de transito)$/,'traffic stops'],
+ [/^(?:camaras? (?:corporal(?:es)?|de cuerpo)|grabaciones de camaras corporales)$/,'body cameras'],
+ [/^(?:(?:agentes?|policias?) (?:que )?(?:uso|usaron|utilizo|utilizaron) (?:un |una )?)?(?:armas?|pistolas?) electricas?$/,'stun gun'],
+ [/^(?:esposas(?: policial(?:es)?)?|esposaron|esposamiento)$/,'handcuffs'],
+ [/^(?:uso de )?fuerza excesiva$/,'excessive force'],
+ [/^(?:gas pimienta|aerosol de pimienta)$/,'pepper spray'],
+ [/^arrestos? falsos?$/,'false arrest'],
+ [/^departamento de bomberos$/,'fire department']
+];
+function explicitArchiveTopic(question){
+ const clean=tokens(question).join(' ');
+ const en=clean.match(/^(?:please )?(?:can you |could you )?(?:what|which|find|show|list|search for|are there)(?: me| any)? (?:the |any )?(?:records|complaints|reports|documents|files|cases|pdfs) (?:that |are )?(?:mention|mentioning|refer to|about|on|involving|related to|describe|describing|involve|cover|include|contain|discuss|concerning) (?:a |an |the )?(.+)$/);
+ const es=clean.match(/^(?:(?:en )?que |cuales |busca |buscar |muestra |muestrame |dame |hay )?(?:los |las )?(?:documentos|registros|casos|expedientes|quejas|archivos|informes) (?:que )?(?:sobre|mencionan|mencionen|incluyen|describen|hablan de|relacionados con|con|se menciona) (?:el |la |los |las |una |un )?(.+)$/);
+ const label=en?.[1]||(es&&archiveSpanishTopics.find(([rule])=>rule.test(es[1]))?.[1]);
+ if(!label)return -1;
+ if(/^discrimination (?:based on|because of|on the basis of) race$/.test(label))return 5;
+ return discoveryRules.findIndex(t=>t.request.test(label));
+}
+function topicRequest(q){
+ const clean=tokens(q).join(' ');
+ // Topic counts do not identify a person. Never discard an additional name,
+ // case reference or other restriction to produce broad, suggestive links.
+ const hasScope=/\b(?:records|documents|reports|files|cases|complaints|expedientes|archivos|informes|quejas|documentos)\b/.test(clean);
+ if(!hasScope)return {index:-1};
+ const scoped=clean.match(/ (?:in|for|from|en|del|de) (?:case |complaint |el caso |la queja )?((?:cc|ia|uof|93) \d{4} \d{1,6}[a-z]?)$/);
+ if(scoped&&explicitArchiveTopic(clean.slice(0,scoped.index))>=0)
+  return {index:-1,ref:scoped[1].toUpperCase().replaceAll(' ','-')};
+ const y=clean.match(/ (?:in|from|during|for|en|de|del|durante|para) (?:the year |el ano )?(\d{4})$/);
+ const topic=y?clean.slice(0,y.index):clean;
+ const index=explicitArchiveTopic(topic);
+ if(index>=0)return {index,archiveYear:y?.[1]};
+ const person=/\b(?:officer|detective|sergeant|agente|oficial|sargento) (?:named |llamad[oa] )?[a-z]+\b/.test(topic);
+ const related=/\b(?:mention|mentioning|include|involving|mencionan|incluyen|describen|involucran|about|sobre)\b/.test(topic);
+ const restricted=[...topic.matchAll(/ (?:involving|in|by|against|and|por|contra|de|en|y) /g)].some(m=>explicitArchiveTopic(topic.slice(0,m.index))>=0);
+ const mixed=person&&/\b(?:force|fuerza|searches|registros|traffic stops?|paradas|chases?|cameras?|camaras?|racial|pursuits?|handcuffs?|tasers?|esposas|stun guns?|pepper spray|punched|struck|hitting)\b/.test(topic);
+ return {index:-1,ambiguous:related&&(mixed||restricted)&&!caseReferences(q).length};
+}
 function topicFor(q){
  const clean=tokens(q).join(' ');
  if(/\b(?:complaints?|cases?|records?|files?)\b/.test(clean)&&/\b(?:because of (?:their |his |her |my )?race|racial(?:ly)? profil\w*|stopped (?:for|because of) (?:their |his |her |my )?race|discriminat\w*.*race)\b/.test(clean))return 5;
@@ -139,7 +199,10 @@ function topicFor(q){
 }
 async function discover(ctx,env,index){
  const rule=discoveryRules[index];
- const codes=topicPages[index];
+ const codes=ctx.archiveYear?topicPages[index]?.filter(code=>{
+  const refs=library[code>>8]?.cases||[];
+  return refs.length&&refs.every(ref=>ref.split(' ')[1]===ctx.archiveYear);
+ }):topicPages[index];
  if(!codes?.length)return null;
  const byDoc=new Map();
  for(const code of codes){
@@ -156,6 +219,10 @@ async function discover(ctx,env,index){
  });
  const selected=ranked.slice(0,5).map(([docIdx,pages])=>({doc:library[docIdx],page:pages[0]}));
  const docs=byDoc.size;
- return {search:'library',text:'The library has **'+comma(codes.length)+' matching pages in '+comma(docs)+' PDFs** for '+rule.label+'. These are text matches in the '+comma(stats.searchablePages)+' library transcripts. Each PDF may cover multiple topics.'+(rule.limit||'')+' The text may describe a denial. An allegation alone establishes no finding, and a recommendation does not establish discipline.\n\n'+links(selected)};
+ const yearNote=ctx.archiveYear?' Only PDFs with case numbers from '+ctx.archiveYear+' alone are included. A file year does not establish an incident date.':'';
+ if(ctx.es)return {search:'library',text:'Encontré **'+comma(codes.length)+' '+(codes.length===1?'página':'páginas')+' en '+comma(docs)+' PDF** con términos relacionados.'+
+  (ctx.archiveYear?' Solo se incluyen PDF con números de expediente de '+ctx.archiveYear+' exclusivamente. El año del expediente no confirma la fecha del incidente.':'')+
+  ' El texto puede incluir una negación. Una coincidencia o una alegación no demuestra una infracción. Compruebe el contexto en el original.\n\n'+spanishSources(links(selected))};
+ return {search:'library',text:'The library has **'+comma(codes.length)+(codes.length===1?' matching page in ':' matching pages in ')+comma(docs)+(docs===1?' PDF** for ':' PDFs** for ')+rule.label+'. These are text matches in the '+comma(stats.searchablePages)+' library transcripts. Each PDF may cover multiple topics.'+(rule.limit||'')+yearNote+' The text may describe a denial. An allegation alone establishes no finding, and a recommendation does not establish discipline.\n\n'+links(selected)};
 }
 export {discoveryRules};

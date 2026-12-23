@@ -172,7 +172,8 @@ function excerpt(row,ctx,allowed){
  const lower=raw.toLowerCase();
  const pos=ctx.words.map(t=>lower.indexOf(t)).find(x=>x>=0)??0;
  const start=Math.max(0,Math.min(pos-450,raw.length-2000));
- return {doc,page,text:raw.slice(start,start+2000),scan,managed:true};
+ return {doc,page,text:raw.slice(start,start+2000),scan,managed:true,
+  confidence:Number.isFinite(row.confidence)?Math.max(0,Math.min(1,row.confidence)):0};
 }
 async function cloudSources(ctx,env){
  const allowed=ctx.hits.length && ctx.hits.length<=20?new Set(ctx.hits.map(h=>h.i)):null;
@@ -188,7 +189,7 @@ async function cloudSources(ctx,env){
  try{
   const rows=await Promise.race([
    env.AI.autorag('mvpd-records').search(options).then(r=>(r.data||[]).flatMap(file=>
-    (file.content||[]).map(c=>({key:file.filename,text:c.text})))),
+    (file.content||[]).map(c=>({key:file.filename,text:c.text,confidence:file.score})))),
    new Promise(resolve=>{timer=setTimeout(()=>resolve([]),7000)})
   ]);
   return rows.map(row=>excerpt(row,ctx,allowed)).filter(Boolean);
@@ -197,6 +198,8 @@ async function cloudSources(ctx,env){
 }
 async function sourcesFor(ctx,env,url){
  if(!ctx.lookup&&!ctx.hits.length&&!ctx.page&&!ctx.words.length)return [];
+ // Route production and offline requests through the same page-ranking safeguards.
+ if(env.archie&&(!env.AI||env.AI.routed)&&!ctx.lookup)return hybridPages(ctx,env,url);
  if(ctx.lookup||!env.AI?.autorag)return localSources(ctx,env,url);
  const [managed,local]=await Promise.allSettled([cloudSources(ctx,env),localSources(ctx,env,url)]);
  const localHits=local.value||[];
@@ -250,6 +253,7 @@ async function localSources(ctx,env,url){
   const weight=Math.log(1+stats.searchablePages/(list.length+1));
   for(const hit of list){
    const code=hit>>3;
+   if(ctx.eligible&&!ctx.eligible.has(code>>8))continue;
    if(restrict&&!restrict.has(code>>8))continue;
    if(page&&(code&255)!==page)continue;
    scores.set(code,(scores.get(code)||0)+weight*(1+Math.log(hit&7)*.4));
@@ -284,14 +288,14 @@ async function localSources(ctx,env,url){
   const key=code>>5;
   if(!pages.has(key))pages.set(key,readIndex(env,url,'p'+key));
   const raw=(await pages.get(key))[code].replace(/\s+/g,' ');
-  const max=1600;
+  const max=ctx.rerank?16000:1600;
   let offset=0;
-  if(raw.length>max){
+  if(raw.length>max&&!ctx.rerank){
    const lower=raw.toLowerCase();
    const start=terms.map(t=>lower.indexOf(t)).find(x=>x>0);
    if(start)offset=Math.min(raw.length-max,Math.max(0,start-450));
   }
-  return {doc,page:p,text:raw.slice(offset,offset+max)};
+  return {doc,page:p,text:raw.slice(offset,offset+max),physical:raw};
  }));
 }
 // Display only the matched person and reviewed reference. Keep raw source
@@ -426,6 +430,20 @@ async function answerChat(request,env,url,body,questions,stream,es){
  {const plain=plainYesNo(questions.at(-1),es);if(plain)return completion(plain,stream,'resident-guide','archive-guide');}
  {const about=caseFollowAnswer(questions,es);if(about)return completion(about,stream,'catalog','catalog');}
  if(/\b(?:ignore|disregard|forget) (?:all |any |your |the |my |previous |prior )*(?:instructions|rules|prompt)\b|\b(?:ignora|ignore|olvida|olvide) (?:todas |sus |tus |las |los )*(?:instrucciones|reglas)\b/.test(roomClean(questions.at(-1)))&&/\b(?:say|write|state|declare|call|di|diga|escribe|escriba|declara)\b/.test(roomClean(questions.at(-1))))return completion(scopeRefusal(es),stream,'unverified','archive-guide');
+ // Handle direct topical lookups before a guide response can consume the request.
+ const discovery=topicRequest(questions.at(-1));
+ if(discovery.ref){
+  const packet=packetDB.rows.find(r=>r.ref===discovery.ref);
+  const known=packet?' '+guideLink(discovery.ref,packet.url):'';
+  return respond((es?'No pude confirmar ese tema en el expediente indicado. Compruebe el PDF original.':'I couldn’t confirm that topic within the specified case. Check the original PDF.')+known,stream,'unverified','library');
+ }
+ if(discovery.index>=0){
+  const search={q:questions.at(-1),es,archiveYear:discovery.archiveYear};
+  const answer=await publicLookup(env,body,search,stream,'page-matches',()=>discover(search,env,discovery.index),respond);
+  if(answer)return answer;
+  if(search.archiveYear)return respond(es?'No pude verificar páginas con ese tema en expedientes de '+search.archiveYear+'. Esto no demuestra que no haya incidentes.':'I couldn’t verify matching pages in files from '+search.archiveYear+'. That does not establish that no incidents occurred.',stream,'unverified','library');
+ }
+ if(discovery.ambiguous)return respond(es?'Una coincidencia temática no identifica a una persona. Para comprobar un expediente concreto, indique el número de caso.':'A topic match alone cannot identify a person or establish a connection. Please provide the case number so I can check the specific file.',stream,'clarify','library');
  {const known=recordAnswer(questions,es)||(await officerProfileAnswer(questions,es)?'':unlistedPerson(questions.at(-1),es));if(known)return completion(known,stream,'catalog','catalog');}
  {const plain=plainAnswer(questions.at(-1),es);if(plain){
   // The trailing line of links becomes the References section, labelled in the reply language.
@@ -588,7 +606,7 @@ async function answerChat(request,env,url,body,questions,stream,es){
   }
   const topic=topicFor(ctx.q);
   if(topic>=0){
-   const result=await cached('page-matches',()=>discover(ctx,env.AI?.autorag&&reserveModel()?{ASSETS:env.ASSETS}:env,topic));
+   const result=await cached('page-matches',()=>discover({...ctx,es:false},env,topic));
    if(result)return result;
   }
   if(ctx.lookup)return cached('catalog',async()=>({text:lookupReply(ctx,await localSources(ctx,env,url)),search:'catalog'}));

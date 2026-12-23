@@ -6,7 +6,8 @@
     "build": "node build.js",
     "test": "node --test test/*.test.js",
     "pipeline": "node tools/pipeline.mjs",
-    "test:pipeline": "node --test test/source-audit.test.js test/source-probes.test.js test/pipeline.test.js"
+    "test:pipeline": "node --test test/source-audit.test.js test/source-probes.test.js test/pipeline.test.js test/quality-evidence.test.js test/quality-retrieval.test.js",
+    "evaluate:archie": "node evaluation/quality-run.mjs ."
   },
   "devDependencies": {
     "hash-wasm": "4.12.0",
