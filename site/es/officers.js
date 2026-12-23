@@ -47,13 +47,21 @@ function officerLabel(title,filter){
   return !!normalize(given)&&nameMatches(given,pair[1],filter);
  });
 }
+// Use the same packet number for quick search, advanced filters and links.
+// Keep the letter: 023A is one record, while 023 is the four-record group.
+function normalizeCase(value){
+ const key=normalize(value).replace(/^(?:case|caso) (?:number |numero )?/,'');
+ const packet=key.match(/^(?:cc ?)?2026 (\d{1,3}) ?([a-d]?)$/)||key.match(/^cc ?2026(\d{1,3})([a-d]?)$/);
+ return packet?'cc 2026 '+packet[1].padStart(3,'0')+packet[2]:key;
+}
 // A plain number is a badge. A reference with a prefix or separators is a case.
 function interpret(raw){
  const q=raw.trim(),n=normalize(q);
  const badge=q.match(/^(?:(?:(?:badge|shield|placa|id)(?:\s+(?:number|no|n[uú]mero))?|(?:n[uú]mero|no\.?)\s+de\s+placa)[.:]?\s*)?#?\s*([0-9]{1,8})$/i);
  if(badge)return {badge:badge[1],shieldOnly:/\b(?:badge|shield|placa)\b/i.test(q)};
- if(/^(?:case|caso|cc|ia|uof|93|mv) (?:number |numero )?\d/.test(n)||/\d+\s*[-–/]\s*\d/.test(q)){
-  return {ref:n.replace(/^(?:case|caso) (?:number |numero )?/,'')};
+ const ref=normalizeCase(q);
+ if(/^cc 2026 \d{3}[a-d]?$/.test(ref)||/^(?:case|caso|cc|ia|uof|93|mv) (?:number |numero )?\d/.test(n)||/\d+\s*[-–/]\s*\d/.test(q)){
+  return {ref};
  }
  const namedBadge=q.match(/^(.+?\p{L}\.?)\s+#?\s*(\d{1,8})$/u);
  if(namedBadge)return {words:parts(namedBadge[1]),badge:namedBadge[2]};
@@ -134,7 +142,7 @@ $('#officer-form').onreset=()=>{clearOfficers();$('#query').focus()};
 $('#officer-form').onsubmit=async event=>{
  event.preventDefault();clearOfficers();const now=searchId;
  const quick=interpret($('#query').value),first=parts($('#first').value),last=parts($('#last').value);
- const key=normalize($('#case').value),extra=quick.ref||'';
+ const key=normalizeCase($('#case').value),extra=quick.ref||'';
  const es=document.documentElement.lang==='es';
  const words=quick.words||[];
  const filter=first.length||last.length||words.length?{first,last,words}:null;
@@ -179,8 +187,9 @@ $('#officer-form').onsubmit=async event=>{
  if(packet&&count&&!filter&&!shield){
   const cc='CC-2026-'+packet[1].padStart(3,'0')+packet[2].toUpperCase();
   const a=document.createElement('a');
-  a.href=(es?'/es':'')+'/library/?complaints='+cc;
-  a.textContent=summaryLabel('Open in the Library','Abrir en la biblioteca')+' · '+cc;
+  const referral=['referral','jurisdiction'].includes(complaintHeadings[cc]?.role);
+  a.href=(es?'/es':'')+(referral?'/records-room/#':'/library/?complaints=')+cc;
+  a.textContent=(referral?summaryLabel('Open in the Reading Room','Abrir en la sala de lectura'):summaryLabel('Open in the Library','Abrir en la biblioteca'))+' · '+cc;
   statusBox.append(a);
  }
  drawOfficers();statusBox.focus();

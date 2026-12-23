@@ -35,7 +35,7 @@ async function homepage({lang='en',offline=false}={}){
   status.replaceChildren();
   await get('#officer-form').onsubmit({preventDefault:noop});
   const ids=Array.from(runInContext('officerRows.map(({r,packet})=>packet?r.ref:r.id)',ctx));
-  return {ids,text:status.textContent,links:status.children.length};
+  return {ids,text:status.textContent,links:status.children.length,shortcut:status.children[0]};
  };
 }
 
@@ -105,5 +105,20 @@ test('Responder identities and numbered shields stay with the documented person 
   for(const [id,last,shield] of [['2026-028','Cabral','2154'],['2026-002','Housen','17'],['2018-11','Stewart','2164'],['2012-22','Stewart','19']]){
    assert.deepEqual((await search({case:'CC-'+id,last,shield})).ids,[]);
   }
+ }
+});
+
+test('Packet suffixes and referral shortcuts agree with the Library and Reading Room',async()=>{
+ for(const lang of ['en','es']){
+  const search=await homepage({lang}),base=lang==='es'?'/es':'';
+  for(const query of ['CC-2026-023 A','CC 2026 23 A','CC2026023A','CC-2026-023-A']){
+   const found=await search({query,case:'CC-2026-023A'});
+   assert.deepEqual(found.ids,['CC-2026-023A'],query);
+   assert.equal(found.shortcut.href,base+'/library/?complaints=CC-2026-023A');
+  }
+  assert.deepEqual((await search({query:'CC-2026-023 A',case:'CC-2026-023B'})).ids,[]);
+  const referral=await search({query:'CC-2026-026'});
+  assert.equal(referral.shortcut.href,base+'/records-room/#CC-2026-026');
+  assert.match(referral.shortcut.textContent,lang==='es'?/sala de lectura/i:/Reading Room/);
  }
 });

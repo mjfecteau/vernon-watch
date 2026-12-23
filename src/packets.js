@@ -142,7 +142,9 @@ function packetFollow(q){
 function packetHistory(texts){
  let recent='',filter;
  for(const s of texts){
-  if(/\b(?:19|20)\d\d\b/.test(s)){
+  // The substantiated-count starter is a new archive-wide question. It
+  // anchors its own rate follow-up, even if a case was discussed earlier.
+  if(!recent||/\b(?:19|20)\d\d\b/.test(s)||overallCountQuestion(s)){
    recent=s;filter=packetFilter(s);
   }else if(/\b2026\b/.test(recent)&&packetShortId.test(s)){
    recent='cc 2026 '+s.replace(packetShortId,'$1$2');filter=undefined;
@@ -207,7 +209,7 @@ function packetIntent(history,es){
   return {text:(es?'La colección de octubre de 2026 es provisional. No tengo datos comparables de ambos años para calcular una tendencia.':'The October 2026 collection is provisional. I don’t have comparable coverage for both years to calculate a trend.')+' '+guideLink(es?'Biblioteca de quejas':'Complaint Library',es?'/es/library/':'/library/')};
  }
  if(rate&&!yr.test(q)&&!yr.test(recent)&&!latest.test(q)&&!/\b(?:19|20)\d\d\b/.test(q+' '+recent)&&packetFilter(recent)&&!packetFilter(q)&&recent.split(' ').every(w=>packetRateWords.has(w))&&/\b(?:complaints|quejas)\b/.test(recent)){
-  const note=es?'No puedo calcular una tasa de todo el archivo. Estas cifras son solo de octubre de 2026.':'I can’t calculate an archive-wide rate. These figures cover only October 2026.';
+  const note=es?'No puedo calcular una tasa de todo el archivo.':'I can’t calculate an archive-wide rate.';
   return {text:note+'\n\n'+packetFraction(q,recent,priorFilter,es)};
  }
  if(rate&&!(yr.test(q)||follow&&yr.test(recent))&&!latest.test(q)){

@@ -6,7 +6,7 @@ export function historyFor(rows) {
  for(let i=rows.length-1;i>=1 && pairs.length<9;i-=2){
   const assistant=rows[i],user=rows[i-1];
   if(assistant.role!=='assistant'||user.role!=='user'||assistant.boundary)break;
-  if(assistant.incomplete||!assistant.content)continue;
+  if(assistant.incomplete||assistant.failed||!assistant.content)continue;
   const pair=[{role:'user',content:user.content},{role:'assistant',content:assistant.content.slice(0,900)}];
   used+=new TextEncoder().encode(JSON.stringify(pair)).length;
   if(used>80000)break;

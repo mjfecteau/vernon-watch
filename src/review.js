@@ -48,7 +48,13 @@ function packetFraction(q,context,filter,es,topic){
   const labels={S:a('At least one substantiated assessment or recommendation','Al menos una alegación considerada fundada en una evaluación o recomendación'),O:a('Other findings only','Solo otros resultados'),U:a('No verified outcome','Sin resultado verificado')};
   const count=pool.filter(r=>r.group===key).length;
   const other=pool.filter(r=>r.group===key&&inReadingRoom(r));
-  return calc(count)+' · '+guideLink(labels[key],packetLink(es)+'&group='+key)+(other.length?a(' · includes ',' · incluye ')+other.map(r=>guideLink(r.ref,packetLink(es,r.ref))).join(' · '):'');
+  // Keep the percentage visible when the client collapses the References section.
+  const findings={
+   S:a('include at least one substantiated assessment or recommendation.', 'incluyen una evaluación o recomendación que considera fundada alguna alegación.'),
+   O:a('show only other findings.', 'solo muestran otros resultados.'),
+   U:a('have no verified outcome.', 'no tienen un resultado verificado.')
+  };
+  return calc(count)+' '+findings[key]+'\n\n'+guideLink(labels[key],packetLink(es)+'&group='+key)+(other.length?a(' · includes ',' · incluye ')+other.map(r=>guideLink(r.ref,packetLink(es,r.ref))).join(' · '):'');
  };
  const parts=[];
  if(filter?.label){

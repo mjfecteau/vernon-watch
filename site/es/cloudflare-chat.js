@@ -1,4 +1,4 @@
-import {mountArchie} from '/archie-ui.js?v=stream1';
+import {mountArchie} from '/archie-ui.js?v=reply2';
 // Cloudflare's chat-page-snippet owns the composer and the current exchange.
 import '../cloudflare/search-snippet.chat.es.js?v=fresh1';
 
@@ -200,7 +200,7 @@ function approveLink(anchor){
  try{u=new URL(anchor.getAttribute('href'),location.href)}catch{return false}
  if(u.username||u.password)return false;
  if(u.origin===location.origin&&['/database/','/es/database/'].includes(u.pathname)){
-  return u.search==='?view=people'&&!u.hash&&!!anchor.closest('.chat-message-assistant .chat-message-text');
+  return u.search==='?view=people'&&!u.hash&&!!anchor.closest('.chat-message-assistant .chat-message-text, .chat-message-assistant .answer-sources .source-list');
  }
  if(['https://nyopengov.org/foil-toolkit/','https://troopers.ny.gov/investigative-and-other-records-requests'].includes(u.href))return true;
  if(u.origin===location.origin && !u.search && ['/about/','/es/about/','/resources/','/es/resources/','/resources/mount-vernon-article-78.pdf'].includes(u.pathname))return true;

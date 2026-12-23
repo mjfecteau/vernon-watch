@@ -135,10 +135,25 @@ const peopleForms=(()=>{
  }
  return m;
 })();
+// Resolve the full question against the same directory as the name index.
+// Only disregard the question's framing. An unrecognized given name, date
+// or other qualifier must never turn into a surname-only disciplinary claim.
+const penaltyFraming=/\b(?:fired|terminated|lose|lost|job|suspend\w*|suspension|convicted|conviction|found guilty in court|disciplin\w*|punish\w*|reprimanded|penalized|penalt\w*|consequences?|action|given|receive|imposed|taken|anyone|anybody|someone|somebody|else|then|but|misconduct|despedid\w*|despidieron|cesad\w*|condenad\w*|condena|sancion\w*|castig\w*|consecuencias?|alguien|alguno|ella|lo|le|hubo|recibio|impusieron|sido|vez|pero|entonces)\b/g;
 function personIn(question){
- const q=' '+roomClean(question)+' ',full=[...peopleForms].filter(([k])=>q.includes(' '+k+' ')).map(([,n])=>n);
- if(full.length)return full;
- return [...new Set([...peopleForms].filter(([k])=>{const s=k.split(' ').at(-1);return s.length>3&&q.includes(' '+s+' ')}).map(([,n])=>n))];
+ const words=roomClean(question).replace(penaltyFraming,' ').split(' ').filter(Boolean);
+ if(words.every(w=>directoryWords.has(w)))return [];
+ const names=[...new Set(directoryNames(words.join(' ')).flat().map(p=>p.name))];
+ if(names.length&&names.every(n=>peopleForms.has(roomClean(n)))&&!/\b[a-z]\.\s/i.test(question))return names;
+ // null denotes an unresolved name, [] a question with no name.
+ return words.some(w=>!directoryWords.has(w)&&directoryIndex.has(w))?null:[];
+}
+function penaltyFollow(q){
+ // Only cross other short questions about the same person's discipline.
+ // Stop at a new topic, a different name, a case or a request about anyone.
+ if(/\b(?:anyone|anybody|someone|somebody|officers|alguien|algun\w*|agentes)\b/.test(q))return false;
+ if(!/\b(?:he|she|they|him|her|them|his|their|fue|ella|lo|le)\b/.test(q))return false;
+ if(!/\b(?:fired|terminated|job|suspend\w*|suspension|convict\w*|disciplin\w*|punish\w*|reprimanded|penalized|despedid\w*|condenad\w*|sancion\w*|castig\w*)\b/.test(q))return false;
+ return q.replace(penaltyFraming,' ').split(' ').every(w=>!w||/^(?:and|so|was|were|is|are|has|have|had|did|ever|been|get|got|he|she|they|him|her|them|their|his|what|for|that|a|the|any|y|el|fue|ha|alguna|que|se|por|eso)$/.test(w));
 }
 function personDiscipline(name,es){
  const surname=name.split(' ').at(-1),rows=[];
@@ -159,7 +174,7 @@ function personDiscipline(name,es){
 }
 function recordAnswer(questions,es){
  const last=questions.at(-1),q=roomClean(last),say=(en,sp)=>es?sp:en;
- if(caseReferences(last).length||/\b(?:how many|cuant[ao]s|policy|policies|politica|process|proceso|appeal|foil|what (?:is|does)|que (?:es|significa))\b/.test(q)||q.split(' ').length>12)return null;
+ if(followRefs(last).length||/\b(?:how many|cuant[ao]s|policy|policies|politica|process|proceso|appeal|foil|what (?:is|does)|que (?:es|significa))\b/.test(q)||q.split(' ').length>12)return null;
  const fired=/\b(?:fired|terminated|lose (?:his|her|their) job|lost (?:his|her|their) job|despedid[oa]s?|despidieron|cesad[oa]s?)\b/.test(q);
  const suspended=/\b(?:suspended|suspension|suspendid[oa]s?)\b/.test(q);
  const convicted=/\b(?:convicted|conviction|found guilty in court|condenad[oa]s?|condena)\b/.test(q);
@@ -167,8 +182,16 @@ function recordAnswer(questions,es){
  if(!(fired||suspended||convicted||punished))return null;
  const done=(lines,entries)=>answerWithReferences(es,lines.join('\n\n'),entries.map(e=>'- '+(e.b.refs[0]?e.b.refs[0]+' · ':'')+summaryEvidence(e,es)).join('\n'));
  let people=personIn(last);
- const pronoun=/\b(?:he|she|they|him|her|them|fue|el|ella|lo|la)\b/.test(q);
- if(!people.length&&pronoun&&questions.length>1&&!/\b(?:anyone|anybody|any|someone|officers|alguien|algun|agentes)\b/.test(q))people=personIn(questions.at(-2));
+ if(penaltyFollow(q)){
+  for(let i=questions.length-2;i>=0;i--){
+   if(penaltyFollow(roomClean(questions[i])))continue;
+   if(!followRefs(questions[i]).length)people=personIn(questions[i]);
+   break;
+  }
+ }
+ if(!people)return answerWithReferences(es,
+  say('I can’t verify a disciplinary record for that name. Please check the full name or provide a case number.','No puedo verificar un expediente disciplinario con ese nombre. Revise el nombre completo o indique el número de caso.'),
+  '- '+guideLink(say('Name index','Índice por nombre'),(es?'/es':'')+'/database/?view=people'));
  if(people.length>1&&people.length<9)return say('More than one person in the records matches: ','Más de una persona coincide: ')+people.map(n=>'**'+n+'**').join(', ')+say('. Which one do you mean?','. ¿A quién se refiere?');
  if(people.length===1){
   const name=people[0],surname=name.split(' ').at(-1);
@@ -227,8 +250,8 @@ function unlistedPerson(question,es){
 // file: the rank printed beside a name, the summary and the notice date. No model.
 const rankWords={det:['detective','detective'],detsgt:['detective sergeant','sargento detective'],lt:['lieutenant','teniente'],sgt:['sergeant','sargento'],capt:['captain','capitán'],po:['police officer','agente'],deputy:['deputy chief','subjefe']};
 function followRefs(text){
- const lettered=String(text).match(/\bCC-2026-\d{3}[A-D]\b/i);
- return lettered?[{raw:lettered[0].toUpperCase(),key:lettered[0].toUpperCase()}]:caseReferences(text);
+ const lettered=String(text).matchAll(/\bCC[\s‐‑–-]+2026[\s‐‑–-]+(\d{3}[A-D])\b/gi);
+ return [...caseReferences(text),...Array.from(lettered,([raw,id])=>({raw,key:'CC-2026-'+id.toUpperCase()}))];
 }
 function caseQuestion(questions){
  const own=followRefs(questions.at(-1));
@@ -242,7 +265,12 @@ function caseQuestion(questions){
   if(/^(?:who (?:investigated|reviewed|was the investigator|handled)|quien(?:es)? (?:investig|revis|era el investigador))/.test(q))return {type:'investigator'};
   if(/\b(?:at fault|did it|to blame|responsible|guilty|culpa|culpable|responsable|lo hizo)\b/.test(q)&&/^(?:who|which|quien|que|cual)/.test(q))return {type:'fault'};
   if(/^(?:who (?:was|were|is|are|else was) (?:involved|named|the (?:officers?|cops?|people))|which officers?(?: (?:was|were) (?:involved|named|it))?$|(?:what (?:are|were|is|was) )?(?:their|the|his|her) names?|who else$|quien(?:es)? (?:participa\w*|estuvo|estuvieron|intervin\w*|figura\w*|(?:era|eran|fue|fueron|son) (?:los |el |la |las )?(?:agentes?|oficial(?:es)?|policias?|implicad\w*|involucrad\w*))|que agentes)/.test(q))return {type:'people'};
-  if(/\b(?:punish\w*|disciplin\w*|penalt\w*|suspended|fired|consequences?|sancion\w*|castig\w*|despid\w*|consecuencias?)\b/.test(q))return {type:'penalty'};
+  if(/\b(?:punish\w*|disciplin\w*|penalt\w*|suspended|fired|consequences?|sancion\w*|castig\w*|despid\w*|consecuencias?)\b/.test(q)){
+   // A new named question overrides an earlier case, including an unknown name.
+   const named=q.replace(penaltyFraming,' ').split(' ').some(w=>w&&!directoryWords.has(w));
+   if(!own.length&&named)return null;
+   return {type:'penalty',named};
+  }
   if(/^(?:when\b|what (?:date|year|day)\b|cuando\b|que (?:fecha|ano|dia)\b|en que (?:fecha|ano)\b)/.test(q))return {type:'when'};
   if(/^(?:(?:can|could|may) i (?:see|read|get|open) (?:the|it)|show me the (?:file|pdf|record)|where is the (?:file|pdf)|puedo (?:ver|leer)|muestr[ae]me el (?:archivo|expediente|pdf))/.test(q)&&!/\b(?:video|footage|original)\b/.test(q))return {type:'file'};
   if(/^(?:why|why (?:was|did) (?:that|it)(?: happen)?|por que|por que paso)$/.test(q))return {type:'what'};
@@ -254,8 +282,10 @@ function caseQuestion(questions){
  if(own.length){
   // A comparison of what was recommended and what was imposed needs the whole result.
   if(/\b(?:recommend\w*|propos\w*|chief|recomend\w*|propuest\w*|propuso|jefe)\b/.test(roomClean(questions.at(-1))))return null;
-  const bare=type(questions.at(-1).replace(/\s*\b(?:(?:in|for|on|from|over|en|por|de) )?(?:(?:the |el |la )?(?:case|complaint|caso|queja) )?(?:CC|IA|93)-[\w-]+/i,''));
-  return bare?.type==='penalty'?{...bare,ref:own[0]}:null;
+  const prompt=questions.at(-1).replace(own[0].raw,' ').trim();
+  const bare=type(prompt);
+  if(bare?.type!=='penalty')return null;
+  return {...bare,ref:own[0],targets:bare.named?personIn(prompt):undefined};
  }
  const now=type(questions.at(-1));if(!now)return null;
  for(let i=questions.length-2;i>=0;i--){
@@ -293,6 +323,20 @@ function packetFollowAnswer(ask,es){
 function caseFollowAnswer(questions,es){
  const ask=caseQuestion(questions);if(!ask)return '';
  const say=(en,sp)=>es?sp:en,every=summaryFiles.filter(e=>e.b.refs.some(r=>caseReferences(r)[0]?.key===ask.ref.key)),single=every.filter(e=>e.b.refs.length===1),hits=single.length?single:every;
+ // A named penalty question needs a statement about that person in that
+ // case. A general outcome or a different officer’s penalty is insufficient.
+ if(ask.named){
+  const name=ask.targets?.length===1?ask.targets[0]:null;
+  const evidence=name&&personDiscipline(name,es).filter(r=>r.hit&&hits.includes(r.e)&&r.e.b.refs.length===1);
+  if(evidence?.length){
+   const record=evidence[0];
+   return answerWithReferences(es,'**'+record.ref+' · '+name+'** '+record.text,'- '+summaryEvidence(record.e,es));
+  }
+  return answerWithReferences(es,
+   say('I can’t verify a penalty for that person in this case. Please check the name and case number.',
+       'No puedo verificar una sanción para esa persona en este caso. Revise el nombre y el número de caso.'),
+   '- '+guideLink(say('Complaint Library','Biblioteca de quejas'),(es?'/es':'')+'/library/'));
+ }
  if(!hits.length)return packetFollowAnswer(ask,es);
  if(hits.some(e=>e.b.refs.length>1))return '';
  // One number can cover different incidents. Never blend them into one answer.
@@ -319,7 +363,7 @@ function caseFollowAnswer(questions,es){
   const word=rankWords[ask.rank][+es];
   if(fit.length){
    lines.push(list(fit.map(n=>'**'+n+'**'))+(fit.length===1?say(' is listed as a ',' figura como ')+word:say(' are listed as ',' figuran como ')+word+(es&&/[^aeiouáéíóú]$/.test(word)?'es':'s'))+say(' in '+label+'.',' en '+label+'.'));
-   for(const n of fit){const r=rankOf(n);extra.push(ccSource(r.e.doc,r.page,say('Rank · p. ','Rango · pág. ')+r.page))}
+   for(const n of fit){const r=rankOf(n);extra.push(ccSource(r.e.doc,r.page,say('Rank','Rango')))}
   }else lines.push(say('The file for '+label+' does not clearly identify a '+word+' by name.','El expediente de '+label+' no identifica claramente por su nombre a un '+word+'.')+(people.length?say(' It names ',' Nombra a ')+list(people.map(titled))+'.':''));
  }else if(ask.type==='people'){
   lines.push(people.length?say(label+' names ',label+' nombra a ')+list(people.map(titled))+'.':say('The summary of '+label+' names no one.','El resumen de '+label+' no nombra a nadie.'));

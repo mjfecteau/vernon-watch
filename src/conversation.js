@@ -323,11 +323,11 @@ function caseParts(info,es){
   citations.push('- '+guideLink(a('2026 review','Revisión de 2026'),packetLink(es)+'&group=S'));
  }
  if(info.mode==='browse'){
-  // File labels and page references overlap. Keep them out of the model's count.
-  const files=library.filter(d=>d.cases.some(c=>c.startsWith('cc ')));
-  const f={distinctCCFileLabels:new Set(files.flatMap(d=>d.cases.filter(c=>c.startsWith('cc ')))).size,filesWithCCLabels:files.length};
-  // The simplest true answer: the size of the catalog.
-  answer.push(a('The full catalog has **'+(stats.documents+noticeRows.length+packetDB.rows.length)+' entries**.','El catálogo completo tiene **'+(stats.documents+noticeRows.length+packetDB.rows.length)+' entradas**.'));
+  // A file count and a reviewed complaint reference count measure different things.
+  const entries=stats.documents+noticeRows.length+packetDB.rows.length;
+  const reviewed=new Set(comparisonRefs.map(r=>r.ref)).size;
+  answer.push(a('The full catalog has **'+entries+' entries**. The total number of distinct complaints is unknown. A complaint can span several files. The earlier review identified **'+reviewed+' distinct civilian complaint references**.',
+   'El catálogo completo tiene **'+entries+' entradas**. Se desconoce el total de quejas distintas. Una queja puede abarcar varios archivos. La revisión anterior identificó **'+reviewed+' referencias distintas a quejas ciudadanas**.'));
   citations.push('- '+guideLink(a('2026 complaint files','Expedientes de quejas de 2026'),packetLink(es)));
   if(info.years)detail.push(a('By reference year, the references are '+ccYearGroups(comparisonRefs)+'.','Por año de referencia, las referencias son '+ccYearGroups(comparisonRefs)+'.'));
  }

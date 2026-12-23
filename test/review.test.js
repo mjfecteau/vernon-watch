@@ -185,3 +185,50 @@ test('The Spanish summaries and natural follow-ups preserve findings and origina
  assert.doesNotMatch(order,/robo en una vivienda/);
  assert.match(await ask(true,'¿Cuántas quejas se consideraron fundadas en 2026?'),/group=S/);
 });
+
+test('Lettered cases stay with the cited complaint when asking about appeals',async()=>{
+ for(const es of [false,true]){
+  for(const id of ['023A','023B','023C','023D']){
+   const ref='CC-2026-'+id;
+   const q=es?'¿Se apeló la queja '+ref+'?':'Was '+ref+' appealed?';
+   for(const question of [q,[ref,q],q.replaceAll('-',' ')]){
+    const text=await ask(es,question);
+    assert.ok(text.includes('/library/2026/'+id+'.pdf'),text);
+    assert.match(text,es?/no puedo confirmar una apelación/:/can’t confirm an appeal/);
+    assert.doesNotMatch(text,/Article 78|artículo 78/i);
+   }
+  }
+  const both=es?'Compare CC-2026-023A y CC-2026-023B':'Compare CC-2026-023A and CC-2026-023B';
+  assert.doesNotMatch(await ask(es,[both,es?'¿Hubo sanción?':'Was anyone disciplined?']),/023[AB]\.pdf/);
+ }
+});
+test('Archie’s suggested percentage follows the archive question, even after an unrelated case',async()=>{
+ for(const es of [false,true]){
+  const starter=es?'¿Cuántas quejas fueron sustentadas?':'How many complaints were substantiated?';
+  const askRate=es?'¿Qué porcentaje es eso?':'What percentage is that?';
+  const askWhich=es?'¿Cuáles?':'Which ones?';
+  const record=es?'¿Qué pasó en CC-2026-001?':'What happened in CC-2026-001?';
+  const officer=es?'¿Quién es Pedro Abreu?':'Who is Pedro Abreu?';
+  const total=await ask(es,starter);
+  assert.match(total,/group=S/);
+  for(const first of [record,officer])assert.equal(await ask(es,[first,starter]),total);
+  for(const history of [[starter],[record,starter],[officer,starter],[starter,askWhich]]){
+   const answer=await ask(es,[...history,askRate]);
+   assert.match(answer,es?/todo el archivo/:/archive-wide rate/);
+   assert.match(answer.split('\n---\n')[0],es?/12 de 55 \(21,8%\)/:/12 of 55 \(21\.8%\)/);
+   assert.match(answer,/group=S/);
+  }
+  assert.doesNotMatch(await ask(es,[starter,officer,askRate]),/21[.,]8%/);
+ }
+});
+
+test('Catalog entries cannot be mistaken for a total of distinct complaints',async()=>{
+ const english=await ask(false,'How many complaints are there?');
+ assert.match(english,/410 entries/);
+ assert.match(english,/total number of (?:distinct )?complaints is unknown/i);
+ assert.match(english,/28 distinct .*complaint references/);
+ const spanish=await ask(true,'¿Cuántas quejas hay?');
+ assert.match(spanish,/410 entradas/);
+ assert.match(spanish,/se desconoce el total de quejas/i);
+ assert.match(spanish,/28 referencias distintas/);
+});

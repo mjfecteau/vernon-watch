@@ -321,7 +321,7 @@ const idleArt=read('site/archie.svg')
  .replace(/^   <g class="pose (?!idle")[^"]+">[\s\S]*?^   <\/g>$/gm,'');
 assert.equal(idleArt.match(/class="pose [^"]*"/g)?.join(''),'class="pose idle"');
 const idleImage='data:image/svg+xml;base64,'+Buffer.from(idleArt).toString('base64');
-const preload=['/archie-ui.js?v=stream1','/archie-stream.js?v=stream1','/archie-mascot.js?v=faces2','/cloudflare/search-snippet.chat.es.js?v=fresh1']
+const preload=['/archie-ui.js?v=reply2','/archie-stream.js?v=reply2','/archie-mascot.js?v=faces2','/cloudflare/search-snippet.chat.es.js?v=fresh1']
  .map(href=>'<link rel="modulepreload" href="'+href+'">').join('')+
  '<link rel="preload" as="style" href="/archie-chat.css?v=stream1">';
 function archieButton(ask,es,section){

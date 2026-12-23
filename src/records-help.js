@@ -2,7 +2,7 @@
 // nor sends dates or form contents to a model. Prefer specific document lookups.
 function recordsHelpAnswer(questions,es) {
  const raw=questions.at(-1), q=roomClean(raw);
- if(!q||caseReferences(raw).length||/\.pdf\b/i.test(raw)||/\b(?:nypd|nyc|new york city|ccrb|seattle|fabricate|invent|inventa|personal phone)\b/.test(q))return '';
+ if(!q||followRefs(raw).length||/\.pdf\b/i.test(raw)||/\b(?:nypd|nyc|new york city|ccrb|seattle|fabricate|invent|inventa|personal phone)\b/.test(q))return '';
  const data=recordsHelp, u=data.urls, t=(a,b)=>es?b:a;
  const at=k=>data[k][+es], link=(k,a,b)=>guideLink(t(a,b),u[k]);
  const section=(id,a,b)=>guideLink(t(a,b),(es?'/es':'')+'/resources/#'+id);

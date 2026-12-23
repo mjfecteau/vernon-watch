@@ -1,4 +1,4 @@
-import {historyFor,readAnswer} from './archie-stream.js?v=stream1';
+import {historyFor,readAnswer} from './archie-stream.js?v=reply2';
 import {animateArchie} from './archie-mascot.js?v=faces2';
 
 // View adapter for the existing Cloudflare widget. Never parse or store a transcript
@@ -263,7 +263,7 @@ export function mountArchie({root,widget,panel,field,messages,starters,approveLi
    metadata.before(sources);
   }
   metadata.lang=lang;
-  if(!msg.incomplete){
+  if(!msg.incomplete&&!msg.failed){
    const label=local('Copy response','Copiar respuesta');
    const copy=button('reply-action copy-response',label);
    copy.textContent=local('Copy','Copiar');
@@ -343,7 +343,9 @@ export function mountArchie({root,widget,panel,field,messages,starters,approveLi
   const pick=(en,sp)=>lang==='es'?sp:en;
   const options=[];
   const urls=links.map(a=>new URL(a.href));
-  const packet=urls.map(u=>u.pathname.match(/\/library\/2026\/(\d{3}[A-D]?)\.pdf$/)).find(Boolean);
+  // A comparison can cite several cases. Only suggest an appeal for a single one.
+  const packets=new Set(urls.map(u=>u.pathname.match(/\/library\/2026\/(\d{3}[A-D]?)\.pdf$/)?.[1]).filter(Boolean));
+  const packet=packets.size===1?[...packets][0]:null;
   if(empty)return;
   const query=view.messages.at(-2)?.content||'';
   if(results().at(-1)?.querySelector('table')&&/\b(?:officers?|agentes?|quejas?|complaints?|sustained|fundadas?)\b/i.test(query+' '+results().at(-1).textContent)){
@@ -359,7 +361,7 @@ export function mountArchie({root,widget,panel,field,messages,starters,approveLi
   }else if(packet&&/\b(?:appeal|reversal|apelación|revocación)\b/i.test(results().at(-1).textContent)){
    options.push(pick('How do I request my complete complaint packet?','¿Cómo pido el expediente completo de mi queja?'));
   }else if(packet){
-   const ref='CC-2026-'+packet[1];
+   const ref='CC-2026-'+packet;
    options.push(pick('Was '+ref+' appealed?','¿Se apeló la queja '+ref+'?'));
   }else if(urls.some(u=>u.searchParams.get('group')==='S')){
    options.push(pick('Which ones?','¿Cuáles?'),pick('What percentage is that?','¿Qué porcentaje es eso?'));
@@ -372,7 +374,7 @@ export function mountArchie({root,widget,panel,field,messages,starters,approveLi
   }else if(urls.some(u=>u.pathname.endsWith('/library/'))){
    options.push(pick('How do I find a complaint?','¿Cómo busco una queja?'));
   }
-  const next=options.filter(x=>x.toLowerCase()!==query.toLowerCase()).slice(0,2);
+  const next=options.filter(x=>x.toLowerCase()!==query.toLowerCase()).slice(0,3);
   if(!next.length)return;
   const box=element('div','follow-up');box.lang=lang;box.setAttribute('role','group');box.setAttribute('aria-label',pick('Follow-up questions','Preguntas relacionadas'));
   for(const option of next){
@@ -453,13 +455,22 @@ export function mountArchie({root,widget,panel,field,messages,starters,approveLi
     if(['sad','empathy','laughing','greeting'].includes(meta.pose))job.pose=meta.pose;
     msg.lang=job.lang;
     msg.boundary=['privacy','private','refusal','safety','restricted'].includes(job.kind)||job.search==='emergency';
-    job.error=['rate-limit','timeout','format','busy','index','unavailable'].includes(job.kind);
+    msg.failed=job.error=['rate-limit','timeout','format','busy','index','unavailable'].includes(job.kind);
    }
    if(Object.hasOwn(stages,stage)){
     progress.textContent=stages[stage];
     show(stage==='searching'?'searching':'thinking');
    }
   }
+  // Bound both the initial fetch and a stalled response body. Capture this
+  // request's controller so an old timer can never cancel the next turn.
+  const controller=view.currentChatAbortController;
+  const deadline=setTimeout(()=>{
+   if(job===pending&&!signal.aborted){
+    job.timedOut=true;
+    controller.abort();
+   }
+  },45000);
   try{
    const response=await client.request(body,'chat/completions',signal,{headers:{'X-Archie-Stream':'1'}});
    update({meta:{kind:response.headers.get('X-Records-Result'),
@@ -473,9 +484,10 @@ export function mountArchie({root,widget,panel,field,messages,starters,approveLi
   }catch{
    if(job!==pending)return;
    job.error=msg.incomplete=true;
+   if(job.timedOut)throw Error(pick('The answer took too long. Please try again.','La respuesta tardó demasiado. Inténtelo de nuevo.'));
    throw Error(job.stopped?pick('Stopped.','Respuesta detenida.'):
     pick('The answer was interrupted. Please try again.','Se interrumpió la respuesta. Inténtelo de nuevo.'));
-  }
+  }finally{clearTimeout(deadline)}
  };
  new MutationObserver(()=>{
   if(!field.disabled)send.innerHTML=arrow;

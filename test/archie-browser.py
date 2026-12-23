@@ -47,15 +47,20 @@ class Chat(SimpleHTTPRequestHandler):
 
         try:
             event({'progress': 'searching'})
-            if prompt == 'hold':
+            if prompt in ['hold', 'stall']:
                 release.wait(10)
             event({'progress': 'reviewing'})
-            event({'meta': {'kind': 'privacy' if prompt == 'private' else 'catalog',
+            event({'meta': {'kind': 'privacy' if prompt == 'private' else 'busy' if prompt == 'busy' else 'catalog',
                              'lang': 'es' if es else 'en', 'search': 'catalog'}})
             event({'progress': 'preparing'})
             event({'choices': [{'delta': {'reasoning': 'NOT FOR DISPLAY'}}]})
             if prompt == 'private':
                 text('Private request declined.')
+            elif prompt == 'index':
+                prefix = '/es' if es else ''
+                text(f'[Name index]({prefix}/database/?view=people) [Other]({prefix}/database/?view=bad)')
+            elif prompt == 'busy':
+                text('Please try again.')
             elif prompt in ['interrupt', 'stop']:
                 text('Partial data')
                 if prompt == 'interrupt':
@@ -80,6 +85,9 @@ def check(page, origin, lang, width):
     page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {value: {
         writeText: async text => {window.testClipboard = text}
     }});window.print = () => window.testPrint=document.getElementById('archie-print')?.innerText;""")
+    # Exercise the actual timeout callback without waiting 45 seconds per device.
+    page.add_init_script('''const scheduleTimeout=window.setTimeout.bind(window);
+        window.setTimeout=(fn,ms,...args)=>scheduleTimeout(fn,window.fastTimeout && ms===45000?250:ms,...args)''')
     page.goto(origin+prefix+('/library/' if width < 768 else '/'))
     field = page.locator('.chat-input')
     page.locator('#archie-launcher').click()
@@ -168,6 +176,33 @@ def check(page, origin, lang, width):
     confirm(1)
     release.set()
     assert requests[-1][2]['messages'] == [{'role':'user','content':'new'}]
+    # Multiple PDF citations must not pick just the first one for an appeal.
+    assert not any('CC-2026-020' in q for q in page.locator('.next-question').all_text_contents())
+    send('index')
+    confirm(2)
+    answers.last.locator('.answer-sources summary').click()
+    for block in ['.chat-message-text', '.source-list']:
+        link = answers.last.locator(block+' a[href]')
+        expect(link).to_have_count(1)
+        expect(link).to_have_attribute('href', prefix+'/database/?view=people')
+    clear.click()
+    send('busy')
+    confirm(1)
+    expect(answers.last.locator('.copy-response')).to_have_count(0)
+    expect(retry).to_be_visible()
+    send('fresh')
+    confirm(2)
+    assert requests[-1][2]['messages'] == [{'role':'user','content':'fresh'}]
+    release.clear()
+    page.evaluate('window.fastTimeout=true')
+    send('stall')
+    confirm(3)
+    expect(answers.last).to_contain_text('demasiado' if es else 'too long')
+    release.set()
+    page.evaluate('window.fastTimeout=false')
+    send('again')
+    confirm(4)
+    assert [row['content'] for row in requests[-1][2]['messages'] if row['role']=='user'] == ['fresh','again']
     page.locator('.close-archie').click()
     expect(field).to_be_hidden()
     expect(answers).to_have_count(0)

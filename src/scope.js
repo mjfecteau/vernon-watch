@@ -315,7 +315,7 @@ const caseFollowWords=/\b(?:fault|blame\w*|found|findings?|outcome|results?|happ
 function overallCountQuestion(question){
  const q=roomClean(question);
  if(!/\b(?:how many|cuantas|cuantos)\b/.test(q)||!/\b(?:complaints?|quejas?|denuncias?)\b/.test(q))return false;
- if(!/\b(?:substantiated|sustained|upheld|comprobad\w*|fundad\w*|sustanciad\w*|sostenid\w*)\b/.test(q))return false;
+ if(!/\b(?:substantiated|sustained|upheld|comprobad\w*|comprobaron|fundad\w*|sustentad\w*|sustanciad\w*|sostenid\w*)\b/.test(q))return false;
  if(/\b(?:against|him|her|his|hers|he|she|they|them|their|this|that|these|those|officer|officers|contra|ella|ellos|su|sus|este|esta|estos|estas|ese|esa|esos|esas|aquell\w*|agente|agentes)\b/.test(q))return false;
  if(caseReferences(question).length||tokens(q).some(w=>w.length>3&&surnameSet.has(w)))return false;
  return true;

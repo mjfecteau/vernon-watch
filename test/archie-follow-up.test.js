@@ -180,3 +180,59 @@ test('Discipline, firing and other common questions are answered from the record
  assert.match(await go(false,'How many complaints were filed in 2023?'),/7 /);
  for(const q of ['Who is Shawyn Patterson-Howard?','Who is Marcel Olifiers?','Who is Pedro Abreu?'])assert.doesNotMatch(await ask(false,q),/don’t see/,q);
 });
+
+test('A mismatching first name never inherits someone else’s discipline record',async()=>{
+ for(const [es,question,initial,follow] of [
+  [false,'Was John Wuttke disciplined?','Who is John Wuttke?','Was he disciplined?'],
+  [true,'¿John Wuttke fue sancionado?','¿Quién es John Wuttke?','¿Fue sancionado?']
+ ]){
+  for(const answer of [await ask(es,question),await ask(es,initial,follow)]){
+   assert.doesNotMatch(answer,/Robert Wuttke|16 (hours|horas)|6c337a24b4e2d56ef31c/);
+   assert.match(answer,es?/nombre completo/:/full name/);
+  }
+  assert.doesNotMatch(await ask(es,es?'¿Despidieron a A. García?':'Was S. Garcia fired?'),/Jonathan Garcia|93-2021-66/);
+  assert.doesNotMatch(await ask(es,es?'¿Despidieron a David García?':'Was David Garcia fired?'),/Jonathan Garcia|93-2021-66/);
+  assert.match(await ask(es,es?'¿El agente Wuttke fue sancionado?':'Was Officer Wuttke disciplined?'),/Robert Wuttke/);
+ }
+});
+
+test('A newly named person takes precedence over a previous case, even after a follow-up',async()=>{
+ for(const es of [false,true]){
+  const initial=es?'¿Qué pasó en CC-2023-06?':'What happened in CC-2023-06?';
+  const next=es?'¿Hubo sanción?':'Was anyone disciplined?';
+  const named=es?'¿Robert Wuttke fue sancionado?':'Was Ryan Hughes fired?';
+  assert.equal(await ask(es,initial,next,named),await ask(es,named));
+  assert.doesNotMatch(await ask(es,initial,es?'¿John Wuttke fue sancionado?':'Was John Wuttke disciplined?'),/CC-2023-06|Robert Wuttke/);
+ }
+});
+
+test('Discipline follow-ups keep the person only through consecutive pronoun questions',async()=>{
+ for(const es of [false,true]){
+  const first=es?'¿Quién es Andrew Felix?':'Who is Andrew Felix?';
+  const next=es?'¿Fue despedido?':'Was he fired?';
+  const last=es?'¿Fue sancionado?':'Was he disciplined?';
+  const answer=await ask(es,first,next,last);
+  assert.match(answer,/Andrew Felix/);
+  assert.equal(answer,await ask(es,first,last));
+  const general=es?'¿Alguien fue despedido?':'Was anyone fired?';
+  assert.equal(await ask(es,first,general),await ask(es,general));
+  assert.doesNotMatch(await ask(es,first,es?'¿Cómo presento una queja?':'How do I file a complaint?',last),/Andrew Felix/);
+ }
+});
+
+test('A name and a case number require evidence for that person in that case',async()=>{
+ for(const es of [false,true]){
+  for(const [name,ref] of [['Andrew Felix','CC-2023-06'],['John Wuttke','CC-2023-06'],['Andrew Felix','CC-2026-023A']]){
+   const q=es?'¿Fue sancionado '+name+' en '+ref+'?':'Was '+name+' disciplined in '+ref+'?';
+   const answer=await ask(es,q);
+   assert.match(answer,es?/no puedo verificar una sanción/i:/can’t verify a penalty/);
+   assert.doesNotMatch(answer,/counseled|corregir su conducta|Robert Wuttke|\.pdf/);
+  }
+  const known=await ask(es,es?'¿Fue sancionado Pedro Abreu en IA-2020-6?':'Was Pedro Abreu disciplined in IA-2020-6?');
+  assert.match(known,/Pedro Abreu.*40 (hours|horas)/);
+  assert.match(known,/\.pdf#page=/);
+  const rank=await ask(es,'CC-2023-06',es?'¿Quién era el detective?':'Who was the detective?');
+  assert.match(rank,es?/Rango · p\. 2/:/Rank · p\. 2/);
+  assert.doesNotMatch(rank,/· p(?:ág)?\. 2 · p(?:ág)?\. 2/);
+ }
+});
