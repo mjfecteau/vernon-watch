@@ -757,6 +757,13 @@ function directoryAnswer(history,es){
    const part=siblings.length>1?' '+(siblings.indexOf(f)+1)+say(' of ',' de ')+siblings.length:'';
    const label=(f.ref?f.ref+' · ':'')+say('Original PDF','PDF original')+part+(f.page?' · p. '+f.page:'');
    citations.push('- '+name+' · '+directoryRoles[f.role][+es]+' · '+guideLink(label,f.url+(f.page?'#page='+f.page:'')));
+   // The page naming a person may not contain the case summary.
+   if(people.length===1&&(rows.length===1||/\b(?:civilian complaint|quejas civiles|denuncias civiles)\b/.test(q))){
+    const row=researchCore.find(r=>r.ref===f.ref);
+    const evidence=row&&(row.outcome||row.pages[0]);
+    if(evidence&&evidence!==f.url+'#page='+f.page&&!citations.some(c=>c.includes('('+evidence+')')))
+     citations.push('- '+guideLink(f.ref+say(' · Case record · p. ',' · Expediente · pág. ')+evidence.split('#page=')[1],evidence));
+   }
    if(f.page>1)citedPage=true;
   }
   if(n>limit)referenceNotes.push(say('I am showing the first '+limit+' records underneath.','Muestro los primeros '+limit+' registros a continuación.'));

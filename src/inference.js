@@ -151,6 +151,9 @@ function archieRuntime(env,request,context){
 async function archieMeasure(rt){
  const elapsed=Date.now()-rt.started;
  await updateLedger(rt.db,s=>{
+  const bucket=rt.signal.aborted?'interrupted':outcomeKeys.includes(rt.outcome)?rt.outcome:'errors';
+  s.results=outcomeTotals(s.results);
+  s.results[bucket]++;
   s.requests++;s.latency+=elapsed;s.rejected+=rt.rejected;
   if(rt.first!=null){s.first+=rt.first;s.firstCount++}
   if(rt.hit)s.hits++;

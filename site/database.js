@@ -180,8 +180,8 @@ function init(mode,keep=false){
   box.onchange=()=>{if(box.checked)state.hidden.delete(k);else state.hidden.add(k);paint()};
  });
  const url=new URL(location.href);url.searchParams.set('view',view);url.searchParams.delete('record');
- history.replaceState(null,'',url.pathname+url.search);
- $('.locale').href=(es?'/':'/es/')+'database/?view='+mode;
+ history.replaceState(null,'',url.pathname+url.search+(url.hash==='#research'?url.hash:''));
+ $('.locale').href=(es?'/':'/es/')+'database/?view='+mode+(url.hash==='#research'?url.hash:'');
  $('#db-caption').textContent=mode==='people'?t('Numbers count records by role. Select a name for sources and results.','Las cifras cuentan documentos por función. Elija un nombre para ver fuentes y resultados.'):t('Select a reference for details. Coverage of 2025 is incomplete.','Seleccione una referencia para ver detalles. Faltan registros de 2025.');
  apply();
 }
@@ -361,4 +361,117 @@ $('#csv').onclick=()=>{
  const a=document.createElement('a');a.href=url;a.download='Vernon-Watch-'+view+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
 init(views.some(b=>b.dataset.view===params.get('view'))?params.get('view'):'people');
+})();
+
+// Work from the same reviewed rows as Archie. No query or report goes to a server.
+(()=>{
+ const el=id=>document.getElementById(id);
+ const root=el('research'),area=el('research-tools');
+ if(!root||!area)return;
+ const data=JSON.parse(el('reviewed-data').content.textContent);
+ const es=document.documentElement.lang==='es',i=+es,t=(en,sp)=>es?sp:en;
+ const html=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const earlier=data.rows.filter(r=>!r.provisional),release=data.rows.filter(r=>r.provisional&&r.stage!=='referral');
+ const names=[...new Set(earlier.flatMap(r=>Object.keys(r.subjects)))].sort((a,b)=>a.localeCompare(b));
+ const years=[...new Set(earlier.map(r=>r.year))].sort();
+ const list=(id,title,entries)=>'<label>'+title+'<select id="research-'+id+'">'+entries.map(([key,label])=>'<option value="'+html(key)+'">'+html(label)+'</option>').join('')+'</select></label>';
+ const all=t('All','Todos');
+ const actions={all:t('All stages','Todas las etapas'),final:t('Final notice','Aviso final'),order:t('Personnel order','Orden de personal'),other:t('Other action documented','Otra medida documentada'),issue:t('Discrepancy to review','Discrepancia por revisar')};
+ const chooseYear=t('All reference years','Todos los años');
+ const summary=t('Case history','Historial de expedientes');
+ const disclaimer=t('One entry per complaint number. A case year can differ from the incident and decision dates. These are selected public records. Missing records do not mean zero complaints. The counts cannot establish a citywide trend.',
+  'Una entrada por número de queja. El año del expediente puede diferir del año del incidente o de la decisión. Son documentos seleccionados. La falta de datos no significa que no haya quejas. No se puede deducir una tendencia municipal.');
+ const limits=t('An allegation does not establish misconduct. A signed form, a recommendation or a finding alone cannot confirm an imposed penalty. Actions can concern a different person in the same file.',
+  'Una alegación no demuestra una infracción. Un formulario firmado, una recomendación o una conclusión por sí solos no confirman una sanción impuesta. Una medida puede corresponder a otra persona del expediente.');
+ area.innerHTML='<div class="vw-toolbar"><div role="group" aria-label="'+t('Collection','Colección')+'"><button type="button" id="research-earlier" aria-pressed="true">'+t('Reviewed cases','Casos revisados')+'</button><button type="button" aria-pressed="false" id="research-release">'+t('2026 provisional','2026 provisional')+'</button></div><button type="button" id="research-download">'+t('Download report','Descargar informe')+' ↓</button></div>'+
+  '<div class="vw-controls">'+list('person',t('Documented subject','Agente señalado'),[['',t('All cases','Todos los casos')],...names.map(n=>[n,n])])+
+  list('theme',t('Allegation theme','Tema de la alegación'),[['',all],...Object.entries(data.themes).map(([k,l])=>[k,l[i]])])+
+  list('action',t('Evidence','Evidencia'),Object.entries(actions))+
+  list('year',t('Reference year','Año de expediente'),[['',chooseYear],...years.map(y=>[y,y])])+
+  '<button type="button" id="research-reset">'+t('Reset','Restablecer')+'</button></div>'+
+  '<p id="research-scope"></p><div id="research-plot"></div><p class="vw-notes">'+disclaimer+' '+limits+'</p>'+
+  '<div class="vw-list-head"><h2>'+summary+'</h2><strong id="research-count" aria-live="polite"></strong></div><div id="research-cases"></div>';
+ const control=key=>el('research-'+key);
+ const filters=['person','theme','action','year'];
+ let provisional=false,visible=[];
+ function citation(url,full=false){
+  const u=new URL(url,location.origin);
+  const label=t('Page ','Pág. ')+u.hash.slice(6);
+  return '<a href="'+html(u.href)+'" rel="noopener noreferrer" target="_blank">'+html(full?label+' · '+u.pathname.split('/').pop():label)+'</a>';
+ }
+ function card(r,full=false){
+  const person=control('person').value,subject=person&&r.subjects[person];
+  const heading='<b>'+html(r.ref)+'</b> <span>'+html(data.stage[r.stage][i])+'</span>';
+  const clause=(label,v)=>'<p><strong>'+html(label)+'</strong> · '+html(v)+'</p>';
+  const context=r.date?clause(t('Notice date','Fecha del aviso'),r.date):'';
+  const who=subject?'<p>'+html(person)+' · '+t('Subject listed on ','Agente señalado en ')+citation(subject,full)+'</p>':'';
+  const pages=r.pages.map((u,j)=>'<li>'+citation(u,full)+(r.outcome===u?' · '+t('Disposition','Resultado'):'')+(r.order===u?' · '+t('Order','Orden'):'')+(!full&&new Set(r.pages.map(x=>x.split('#')[0])).size>1?' · PDF '+(1+[...new Set(r.pages.map(x=>x.split('#')[0]))].indexOf(u.split('#')[0])):'')+'</li>').join('');
+  const body=who+context+clause(t('Allegation','Alegación'),r.what[i])+clause(t('Record','Expediente'),r.result[i])+
+   (r.action?clause(t('Action in this file','Medida en este expediente'),r.action[i+1]):'')+
+   (r.issue?clause(t('Check the originals','Consulte los originales'),r.issue[i]):'')+
+   '<h4>'+t('Source pages','Páginas de origen')+'</h4><ul>'+pages+'</ul>';
+  return full?'<article><h2>'+heading+'</h2>'+body+'</article>':'<details class="vw-case"><summary>'+heading+'<small>'+html(r.what[i])+'</small></summary>'+body+'</details>';
+ }
+ function paint(){
+  const key=k=>control(k).value;
+  const pool=provisional?release:earlier;
+  const facets=pool.filter(r=>(!key('person')||r.subjects[key('person')])&&(!key('theme')||r.themes.includes(key('theme')))&&
+    (key('action')==='all'||({order:!!r.order,other:r.action&&!r.order,final:r.stage==='adjudication',issue:!!r.issue})[key('action')]));
+  visible=facets.filter(r=>!key('year')||r.year===+key('year'));
+  control('scope').textContent=provisional?
+   t('October release. One referral is excluded. The last column counts provisional assessments or recommendations with a substantiated allegation. These are not final decisions.',
+    'Publicación de octubre. Se excluye una remisión. La última columna cuenta valoraciones o recomendaciones provisionales con una alegación fundada. No son decisiones finales.'):
+   t('Only reviewed complaint subjects appear in the name filter. Each bar shows the records available for one reference year. Select a year to inspect the cases.',
+    'El filtro incluye solo personas señaladas en quejas revisadas. Cada barra muestra los registros disponibles por año de expediente. Seleccione un año para ver los casos.');
+  const series=(provisional?[2026]:years).map(year=>{
+   const rows=facets.filter(r=>r.year===year);
+   return {year,n:rows.length,final:rows.filter(r=>provisional?r.group==='S':r.stage==='adjudication').length,order:rows.filter(r=>r.order).length};
+  }).filter(r=>r.n);
+  const max=Math.max(1,...series.map(r=>r.n));
+  const headings=[t('Year','Año'),t('References','Referencias'),provisional?t('Substantiated (provisional)','Fundadas (provisional)'):t('Final notices','Avisos finales')];
+  if(!provisional)headings.push(t('Orders','Órdenes'));
+  control('plot').innerHTML=series.length?'<div class="vw-chart'+(provisional?' provisional':'')+'"><div class="vw-axis">'+headings.map(h=>'<span>'+h+'</span>').join('')+'</div>'+
+    series.map(r=>'<button type="button" data-year="'+r.year+'" aria-pressed="'+(key('year')===String(r.year))+'" '+(provisional?'disabled':'')+'><span>'+r.year+'</span><span><meter min="0" max="'+max+'" value="'+r.n+'"></meter>'+r.n+'</span><span>'+r.final+'</span>'+(provisional?'':'<span>'+r.order+'</span>')+'</button>').join('')+'</div>':'';
+  control('count').textContent=visible.length+' '+t(visible.length===1?'case':'cases',visible.length===1?'caso':'casos');
+  control('cases').innerHTML=visible.map(r=>card(r)).join('')||'<p>'+t('No matching reviewed record. Try clearing a filter.','No hay coincidencias verificadas. Pruebe a quitar un filtro.')+'</p>';
+  control('download').disabled=!visible.length;
+ }
+ function selectCollection(on){
+  provisional=on;
+  filters.forEach(k=>{control(k).selectedIndex=0;control(k).parentElement.hidden=on&&k!=='action';});
+  control('action').querySelectorAll('option').forEach(o=>o.disabled=on&&!['all','issue'].includes(o.value));
+  control('earlier').setAttribute('aria-pressed',String(!on));
+  control('release').setAttribute('aria-pressed',String(on));
+  paint();
+ }
+ control('earlier').onclick=()=>selectCollection(false);
+ control('release').onclick=()=>selectCollection(true);
+ control('reset').onclick=()=>selectCollection(provisional);
+ filters.forEach(k=>control(k).onchange=()=>{if(k!=='year')control('year').value='';paint()});
+ control('plot').onclick=e=>{
+  const y=e.target.closest('button[data-year]')?.dataset.year;
+  if(!y||provisional)return;
+  control('year').value=control('year').value===y?'':y;
+  paint();control('plot').querySelector('[data-year="'+y+'"]')?.focus({preventScroll:true});
+ };
+ control('download').onclick=()=>{
+  if(!visible.length)return;
+  const scope=filters.filter(k=>!control(k).parentElement.hidden).map(k=>control(k).selectedOptions[0].textContent).join(' · ');
+  const title=t('Vernon Watch · Research report','Vernon Watch · Informe de investigación');
+  const doc='<!doctype html><html lang="'+(es?'es':'en')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>'+title+'</title><style>body{max-width:48rem;margin:auto;padding:5%;font:16px/1.6 system-ui;color:#162f50}article{border-top:1px solid #ccc;break-inside:avoid}h1,h2{line-height:1.2}h2 span{font-size:.85em;font-weight:400}a{overflow-wrap:anywhere;color:#004dcc}li{margin-bottom:4px}</style><main><h1>'+title+'</h1><p>'+html(data.asOf)+' · '+html(control(provisional?'release':'earlier').textContent)+' · '+visible.length+' '+t('references','referencias')+'</p><p>'+html(scope)+'</p><p>'+html(provisional?visible.filter(r=>r.group==='S').length+t(' cases with a provisional substantiated assessment or recommendation. One referral excluded. No final decisions are implied.',' casos con una valoración o recomendación provisional fundada. Se excluye una remisión. No se indican decisiones finales.'):control('scope').textContent.split('. ')[0]+'.')+'</p><p>'+disclaimer+' '+limits+'</p>'+visible.map(r=>card(r,true)).join('')+'<p><a href="'+html(location.origin+location.pathname)+'">Vernon Watch</a></p></main></html>';
+  const url=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='Vernon-Watch-'+data.asOf+(es?'-es':'-en')+'.html';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ };
+ // WebKit can restore an old fragment position after the database finishes layout.
+ const open=()=>{if(location.hash==='#research'){root.open=true;root.scrollIntoView({block:'start'});}};
+ root.addEventListener('toggle',()=>{if(root.open&&!control('cases').children.length)paint()});
+ window.addEventListener('hashchange',open);
+ open();
+ if(root.open){
+  paint();
+  window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(root.open&&location.hash==='#research'&&document.activeElement===document.body)open();
+  })),{once:true});
+ }
 })();

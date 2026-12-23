@@ -25,3 +25,6 @@ jobs:
       - name: Verify the four official City documents
         if: always()
         run: python3 -B tools/check-city.py
+      - name: Detect changes to official publication lists
+        if: always()
+        run: python3 -B tools/discovery.py --check

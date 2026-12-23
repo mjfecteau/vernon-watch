@@ -11,4 +11,4 @@ for(const check of checks)console.log(check.status,check.name,check.detail);
 if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,
  '# Vernon Watch live checks\n\n'+checks.map(c=>'- '+c.name+' — '+c.status+' · '+c.detail).join('\n')+'\n');
 for(const c of issues)console.log('::error title='+c.name+'::'+c.detail);
-if(issues.length||checks.length!==23)process.exitCode=1;
+if(issues.length||checks.length!==25)process.exitCode=1;

@@ -22,6 +22,10 @@ jobs:
           package-manager-cache: false
       - name: Test release safeguards, source checks and bilingual replies offline
         run: npm run test:pipeline
+      - name: Test research responses, citations, private staging and duplicate handling
+        run: |
+          node --test test/research*.test.js
+          python3 -B test/discovery_test.py
       - name: Test publisher parsing with simulated requests
         run: node --test test/headlines.test.js
       - name: Check external publishers and public resource pages on manual runs

@@ -264,7 +264,10 @@ for(const row of batchData.rows.concat(batchData.memo)){
  row.url=publicPDF(row.url,scanHashes[row.id]);
 }
 writeFileSync('site/library/packets.js','const packetDB='+JSON.stringify(batchData)+';\n');
-const data=renderCollections(library,complaintIndex,corpus,key,batchData,noticeRows)+read('site/library/packets.js')+read('site/summary-data.js')+'const caseRanks='+JSON.stringify(caseRanks)+';\n'+'const noticeRows='+JSON.stringify(noticeRows)+';\n'+read('site/complaint-index.js')+'const checked='+JSON.stringify(checked)+';\nconst lookupForms='+JSON.stringify(keys)+';\nconst nameMatches='+JSON.stringify(leads)+';\nconst roster='+JSON.stringify(roster)+';\nconst topicPages='+JSON.stringify(topicPages)+';\nconst library='+JSON.stringify(library)+';\nconst stats='+JSON.stringify(metadata)+';\n';
+import {reviewedResearch} from './research-index.js';
+const researchInputs={checked,complaintIndex,basics,noticeRows,packets:batchData.rows,documents,headings:JSON.parse(read('heading-review.json')),metadata};
+const researchData=reviewedResearch(researchInputs);
+const data='const researchData='+JSON.stringify(researchData)+';\n'+renderCollections(library,complaintIndex,corpus,key,batchData,noticeRows)+read('site/library/packets.js')+read('site/summary-data.js')+'const caseRanks='+JSON.stringify(caseRanks)+';\n'+'const noticeRows='+JSON.stringify(noticeRows)+';\n'+read('site/complaint-index.js')+'const checked='+JSON.stringify(checked)+';\nconst lookupForms='+JSON.stringify(keys)+';\nconst nameMatches='+JSON.stringify(leads)+';\nconst roster='+JSON.stringify(roster)+';\nconst topicPages='+JSON.stringify(topicPages)+';\nconst library='+JSON.stringify(library)+';\nconst stats='+JSON.stringify(metadata)+';\n';
 const dictionary=JSON.parse(read('es.json')),esKeys=JSON.parse(read('es-guide-keys.json'));
 const spanishData=Object.fromEntries(Object.entries(esKeys).map(([key,source])=>{assert(dictionary[source],key);return [key,dictionary[source]]}));
 import {recordsHelp} from './records-help.js';
@@ -275,7 +278,7 @@ const publishedLinks=new Set();
  if(e.isDirectory())walk(d+'/'+e.name);
  else if(e.name.endsWith('.html'))for(const m of read(d+'/'+e.name).matchAll(/href="(https?:\/\/[^"]+)"/g))publishedLinks.add(m[1].replace(/&amp;/g,'&').replace(/#.*$/,'').replace(/\/$/,'').toLowerCase());
 }})('site');
-const code='const archiePublished=new Set('+JSON.stringify([...publishedLinks].sort())+');\nconst recordsHelp='+JSON.stringify(recordsHelp)+';\nconst editorial='+read('news.json')+';\nconst esInfo='+JSON.stringify(spanishData)+';\n'+read('site/case-refs.js')+'\n'+['terms','catalog','evidence','form','guide','records-help','spanish','safety','cache','name-matches','archie','statistics','ranking','conversation','briefs','packets','review','scope','comparisons','chat','quota','inference','retrieval','dialogue','news','worker'].map(f=>read('src/'+f+'.js')).join('\n');
+const code='const archiePublished=new Set('+JSON.stringify([...publishedLinks].sort())+');\nconst recordsHelp='+JSON.stringify(recordsHelp)+';\nconst editorial='+read('news.json')+';\nconst esInfo='+JSON.stringify(spanishData)+';\n'+read('site/case-refs.js')+'\n'+['terms','catalog','evidence','form','guide','records-help','spanish','safety','cache','name-matches','archie','statistics','ranking','conversation','briefs','packets','review','scope','comparisons','research','research-pairs','record-replies','chat','quota','inference','retrieval','dialogue','news','worker'].map(f=>read('src/'+f+'.js')).join('\n');
 const version=createHash('sha256').update(data).update(code).update(read('site/corpus.json')).update(read('site/guide/report-pages.json')).digest('hex').slice(0,24);
 const worker=data+'const lookupVersion='+JSON.stringify(version)+';\n'+code;
 assert(!worker.includes('BROKER') && !worker.includes('mvpdwatch.com'));
@@ -286,7 +289,7 @@ console.log(library.length,'public records,',n,'OCR pages,',blocks.size,'page gr
 writeFileSync('site/archie-mascot.js','const art='+JSON.stringify(read('site/archie.svg'))+';\n'+read('mascot.js'));
 
 import {buildDatabase} from './database-layout.js';
-buildDatabase(documents,noticeRows,batchData.rows,JSON.parse(read('heading-review.json')));
+buildDatabase(documents,noticeRows,batchData.rows,JSON.parse(read('heading-review.json')),researchData);
 
 // Invalidate cached scripts that contained links to older PDFs on every page.
 const linkScripts=['collection-scope','summary-data','library/packets','library/decisions'];

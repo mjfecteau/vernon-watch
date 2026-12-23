@@ -29,9 +29,14 @@ function emptyProvider(){
  return {requests:0,faults:0,failures:0,until:0,input:0,output:0,estimated:0,neurons:0,
   embeddings:0,embeddingTokens:0,embeddingNeurons:0,window:[],latency:0,completed:0,last:'idle'};
 }
+// Fixed buckets only. Never persist free text, identities or per-user events.
+const outcomeKeys=['answered','clarify','unverified','privacy','limited','interrupted','errors'];
+function outcomeTotals(saved){
+ return Object.fromEntries(outcomeKeys.map(k=>[k,Number.isSafeInteger(saved?.[k])&&saved[k]>=0?saved[k]:0]));
+}
 function archieFresh(now,old={}){
  const state={day:usageDay(now),groq:emptyProvider(),cloudflare:emptyProvider(),active:'documents',
-  requests:0,hits:0,semantic:0,lookups:0,found:0,rejected:0,failovers:0,latency:0,first:0,firstCount:0,stopped:0};
+  results:outcomeTotals(),requests:0,hits:0,semantic:0,lookups:0,found:0,rejected:0,failovers:0,latency:0,first:0,firstCount:0,stopped:0};
  for(const name of ['groq','cloudflare']){
   const p=old[name];
   if(p)for(const k of ['until','failures','window','requestsLeft','requestsReset','tokensLeft','tokensReset'])

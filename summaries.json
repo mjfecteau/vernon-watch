@@ -515,11 +515,15 @@
         "El denunciante dijo que un agente no realizó ninguna detención ni redactó un informe tras recibir una denuncia de entrada sin permiso y daños a una puerta."
       ],
       "result": [
-        "The investigator supported the missing-report allegation and cleared Monge on the arrest decision. The supervisor recommended that split outcome.",
-        "El investigador respaldó la falta de informe y exoneró a Monge por no detener a la persona. El supervisor recomendó ese resultado mixto."
+        "The investigator supported the missing-report allegation and cleared Monge on the arrest decision. A personnel order marked with this case number records a guilty plea by Jorge Monge to violating the duty to obey, and a loss of 16 hours of accrued time.",
+        "El investigador respaldó la falta de informe y exoneró a Monge por no detener a la persona. Una orden de personal marcada con este número de caso registra que Jorge Monge se declaró culpable de incumplir el deber de obedecer y perdió 16 horas del saldo de tiempo acumulado."
       ],
       "stage": "reviewed",
       "sources": [
+        [
+          "dd37e299d927cb488b80",
+          1
+        ],
         [
           "dd37e299d927cb488b80",
           3
@@ -1977,11 +1981,15 @@
         "La queja alegó que los agentes Kressman y Henriquez no documentaron debidamente un incidente ni realizaron una detención obligatoria."
       ],
       "result": [
-        "The review recommended substantiating both failures against Kressman and Henriquez. A final notice is not verified.",
-        "La revisión recomendó considerar fundadas ambas faltas de Kressman y Henriquez. No se verificó una notificación final."
+        "The review substantiated both failures. A handwritten endorsement dated October 7, 2019 set a written reprimand for Robert Kressman, instead of the 16 hours first recommended. Rodney Henriquez had already left the department.",
+        "La revisión consideró fundadas ambas faltas. Una anotación del 7 de octubre de 2019 fijó una amonestación escrita para Robert Kressman, en lugar de las 16 horas recomendadas al principio. Rodney Henriquez ya había dejado el departamento."
       ],
       "stage": "reviewed",
       "sources": [
+        [
+          "918e247eb05356a9a202",
+          2
+        ],
         [
           "918e247eb05356a9a202",
           1
@@ -3146,8 +3154,8 @@
         "CC-2015-45"
       ],
       "what": [
-        "Loss or inadequate safekeeping of a department identification card.",
-        "Pérdida o falta de resguardo de la identificación policial."
+        "The file is about the loss or inadequate safekeeping of a department identification card.",
+        "El expediente trata sobre la pérdida o falta de resguardo de la identificación policial."
       ],
       "result": [
         "Avion Lee signed a form accepting the loss of 8 hours of accrued time. The final civilian complaint decision is unclear.",
@@ -4097,8 +4105,8 @@
         "CC-2015-32"
       ],
       "what": [
-        "Failure to keep a service weapon secure.",
-        "Falta de resguardo del arma de servicio."
+        "The file is about a failure to keep a service weapon secure.",
+        "El expediente trata sobre la falta de resguardo del arma de servicio."
       ],
       "result": [
         "Christopher Grieco signed a form accepting the loss of 40 hours of accrued time. The final civilian complaint decision is unclear.",
@@ -8198,8 +8206,8 @@
         "La denunciante afirmó que una agente la acosó con mensajes de texto y llamadas durante varios meses y acudió a su casa para enfrentarse con ella."
       ],
       "result": [
-        "The report substantiated the messages and calls. It did not substantiate the alleged visit to confront the complainant.",
-        "El informe consideró fundadas las alegaciones sobre los mensajes y las llamadas. No halló pruebas suficientes de la supuesta visita para confrontar a la denunciante."
+        "The report substantiated the messages and calls, but not the alleged visit to confront the complainant. The commissioner agreed to a loss of 24 hours of accrued time. The final order is not in this file.",
+        "El informe consideró fundados los mensajes y las llamadas, pero no la presunta visita para confrontar a la denunciante. El comisionado aceptó la pérdida de 24 horas del saldo de tiempo acumulado. La orden final no está en este expediente."
       ],
       "stage": "reviewed",
       "sources": [

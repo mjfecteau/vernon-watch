@@ -56,19 +56,35 @@ const yearComparisonWords=new Set(('compare comparing comparison different diffe
 // Use the discovery index's literal matches, never a count of allegations
 // or incidents. Exclude files with mixed or absent reference years.
 function compareTopicYears(q,years,es){
- const match=q.match(/^(?:compare|compara|comparar|how many|cuantas|cuantos) (.+?) (?:in |from |between |en |de |entre )?\d{4} (?:versus|vs|and|y|con|compared (?:to|with)) (?:in |en )?\d{4}$/);
+ // Use the same topic vocabulary for direct searches and comparisons.
+ // Only strip a fully matched pair of years and a recognized request stem.
+ const match=q.match(/^(?:please |por favor )?(compare|compara|comparar|how many|cuantas|cuantos|which|what|que) (.+?) (?:in |from |between |for |during |en |de |del |entre |para |durante )?\d{4} (?:versus|vs|and|y|con|compared (?:to|with)) (?:in |from |en |de |del )?\d{4}$/);
  if(!match)return '';
- const phrase=match[1].replace(/^(?:(?:the|las|los) )?(?:(?:complaints|cases|reports|records|quejas|casos|registros|denuncias) (?:about |mentioning |mention |involving |sobre |de |que mencionan |mencionan )?)?/,'').replace(/ (?:complaints|cases|reports|records)$/,'');
+ const words=match[2];
+ const phrase=archiveTopicPhrase('which '+words)||archiveTopicPhrase('que '+words)||
+  words.replace(/^(?:(?:the|las|los) )?(?:(?:complaints|cases|reports|records|documents|files|pdfs|quejas|casos|registros|denuncias|archivos|expedientes|informes|documentos) (?:about |mentioning |mention |involving |sobre |de |que mencionan |mencionan )?)?/,'').replace(/ (?:complaints|cases|reports|records|files|documents|pdfs)$/,'');
  const index=archiveTopicIndex(phrase);
  if(index<0)return '';
  const refs=[],say=(en,sp)=>es?sp:en;
+ // The generic electrical-weapon index is useful for comparisons, but a
+ // reference to a stun gun cannot establish a Taser brand or count as a hit.
+ const related=index===archiveTopicIndex('taser')&&!/\b(?:mentions?|mentioning|mencion[ae]n?|literal|exact|exacto)\b/.test(words)?archiveTopicIndex('stun gun'):-1;
  const lines=years.map(year=>{
-  const pages=topicPages[index].filter(code=>{
+  const sameYear=code=>{
    const keys=library[code>>8]?.cases;
    return keys?.length&&keys.every(key=>key.split(' ')[1]===year);
-  });
+  };
+  const pages=topicPages[index].filter(sameYear);
   const label='**'+year+'** · ';
-  if(!pages.length)return label+say('No matching pages verified. This does not mean zero incidents.','No pude verificar páginas coincidentes. Esto no significa que no haya incidentes.');
+  if(!pages.length){
+   const code=related<0?undefined:topicPages[related].find(sameYear);
+   if(code!==undefined){
+    const doc=library[code>>8];
+    refs.push('- '+ccSource(doc,code&255,year+say(' · Related term · ',' · Término relacionado · ')+doc.title));
+    return label+say('No matching pages verified for Taser. A related page mentions an electrical weapon without verifying the brand. It is excluded from the count.','No pude verificar páginas con Taser. Una página relacionada menciona un arma eléctrica sin confirmar la marca. Se excluye del recuento.');
+   }
+   return label+say('No matching pages verified. This does not mean zero incidents.','No pude verificar páginas coincidentes. Esto no significa que no haya incidentes.');
+  }
   const docs=new Set(pages.map(c=>c>>8));
   for(const code of pages.slice(0,3)){
    const doc=library[code>>8],page=code&255;

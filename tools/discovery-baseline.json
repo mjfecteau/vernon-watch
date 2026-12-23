@@ -1,0 +1,26 @@
+{
+  "annual": {
+    "count": 10,
+    "fingerprint": "f678289eb91100d4ceded759aa8a8e0d5ee9773a93f00f0deca56c2f115d768e"
+  },
+  "complaints": {
+    "count": 2,
+    "fingerprint": "7001629d6369eb943fe20bf4d4af44b83586e631fcf87b08b74e380ae39ef278"
+  },
+  "force": {
+    "count": 1,
+    "fingerprint": "6620a3f60dd80a4948d74b9f88b7f0d43ad1f8d046332437a5b51d2bd721bcd4"
+  },
+  "internal": {
+    "count": 0,
+    "fingerprint": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "justice": {
+    "count": 1,
+    "fingerprint": "5b8d2344bf0b38f4e57a6d81414465c01541574721ff2d9902ab5887e8dc57cd"
+  },
+  "reform": {
+    "count": 3,
+    "fingerprint": "c29d2cefad9d48ba62a8feaba7d66a1c7896f79dbb74f018d1a1e1cb80f51e17"
+  }
+}

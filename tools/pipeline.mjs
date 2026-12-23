@@ -35,14 +35,14 @@ async function guarded(name,action){
  }
 }
 async function liveAssets(hashes){
- const list=['/index.html','/es/index.html','/archie-panel.css','/archie-chat.css','/archie-ui.js','/archie-stream.js','/cloudflare-chat.js','/es/cloudflare-chat.js','/officers.js','/es/officers.js'];
+ const list=['/index.html','/es/index.html','/archie-panel.css','/archie-chat.css','/archie-ui.js','/archie-stream.js','/cloudflare-chat.js','/es/cloudflare-chat.js','/officers.js','/es/officers.js','/database/index.html','/es/database/index.html','/database.js','/database.css','/admin-dashboard.js'];
  for(let attempt=0;attempt<4;attempt++){
   const results=await Promise.all(list.map(async key=>{
    const url='https://'+domain+key.replace(/index\.html$/,'');
    const r=await fetch(url,{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(12000),redirect:'error'});
    return r.ok&&createHash('sha256').update(new Uint8Array(await r.arrayBuffer())).digest('hex')===hashes[key];
   }));
-  if(results.every(Boolean))return record('Live assets','pass','Both homepages, chat styles and six client scripts match the tested release');
+  if(results.every(Boolean))return record('Live assets','pass','Home, chat, bilingual research pages and client assets match the tested release');
   if(attempt<3)await delay(4000);
  }
  throw Error('A live page or script differs from the built files. Inspect the active deployment and edge caching.');

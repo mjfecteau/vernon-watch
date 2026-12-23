@@ -10,7 +10,7 @@ Use `npm run pipeline -- COMMAND`. To get a machine-readable report, use `node t
 | --- | --- |
 | `sources` | Read the three publisher endpoints, bilingual RSS, live headline status and five official references. |
 | `login` | Start Wrangler device authorization and confirm access to the actual production project. |
-| `doctor` | Check the selected local archive, Cloudflare settings, public sources and twelve live Archie behaviors. |
+| `doctor` | Check the selected local archive, Cloudflare settings, public sources and fourteen live Archie behaviors. |
 | `check` | Copy inputs into a private temporary directory, rebuild the index and Worker, run the full project tests, audit the results and print a build digest. Works offline with dependencies installed. |
 | `plan` | Run the isolated build and source checks, then compare the static manifest with production. Show the base deployment ID, digest and changed paths. |
 | `publish` | Rebuild, verify the approved plan, upload once through Wrangler, verify the deployment and previous version, check the live web assets and test Archie. |
@@ -63,3 +63,15 @@ Use Python 3.12 with PyMuPDF on a private host. Keep the state directory outside
 For a disconnected run, use `--offline` to process the local inbox only. When the City host is unreachable, use `--snapshot` to refresh headlines and read previously verified PDFs in `city-cache/` named after keys in `tools/city-digests.json` with the extension `.pdf`. This mode checks the pinned SHA-256 for each file and cannot refresh a changed City document. The live GitHub check verifies the upstream files independently. Run the intake tests with `python3 -B -m unittest discover -s test -p intake_test.py`.
 
 All intake and OCR output stays private. Compare candidate text against the visible original, check redactions and numbers, and review source scope before updating the approved archive. The code deployment tool rejects archive changes.
+
+## Research and private review
+
+The [research panel](https://vernonwatch.com/database/#research) uses reviewed complaint references, with a separate provisional collection. Its Spanish counterpart is at [Investigación](https://vernonwatch.com/es/database/#research). Subject filters use explicit role evidence. A mention, a recommendation and a personnel order have different meanings. The evidence filter refers to a file, and a recorded action may concern someone else. The 2026 chart excludes the referral while the full release count includes it.
+
+Reports are generated in the browser. Downloading a report saves a self-contained HTML file with links to the original pages. Use the browser print command to save a PDF. Case years can differ from notice dates. Labels summarize selected records. They cannot establish a department-wide rate.
+
+The build checks source identity, case references, dates, roles, page links and reviewed statements against `research-review.json`. Inspect the original record before changing a pin. Never regenerate the pins as a routine build step. An automatic check of a pin cannot establish whether a new statement is true.
+
+The owner dashboard displays daily counts for completed responses, clarification requests, unverified answers, privacy refusals, rate limits, interruptions and errors. The counters use fixed categories, reset at UTC midnight, and contain no questions, answers, IP addresses or person identifiers. A response count measures service behavior only.
+
+See [official publication discovery](discovery.md) for private intake and review. The live workflow checks the publication lists, and the offline workflow tests staging and the research routes.

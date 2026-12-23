@@ -159,8 +159,8 @@ const archiveSpanishTopics=[
 ];
 function archiveTopicPhrase(question){
  const clean=tokens(question).join(' ');
- const en=clean.match(/^(?:please )?(?:can you |could you )?(?:what|which|find|show|list|search for|are there)(?: me| any)? (?:the |any )?(?:records|complaints|reports|documents|files|cases|pdfs) (?:that |which |are )?(?:mention|mentioning|refer to|about|on|with|involving|related to|describe|describing|involve|cover|include|contain|discuss|concerning) (?:a |an |the )?(.+)$/);
- const es=clean.match(/^(?:(?:en )?que |cuales |busca |buscar |muestra |muestrame |dame |hay )?(?:los |las )?(?:documentos|registros|casos|expedientes|quejas|archivos|informes) (?:que )?(?:sobre|mencionan|mencionen|incluyen|describen|hablan de|relacionados con|con|se menciona) (?:el |la |los |las |una |un )?(.+)$/);
+ const en=clean.match(/^(?:please )?(?:(?:can|could|would) you )?(?:what|which|find|show|list|search for|are there|is there|how many|identify|display|locate|(?:may|can|could) i (?:see|read|view|have|get))(?: me)? (?:the |any |a |an )?(?:records?|complaints?|reports?|documents?|files?|cases?|pdfs?) (?:that |which |are |is )?(?:mentions?|mentioning|refers? to|referring to|contains? mentions? of|about|on|with|involving|related to|describes?|describing|involves?|covers?|includes?|contains?|discuss(?:es)?|concerning) (?:the (?:topic|subject) of )?(?:a |an |the )?(.+)$/);
+ const es=clean.match(/^(?:(?:en )?que |cual(?:es)? |cuantos |cuantas |enumera |enumerar |lista |listar |localiza |identifica |busca |buscar |muestra |muestrame |dame |hay |(?:puedo|quisiera|quiero) (?:consultar|ver|leer) )?(?:(?:el|la|los|las|un|una) )?(?:documentos?|registros?|casos?|expedientes?|quejas?|archivos?|informes?|denuncias?|pdfs?) (?:que )?(?:sobre|mencion[ae]n?|incluy[ae]n?|describ[ae]n?|se refieren? al?|hace(?:n)? (?:referencia al?|mencion del?)|contienen?|hablan? de|relacionad[ao]s? con|con|se menciona) (?:el tema de )?(?:el |la |los |las |una |un )?(.+)$/);
  return en?.[1]||es?.[1];
 }
 function archiveTopicIndex(phrase){
@@ -176,7 +176,7 @@ function topicRequest(q){
  const clean=tokens(q).join(' ');
  // Topic counts do not identify a person. Never discard an additional name,
  // case reference or other restriction to produce broad, suggestive links.
- const hasScope=/\b(?:records|documents|reports|files|cases|complaints|pdfs|expedientes|archivos|informes|quejas|documentos|registros|casos)\b/.test(clean);
+ const hasScope=/\b(?:records?|documents?|reports?|files?|cases?|complaints?|pdfs?|expedientes?|archivos?|informes?|quejas?|documentos?|registros?|casos?|denuncias?)\b/.test(clean);
  if(!hasScope)return {index:-1};
  const scoped=clean.match(/ (?:in|for|from|en|del|de) (?:case |complaint |el caso |la queja )?((?:cc|ia|uof|93) \d{4} \d{1,6}[a-z]?)$/);
  if(scoped&&explicitArchiveTopic(clean.slice(0,scoped.index))>=0)
@@ -185,8 +185,8 @@ function topicRequest(q){
  // embedded case IDs, numbers in names, two years, or other qualifiers.
  const y=clean.match(/ (?:in|from|during|for|en|de|del|durante|para) (?:the year |el ano )?(\d{4})$/)||
   clean.match(/^(?:in|from|during|for|en|del|durante|para) (?:the year |el ano )?(\d{4}) /)||
-  clean.match(/ (\d{4})(?= (?:records|documents|reports|files|cases|complaints|pdfs) )/)||
-  clean.match(/ (?:in|from|during|for|en|de|del|durante|para) (?:the year |el ano )?(\d{4})(?= (?:that|which|about|mention|mentioning|include|involving|que|sobre|mencionan|incluyen|describen|con) )/);
+  clean.match(/ (\d{4})(?= (?:records?|documents?|reports?|files?|cases?|complaints?|pdfs?) )/)||
+  clean.match(/ (?:in|from|during|for|en|de|del|durante|para) (?:the year |el ano )?(\d{4})(?= (?:that|which|about|mentions?|mentioning|includes?|involving|refers? to|contains?|describes?|discuss(?:es)?|que|sobre|mencion[ae]n?|incluyen?|describen?|se refieren? al?|hacen? (?:referencia al?|mencion del?)|hablan? de|con) )/);
  const topic=y?clean.replace(y[0],'').trim():clean;
  const phrase=archiveTopicPhrase(topic);
  const index=archiveTopicIndex(phrase);
@@ -199,7 +199,7 @@ function topicRequest(q){
   }
  }
  const person=/\b(?:officer|detective|sergeant|agente|oficial|sargento) (?:named |llamad[oa] )?[a-z]+\b/.test(topic);
- const related=/\b(?:mention|mentioning|include|involving|mencionan|incluyen|describen|involucran|about|sobre)\b/.test(topic);
+ const related=/\b(?:mentions?|mentioning|includes?|involving|mencion[ae]n?|incluyen?|describen?|involucran?|about|sobre|hablan? de|mencion de)\b/.test(topic);
  const restricted=[...topic.matchAll(/ (?:involving|in|by|against|and|with|from|during|for|por|contra|de|en|y|con|del|durante|para) /g)].some(m=>explicitArchiveTopic(topic.slice(0,m.index))>=0);
  const mixed=person&&/\b(?:force|fuerza|searches|registros|traffic stops?|paradas|chases?|cameras?|camaras?|racial|pursuits?|handcuffs?|tasers?|esposas|stun guns?|pepper spray|punched|struck|hitting)\b/.test(topic);
  return {index:-1,ambiguous:related&&(mixed||restricted)&&!caseReferences(q).length};

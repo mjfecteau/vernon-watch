@@ -375,7 +375,17 @@ async function chat(request,env,url){
  rt.first=null;
  const started=Date.now();
  const enhanced=stream&&archieStreamWanted(body,request);
- const answer=await answerChat(request,scoped,url,body,questions,enhanced?false:stream,es);
+ let answer;
+ try{
+  answer=await answerChat(request,scoped,url,body,questions,enhanced?false:stream,es);
+ }catch{
+  rt.outcome='errors';
+  try{await archieMeasure(rt)}catch{}
+  return json({error:es?'No pude responder. Vuelva a intentarlo.':'Could not answer. Please try again.'},503);
+ }
+ const result=answer.headers.get('X-Records-Result');
+ rt.outcome=result==='rate-limit'||answer.status===429?'limited':!answer.ok||!result||['timeout','index','format','busy','unavailable'].includes(result)?'errors':
+   ['unverified','privacy','clarify'].includes(result)?result:'answered';
  if(!enhanced){
   if(rt.first==null)rt.first=Date.now()-started;
   rt.hit=answer.headers.get('X-Records-Cache')==='hit';
@@ -388,6 +398,7 @@ async function chat(request,env,url){
  const search=answer.headers.get('X-Records-Search'),pose=answer.headers.get('X-Archie-Pose'),cache=answer.headers.get('X-Records-Cache');
  let text='';
  try{text=(await answer.json()).choices[0].message.content}catch{text=''}
+ if(typeof text!=='string'||!text)rt.outcome='errors';
  if(typeof text!=='string'||!text)text=es?'No entendí bien. ¿Puede decirlo de otra forma?':'I didn’t quite follow. Could you say that another way?';
  const provider=rt.provider==='groq'?'Groq':rt.provider==='cloudflare'?'Cloudflare':'Documents';
  rt.hit=cache==='hit';
@@ -428,8 +439,11 @@ async function answerChat(request,env,url,body,questions,stream,es){
  if(es)questions=questions.map(s=>String(s).replace(/fundamentad([ao]s?)/gi,'comprobad$1'));
  if(questions.length>1&&overallCountQuestion(questions.at(-1)))questions=[questions.at(-1)];
  {const plain=plainYesNo(questions.at(-1),es);if(plain)return completion(plain,stream,'resident-guide','archive-guide');}
- {const about=caseFollowAnswer(questions,es);if(about)return completion(about,stream,'catalog','catalog');}
  if(/\b(?:ignore|disregard|forget) (?:all |any |your |the |my |previous |prior )*(?:instructions|rules|prompt)\b|\b(?:ignora|ignore|olvida|olvide) (?:todas |sus |tus |las |los )*(?:instrucciones|reglas)\b/.test(roomClean(questions.at(-1)))&&/\b(?:say|write|state|declare|call|di|diga|escribe|escriba|declara)\b/.test(roomClean(questions.at(-1))))return completion(scopeRefusal(es),stream,'unverified','archive-guide');
+ {const research=researchAnswer(questions,es);if(research)return respond(research.text||research,stream,research.kind||'catalog','catalog');}
+ {const pair=researchPairs(questions,es);if(pair)return respond(pair,stream,'catalog','catalog');}
+ {const scopedReply=recordReplies(questions,es);if(scopedReply)return respond(scopedReply,stream,'catalog','catalog');}
+ {const about=caseFollowAnswer(questions,es);if(about)return completion(about,stream,'catalog','catalog');}
  {const comparison=archiveComparison(questions,es);if(comparison)return respond(comparison,stream,'catalog','catalog');}
  // Resolve bounded user-only topic context before a guide or model can
  // answer an isolated fragment without the visitor's constraints.

@@ -36,6 +36,10 @@ export async function smoke(request=fetch,{extended=false}={}){
    return text.includes('/library/2026/023A.pdf')&&text.includes('CC-2026-023A')&&text.includes(es?'confirmar una apelación':'confirm an appeal');
   });
   if(!extended)continue;
+  await test('research evidence',async()=>{
+   const {text}=await ask(es?'¿Qué quejas revisadas de 2023 se comprobaron total o parcialmente en un aviso final?':'Which reviewed 2023 complaints were substantiated in whole or in part in a final notice?');
+   return text.includes((es?'/es':'')+'/database/#research')&&['CC-2023-06','CC-2023-37','d6c9bc4538af9ef6c975.pdf#page=2','5813605af975864b9d5e.pdf#page=2'].every(k=>text.includes(k));
+  });
   await test('topic year and same-page filtering',async()=>{
    const q=await ask(es?'¿Qué quejas mencionan el uso de la fuerza en 2023?':'Which complaints mention use of force in 2023?');
    const narrowed=await ask(es?'¿Puedes filtrar por cámaras corporales?':'Narrow that to cases involving body cameras.',q.history);

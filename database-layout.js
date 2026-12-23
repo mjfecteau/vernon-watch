@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const read=f=>readFileSync('site/'+f,'utf8');
-export function buildDatabase(documents,notices,packets,headings){
+export function buildDatabase(documents,notices,packets,headings,research){
  const previous=Object.keys(headings.files).length,decisions=notices.length,department=documents.length-previous;
  const civilian=packets.filter(r=>!['referral','jurisdiction'].includes(headings.packets[r.id].role)).length;
  const total=previous+decisions+civilian,files=documents.length+decisions+packets.length;
@@ -17,13 +17,15 @@ export function buildDatabase(documents,notices,packets,headings){
   const action=(id,en,sp,svg)=>'<button type="button" id="'+id+'" class="db-tool">'+icon(svg)+'<span>'+t(en,sp)+'</span></button>';
   const label=(en,sp,control)=>'<label>'+t(en,sp)+control+'</label>';
   const pick=(id,en,sp)=>label(en,sp,'<select class="form-select form-select-sm" id="'+id+'"></select>');
+  const researchPanel='<details id="research" class="vw-research"><summary><span class="vw-chart-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>'+t('Research the records','Investigar los expedientes')+'</strong><small>'+t('Compare years, trace a name and download a report with sources','Compare años, consulte un nombre y descargue un informe con fuentes')+'</small></span></summary><div id="research-tools"></div><template id="reviewed-data">'+JSON.stringify(research).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</template></details>';
   const page='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | Vernon Watch</title>'+
    '<meta name="description" content="'+t('Explore Mount Vernon police records by name, complaint number and year. Read the original PDFs.','Consulte expedientes policiales de Mount Vernon por nombre, número de queja y año. Lea los PDF originales.')+'"><link rel="icon" href="/favicon.svg">'+
-   ['bootstrap.min','site','masthead','database'].map(x=>'<link rel="stylesheet" href="/'+x+'.css?v=city3">').join('')+
+   ['bootstrap.min','site','masthead','database'].map(x=>'<link rel="stylesheet" href="/'+x+'.css?v=research1">').join('')+
    scripts.map(s=>'<script defer src="/'+s+'.js?v=cases4"></script>').join('')+'</head>'+top+
    '<main id="main" class="db-main"><header class="db-header"><div><p class="db-overline">'+t('MOUNT VERNON, NY','MOUNT VERNON, NY')+' <span>/</span> '+t('PUBLIC RECORDS','DOCUMENTOS PÚBLICOS')+'</p><h1>'+title+'</h1></div>'+
    '<a class="db-library" href="/'+base+'library/?originals=1">'+t('Original complaint packets','Expedientes originales de quejas')+' '+icon('M4 12h16m-6-6 6 6-6 6')+'</a></header>'+
    '<p class="db-intro"><strong>'+files+t(' original PDFs · ',' PDF originales · ')+pages.toLocaleString(es?'es-US':'en-US')+t(' published pages',' páginas publicadas')+'</strong><br>'+t('A name can belong to a responder, reviewer or employee named in a complaint. A complaint alone does not establish misconduct. Original scans may show personal information.','Un nombre puede corresponder a quien respondió, revisó el caso o figura en una queja. Una queja por sí sola no demuestra una falta. Los escaneos originales pueden mostrar datos personales.')+'</p>'+
+   researchPanel+
    '<section id="database" data-files="'+files+'" aria-label="'+title+'"><div class="db-top"><div class="db-views" role="group" aria-label="'+t('Views','Vistas')+'">'+
    [['people','By name','Por nombre'],['complaints','Complaints','Quejas'],['files','Original files','Originales']].map(([key,en,sp])=>'<button type="button" data-view="'+key+'">'+t(en,sp)+' <span></span></button>').join('')+'</div><div class="db-export">'+
    action('csv','Export CSV','Exportar CSV','M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4')+action('expand','Expand','Ampliar','M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6')+'</div></div>'+

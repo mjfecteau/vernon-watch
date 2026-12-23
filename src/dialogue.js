@@ -396,6 +396,12 @@ function dialogueSpelling(raw,q){
  return {names:[...names],query:(' '+q+' ').replace(' '+fragment+' ',' '+[...names][0]+' ').trim()};
 }
 
+// Keep existing filters for a request to read the sources of that search.
+// Match the entire request, including the optional reference to the results.
+function topicSourceFollow(q){
+ return /^(?:(?:can|could|would) you |(?:can|may|could) i |let me |where can i )?(?:(?:see|read|find|check|show|share|open|view|link|bring up|send|get|give|download)(?: me)? )?(?:(?:the|those|their|a) )?(?:(?:original|source|scanned) )?(?:paperwork|scans?|documents?|files?|pages?|pdfs?(?: links?)?|links? to (?:the )?pdfs?)(?: (?:for|from|of|to) (?:(?:these|the|those|my) (?:matches|results|files)|(?:that|the same) year|(?:my |the )?(?:last|latest|previous) search))?$/.test(q)||
+  /^(?:(?:me )?(?:puedes|podrias) |(?:donde )?puedo |quiero |quisiera |me )?(?:(?:ensena(?:s|r|me)?|muestra(?:s|me)?|mostrar|consultar|leer|ver|revisar|abre|abrir|comparte|compartir|descargar) )?(?:(?:el|la|los|las|un|una) )?(?:pdfs?(?: de origen| original(?:es)?)?|(?:documentos?|archivos?|paginas?) (?:original(?:es)?|fuente|escanead[ao]s?)|enlaces? al pdf|escaneos?)(?: de (?:(?:esas|esos|los|las) (?:resultados|coincidencias)|ese ano|(?:la|mi) (?:ultima|anterior) busqueda))?$/.test(q);
+}
 // Topic filters are reconstructed only from complete, consecutive user
 // requests. Any unrelated request resets the chain. An unknown restriction
 // must never silently become a broad search for the original topic.
@@ -411,9 +417,14 @@ function topicDialogue(questions){
    continue;
   }
   if(!state||state.index<0||current.ref||current.ambiguous){state=current;continue}
-  const year=q.match(/^(?:(?:and|but|now|how about|what about|what if|same(?: search| thing)?|repeat(?: that)?|try|in|from|for|only|just|show me|those|the ones|during|the year|instead|y|pero|ahora|que tal|que hay|en|de|del|para|solo|durante|el ano|lo mismo|mejor|en cambio|las|los|muestrame|igual) )*(\d{4})(?: instead| only| en cambio| mejor| solamente)?$/);
+  // Year-only instructions replace just the file-year filter. Match the
+  // whole utterance so names, additional years and case IDs cannot vanish.
+  const year=q.match(/^(?:(?:and|but|now|how about|what about|what if|same(?: search| thing| query| filter| topic| results)?|repeat(?: that| the search| the query)?|try|in|from|for|only|just|show me|those|the ones|during|the year|instead|y|pero|ahora|que tal|que hay|en|de|del|para|solo|solamente|unicamente|durante|el ano|lo mismo|mejor|en cambio|las|los|muestrame|igual) )*(\d{4})(?: instead| only| en cambio| mejor| solamente)?$/)||
+   q.match(/^(?:(?:and|now) )?(?:(?:could you|can you|would you) )?(?:(?:check|search|look at|try|run|show|filter)(?: the same (?:query|search|filter)| again)?|(?:do you see|are there|did you find|do you have) (?:any|any records|any matches|any files|any results))(?: only| just)?(?: in| from| for| by)? (?:the year )?(\d{4})(?: instead| only| too)?$/)||
+   q.match(/^(?:(?:y|pero|ahora) )?(?:(?:puedes|podrias) )?(?:(?:repite |haz |prueba )?(?:la misma (?:busqueda|consulta)|el mismo (?:tema|filtro))|(?:prueba|intenta|muestra|busca|revisa|consulta|comprueba|probar|intentar|mostrar|buscar|revisar|consultar|comprobar)(?: solo| solamente| unicamente)?|(?:hay|ves|encontraste|tienes) (?:alguno|alguna|algunos|algunas|algun resultado|algun archivo|coincidencias|resultados))(?: en| por| para| de| del)? (?:el ano )?(\d{4})(?: en cambio| mejor| solamente)?$/);
   if(year){state.archiveYear=year[1];continue}
   if(/^(?:all years|any year|remove (?:the )?year filter|todos los anos|sin filtro de ano)$/.test(q)){state.archiveYear=undefined;continue}
+  if(topicSourceFollow(q))continue;
   if(/^(?:(?:show|give|send|open|list|can i get|can you show|please|me|the|their|those|muestra|muestrame|dame|ver|abre|los|las|sus|esos|esas|original) )*(?:pdfs?|sources?|originals?|links?|documents?|fuentes?|originales?|enlaces?|documentos?)(?: originales?)?$/.test(q))continue;
   const filter=q.match(/^(?:(?:and|but|y|pero) )?(?:(?:narrow|limit|restrict|filter)(?: it| that| those| these| the results)? (?:down )?(?:to|by)|just|only|of those|among those|which of (?:those|these)|what about|how about|also|with|and|que tal|y que hay de|filtra(?:r|los|las)?(?: por| a)?|limita(?:r|los|las)? a|solo|solamente|unicamente|de esas|de esos|cuales de (?:estas|esas|esos)|tambien|con|y) (.+)$/);
   if(!filter){state=current;continue}

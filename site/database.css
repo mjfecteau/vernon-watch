@@ -80,3 +80,64 @@ body{background:#f4f7fb;color:#142947}
 #db-table tr>:first-child:not(.db-section){white-space:normal;overflow-wrap:anywhere}
 #db-table table:has(.db-personnel) tr>:first-child:not(.db-section){min-width:min(11rem,38vw)}
 @media(max-width:750px){#db-az{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;padding:.3rem .42rem}#database #db-az button{padding:4px 2px;min-width:0;min-height:31px}#database #db-az button:first-child{font-size:.71rem}#db-table tr>:first-child:not(.db-section){min-width:6.6rem;max-width:32vw}}
+
+/* The research panel lives alongside the full document index. */
+.vw-research{margin:1rem 0 1.4rem;scroll-margin-top:1rem;overflow:hidden;border:1px solid #bacde6;border-radius:16px;background:#fff;color:#10294a}
+.vw-research summary{list-style:none;cursor:pointer}
+.vw-research summary::-webkit-details-marker{display:none}
+.vw-research>summary{background:#edf4ff;padding:1.05rem 1.35rem;display:flex;align-items:center;gap:1rem}
+.vw-research>summary:after,.vw-case summary:after{content:'+';margin-left:auto;font-size:1.45rem;color:#1448ac;font-weight:450}
+.vw-research[open]>summary:after,.vw-case[open] summary:after{content:'−'}
+.vw-research>summary strong{font:700 1.22rem/1.35 var(--editorial)}
+.vw-research small{display:block;color:#385778;line-height:1.5;margin-top:.17rem;font-size:.9rem}
+.vw-chart-icon{display:inline-flex;align-items:end;gap:3px;padding:10px 11px;background:#184491;border-radius:12px}
+.vw-chart-icon i{display:block;width:4px;background:white;height:10px;border-radius:2px}
+.vw-chart-icon i:nth-child(2){height:22px}
+.vw-chart-icon i:nth-child(3){height:16px}
+#research-tools{padding:clamp(.65rem,2vw,1.45rem)}
+.vw-research button,.vw-research select{min-height:44px;background:white;font:600 .88rem/1.3 Inter,system-ui,sans-serif;color:#14448f;border:1px solid #b8cce4;border-radius:9px;padding:.52rem .7rem}
+.vw-research select{width:100%;margin-top:.3rem;font-weight:500;color:#142947}
+.vw-toolbar,.vw-controls,.vw-list-head,.vw-toolbar [role=group]{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.vw-toolbar,.vw-list-head{justify-content:space-between}
+.vw-toolbar button[aria-pressed=true],#research-download{background:#103d86;color:white;border-color:#103d86}
+.vw-research :is(button,select):hover:enabled{box-shadow:0 0 0 2px #c7dcff}
+.vw-research :focus-visible{outline:3px solid #527cc8;outline-offset:2px}
+.vw-controls{align-items:end;border-bottom:1px solid #d5deed;padding:1rem 0}
+.vw-controls label{font-size:.8rem;color:#344f6e;font-weight:650;flex:1 1 11rem;min-width:0}
+#research-scope,.vw-notes{margin:.85rem 0;color:#36516e;font-size:.91rem;line-height:1.55}
+.vw-chart :is(button,.vw-axis){display:grid;grid-template-columns:4rem minmax(0,1fr) minmax(6rem,15%) minmax(5rem,12%);gap:.65rem;align-items:center;text-align:center;padding:.5rem .85rem}
+.vw-chart.provisional :is(button,.vw-axis){grid-template-columns:4rem minmax(0,1fr) minmax(6rem,19%)}
+.vw-axis{background:#f0f4fc;border-radius:8px;font-size:.8rem;color:#315277;font-weight:650}
+.vw-research .vw-chart button{border:0;border-bottom:1px solid #e6ecf5;border-radius:0;color:#153a64;width:100%;font-variant-numeric:tabular-nums}
+.vw-chart button[aria-pressed=true]{background:#e2eeff;box-shadow:inset 4px 0 #1251c1}
+.vw-chart button span:nth-child(2){display:flex;align-items:center;gap:12px}
+.vw-chart meter{height:1.38rem;flex:1;min-width:0;width:100%;border:0;border-radius:6px;background:none}
+.vw-chart meter::-webkit-meter-bar{background:#e8effa;border:0}
+.vw-chart meter::-webkit-meter-optimum-value{background:#1859b4;border-radius:6px}
+.vw-chart meter::-moz-meter-bar{background:#1859b4}
+.vw-chart button span:nth-child(3){color:#156450}
+.vw-list-head{margin:1.4rem 0 .4rem}
+.vw-list-head h2{margin:0;font:700 1.45rem/1.35 var(--editorial)}
+.vw-list-head strong{font-size:.89rem}
+#research-cases{max-height:min(65vh,44rem);overflow:auto;overscroll-behavior:contain}
+.vw-case{border-top:1px solid #dae4f1;padding:.8rem .2rem;line-height:1.6}
+.vw-case summary{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.vw-case summary span{font-size:.8rem;font-weight:580;color:#234d79;background:#f0f4fa;border-radius:5px;padding:.22rem .5rem}
+.vw-case small{width:100%;order:4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vw-case[open] small{display:none}
+.vw-case p{margin:.65rem 0;max-width:85ch}
+.vw-case h4{font-size:.88rem;margin:.9rem 0 .3rem}
+.vw-case ul{display:flex;list-style:none;flex-wrap:wrap;padding:0;gap:.15rem .95rem;margin-bottom:.3rem}
+.vw-case a{display:inline-block;padding:.5rem 0}
+@media(max-width:640px){
+ .vw-research>summary{padding:.75rem;gap:.6rem}
+ .vw-chart-icon{display:none}
+ .vw-controls label{flex:1 1 15rem}
+ .vw-chart :is(button,.vw-axis){grid-template-columns:2.55rem minmax(0,1fr) 4rem 3.65rem;gap:.25rem;padding:.38rem .16rem}
+ .vw-chart.provisional :is(button,.vw-axis){grid-template-columns:2.55rem minmax(0,1fr) 6rem}
+ .vw-chart button span:nth-child(2){gap:4px}
+ .vw-axis{font-size:.72rem;overflow-wrap:anywhere}
+ .vw-toolbar [role=group]{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .vw-toolbar button{width:100%;font-size:.8rem;height:100%}
+ .vw-case summary{gap:.3rem}
+}
