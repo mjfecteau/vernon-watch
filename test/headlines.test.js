@@ -29,3 +29,35 @@ test('A second news request can finish even if the first refresh is still pendin
  }finally{unblock(null);clearTimeout(timer)}
  assert.equal((await first).status,200);
 });
+
+test('Justice Department search results become headlines, for Mount Vernon, New York police only',async t=>{
+ const {handle}=await import('../site/_worker.js?releaseSearch');
+ const day=n=>String(Math.floor(Date.now()/1000)-n*86400);
+ const row=(title,url,body,age)=>({title,url,body,date:day(age)});
+ t.mock.method(globalThis,'fetch',async url=>String(url).includes('justice.gov')?new Response(JSON.stringify({results:[
+  row('Former Officer Sentenced & Fined ','https://www.justice.gov/usao-sdny/pr/a','<p>a former Mount Vernon&nbsp;Police officer</p>',2),
+  row('Iowa case','https://www.justice.gov/usao-ndia/pr/b','<p>Mount Vernon Police</p>',3),
+  row('Unrelated fraud','https://www.justice.gov/usao-sdny/pr/c','<p>a Mount Vernon man</p>',4),
+  row('Old case','https://www.justice.gov/usao-sdny/pr/d','<p>Mount Vernon Police</p>',400)]})):new Response('<rss><channel></channel></rss>'));
+ const data=await (await handle(request(),{})).json();
+ assert.equal(data.available,3);
+ assert.deepEqual(data.items.map(r=>r.title),['Former Officer Sentenced & Fined']);
+});
+
+test('Publisher requests use a redirect mode Cloudflare accepts',async t=>{
+ const {handle}=await import('../site/_worker.js?redirectMode');
+ const modes=[];
+ t.mock.method(globalThis,'fetch',async(url,init)=>{modes.push(init.redirect);return new Response('<rss><channel></channel></rss>')});
+ await handle(request(),{});
+ assert.equal(modes.length,3);
+ assert(modes.every(m=>m==='manual'));
+});
+
+test('The general City feed contributes police headlines only',async t=>{
+ const {handle}=await import('../site/_worker.js?cityFeed');
+ const when=new Date(Date.now()-86400000).toUTCString();
+ const item=(title,id)=>'<item><title>'+title+'</title><link>https://www.mountvernonny.gov/CivicAlerts.aspx?aid='+id+'</link><pubDate>'+when+'</pubDate><description>police</description></item>';
+ t.mock.method(globalThis,'fetch',async url=>new Response('<rss><channel>'+(String(url).includes('All-newsflash')?item('Six Police Officers Graduate',1)+item('Sanitation schedule',2):'')+'</channel></rss>'));
+ const data=await (await handle(request(),{})).json();
+ assert.deepEqual(data.items.map(r=>r.title),['Six Police Officers Graduate']);
+});

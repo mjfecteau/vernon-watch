@@ -32,3 +32,7 @@ Email support@914labs.dev with the record link and page number. Please leave out
 ## License
 
 No license has been chosen yet, so all rights are reserved. Files in `site/vendor/` keep their own licenses.
+
+## Release checks
+
+[The Wrangler pipeline](docs/PIPELINE.md) checks archive inputs, English and Spanish Archie responses, public feeds and Cloudflare Pages. Run `npm run test:pipeline` for offline regression tests or `npm run pipeline -- sources` to check the public feeds. Neither needs production credentials. GitHub Actions runs offline tests on pushes to main and pull requests.

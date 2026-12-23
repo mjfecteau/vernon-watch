@@ -1,1 +1,15 @@
-{"name":"mvpdrecords-cloudflare","private":true,"type":"module","scripts":{"build":"node build.js","test":"node --test test/*.test.js"},"devDependencies":{"wrangler":"4.173.1"}}
+{
+  "name": "mvpdrecords-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/*.test.js",
+    "pipeline": "node tools/pipeline.mjs",
+    "test:pipeline": "node --test test/source-audit.test.js test/source-probes.test.js test/pipeline.test.js"
+  },
+  "devDependencies": {
+    "hash-wasm": "4.12.0",
+    "wrangler": "4.173.1"
+  }
+}

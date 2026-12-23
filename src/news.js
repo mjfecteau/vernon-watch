@@ -1,11 +1,19 @@
 // Public publisher feeds only. No account, user query, or article body is forwarded.
 const publishers=[
  ['City of Mount Vernon','https://www.mountvernonny.gov/RSSFeed.aspx?CID=Police-8&ModID=1'],
- ['City of Mount Vernon','https://www.mountvernonny.gov/RSSFeed.aspx?CID=Press-Release-Media-Advisories-17&ModID=1'],
- ['U.S. Department of Justice','https://www.justice.gov/news/rss?type%5Bpress_release%5D=press_release&component%5B1981%5D=1981&organization=186051']
+ ['City of Mount Vernon','https://www.mountvernonny.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml'],
+ ['U.S. Department of Justice','https://www.justice.gov/api/v1/press_releases.json?pagesize=10&sort=date&direction=DESC&fields=title,url,date,body&parameters%5Btitle%5D=Mount%20Vernon']
 ];
 function newsText(s){
  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&(?:amp|quot|apos|lt|gt|#39|#8217);/g,k=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>','&#39;':"'",'&#8217;':'’'})[k]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+}
+// The Justice Department search returns JSON. Give it the same shape as a feed item.
+function releaseItems(text){
+ const safe=s=>String(s||'').replace(/&(?!#?\w+;)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const rows=JSON.parse(text).results;
+ if(!Array.isArray(rows))throw Error();
+ return rows.map(r=>'<item><title>'+safe(r.title)+'</title><link>'+safe(r.url)+'</link><pubDate>'+new Date(Number(r.date)*1000).toUTCString()+'</pubDate><description>'+
+  safe(String(r.body||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|\u00a0/g,' ').match(/\b(?:Mount|Mt\.?) Vernon (?:[A-Za-z]+ ){0,2}Police\b/i)?.[0])+'</description></item>').join('');
 }
 function newsItems(xml,i,now){
  const result=[];
@@ -15,7 +23,8 @@ function newsItems(xml,i,now){
   const title=field('title'),ts=Date.parse(field('pubDate'));
   if(!title||title.length>240||/[<>]/.test(title)||!Number.isFinite(ts)||ts>now||ts<now-120*86400000)continue;
   const match=title+' '+field('description').slice(0,1600);
-  if(i===1&&!/\b(?:MVPD|police|officer|policing)\b/i.test(match))continue;
+  // The City feed covers every department. Keep headlines about police.
+  if(i===1&&!/\b(?:MVPD|police|officers?|policing)\b/i.test(title))continue;
   if(i===2&&!/\b(?:Mount|Mt\.?) Vernon (?:[A-Za-z]+ ){0,2}Police\b/i.test(match))continue;
   try{
    const url=new URL(field('link'),publishers[i][1]);
@@ -28,16 +37,19 @@ function newsItems(xml,i,now){
  }
  return result;
 }
+// Cloudflare rejects redirect:'error'. With 'manual', a redirect is simply not ok.
 async function loadPublisher(i){
- const res=await fetch(publishers[i][1],{redirect:'error',headers:{Accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(3500)});
+ const res=await fetch(publishers[i][1],{redirect:'manual',headers:{Accept:'application/rss+xml, application/xml, text/xml, application/json','User-Agent':'VernonWatch/1.0 (+https://vernonwatch.com)'},signal:AbortSignal.timeout(6000)});
  if(!res.ok||!res.body||Number(res.headers.get('Content-Length'))>650000)throw Error();
  let size=0,xml='';const decoder=new TextDecoder();
  for await(const chunk of res.body){
   size+=chunk.byteLength;if(size>650000)throw Error();
   xml+=decoder.decode(chunk,{stream:true});
  }
+ xml+=decoder.decode();
+ if(/^\s*\{/.test(xml))return newsItems(releaseItems(xml),i,Date.now());
  if(!/<rss\b/i.test(xml)||!/<\/channel>/i.test(xml))throw Error();
- return newsItems(xml+decoder.decode(),i,Date.now());
+ return newsItems(xml,i,Date.now());
 }
 // A worker may serve many requests. Cache completed data only. Each refresh
 // owns its fetches, so a cancelled request cannot strand another visitor.
@@ -48,7 +60,7 @@ function usableNews(entry){
    typeof row.url==='string'&&typeof row.date==='string'&&Number.isFinite(Date.parse(row.date)));
 }
 async function headlines(kv){
- const now=Date.now(),key='vernonwatch:publishers:v2',hour=3600000;
+ const now=Date.now(),key='vernonwatch:publishers:v5',hour=3600000;
  let last=headlinesCache;
  if(!last||last.next<=now)try{
   const saved=await kv?.get(key,'json');
